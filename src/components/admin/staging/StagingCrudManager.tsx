@@ -411,7 +411,7 @@ export function StagingEateriesManager() {
       resource="eateries"
       title="Restaurantes y bares"
       titleKey="name"
-      noun="establecimiento"
+      noun="ficha"
       fields={[]}
       renderEditor={(row, close, openNew) => <EateryEditor row={row} onClose={close} onNew={openNew} />}
       renderList={(p) => <EateryList {...p} />}
