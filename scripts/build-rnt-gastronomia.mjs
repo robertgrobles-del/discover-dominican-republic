@@ -39,13 +39,13 @@ for (const x of rows) {
   const slug = uniqueSlug(x.nombre);
   const zone = title(x.sectorZona);
   const label = kind === "bar" ? "Bar" : kind === "cafe" ? "Cafetería" : /^restaurantes$/i.test(x.actividad) ? "Restaurante" : x.actividad;
-  const short = `${label} con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.`;
+  const short = [`${label} en ${[zone, x.provincia].filter(Boolean).join(", ")}`, x.telefono && `Tel. ${x.telefono}`].filter(Boolean).join(" · ");
   const common = {
     id: `rnt-${slug}`, slug, name: x.nombre.trim(), destinationId: slugify(x.provincia), destinationName: zone,
     province: x.provincia, provinceId: slugify(x.provincia), shortDescription: short,
     description: `${x.nombre.trim()} es un establecimiento de ${label.toLowerCase()} en ${zone} (${x.provincia}), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.`,
     imageUrl: PHOTO[kind], gallery: [PHOTO[kind]], photoIsIllustrative: true, rntCode: x.rut,
-    priceRange: "", rating: 0, reviewCount: 0, address: `${zone}, ${x.provincia}`,
+    priceRange: "", rating: 0, reviewCount: 0, address: [zone, x.provincia].filter(Boolean).join(", "),
     ...(x.telefono ? { phone: x.telefono } : {}), openingHours: "",
   };
   if (kind === "bar") bars.push({ ...common, barType: "pub", musicStyle: [], minimumAge: 18 });

@@ -11,7 +11,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Puerto Plata · Tel. +1 809-697-0030",
   "description": "AC MAIMON BAY ENTERPRISES es un establecimiento de restaurante en  (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -22,7 +22,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Puerto Plata",
+  "address": "Puerto Plata",
   "phone": "+1 809-697-0030",
   "openingHours": "",
   "cuisineType": [
@@ -40,7 +40,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Ensanche Quisqueya",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Ensanche Quisqueya, Distrito Nacional · Tel. +1 849-207-1668",
   "description": "ADRIAN TROPICAL - 27 DE FEBRERO es un establecimiento de restaurante en Ensanche Quisqueya (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -69,7 +69,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Gazcue",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Gazcue, Distrito Nacional · Tel. +1 849-207-1668",
   "description": "ADRIAN TROPICAL - GAZCUE es un establecimiento de restaurante en Gazcue (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -98,7 +98,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Piantini",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Piantini, Distrito Nacional · Tel. +1 849-207-1668",
   "description": "ADRIAN TROPICAL - PIANTINI es un establecimiento de restaurante en Piantini (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -127,7 +127,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Seccion Mirabel",
   "province": "Duarte",
   "provinceId": "duarte",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Seccion Mirabel, Duarte · Tel. +1 829-526-2620",
   "description": "ALL MY HOBBIES TOGETHER (AB) es un establecimiento de restaurante en Seccion Mirabel (Duarte), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -156,7 +156,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Ensanche Serralle",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Ensanche Serralle, Distrito Nacional · Tel. +1 849-354-1430",
   "description": "Allezy Bistrot es un establecimiento de restaurante en Ensanche Serralle (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -185,7 +185,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Costambar",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Costambar, Puerto Plata · Tel. +1 809-697-0030",
   "description": "AMBER BEACH CLUB BY MCA ATLANTIC es un establecimiento de restaurante en Costambar (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -214,7 +214,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Santiago",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago, Santiago · Tel. +1 849-804-2119",
   "description": "AMIGOS 24 HORAS FOOD FACTORY es un establecimiento de restaurante en Santiago (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -243,7 +243,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Jarabacoa",
   "province": "La Vega",
   "provinceId": "la-vega",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Jarabacoa, La Vega · Tel. +1 809-223-0428",
   "description": "ANNA´S INTERPRISES es un establecimiento de restaurante en Jarabacoa (La Vega), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -272,7 +272,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Jarabacoa",
   "province": "La Vega",
   "provinceId": "la-vega",
-  "shortDescription": "Restaurante Giratorio de Montaña con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante Giratorio de Montaña en Jarabacoa, La Vega · Tel. +1 809-574-4444",
   "description": "Aromas de la Montaña es un establecimiento de restaurante giratorio de montaña en Jarabacoa (La Vega), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -301,7 +301,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Piantini",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Piantini, Distrito Nacional · Tel. +1 809-566-7171",
   "description": "BARELO RESTAURANTE es un establecimiento de restaurante en Piantini (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -330,7 +330,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "La Esperilla",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en La Esperilla, Distrito Nacional · Tel. +1 809-472-0849",
   "description": "Boga Boga es un establecimiento de restaurante en La Esperilla (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -359,7 +359,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Ensanche Serralles",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Ensanche Serralles, Distrito Nacional · Tel. +1 809-481-7321",
   "description": "Bottega Fratelli Bonarelli es un establecimiento de restaurante en Ensanche Serralles (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -388,7 +388,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Zona Colonial",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Zona Colonial, Distrito Nacional · Tel. +1 809-440-9931",
   "description": "BUCHE PERICO es un establecimiento de restaurante en Zona Colonial (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -417,7 +417,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Dajabón",
   "provinceId": "dajabon",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Dajabón · Tel. +1 809-579-8225",
   "description": "Café Beller es un establecimiento de restaurante en  (Dajabón), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -428,7 +428,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Dajabón",
+  "address": "Dajabón",
   "phone": "+1 809-579-8225",
   "openingHours": "",
   "cuisineType": [
@@ -446,7 +446,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "La Vega",
   "provinceId": "la-vega",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en La Vega · Tel. +1 809-574-2311",
   "description": "CAFETERIA LA TINAJA es un establecimiento de restaurante en  (La Vega), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -457,7 +457,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", La Vega",
+  "address": "La Vega",
   "phone": "+1 809-574-2311",
   "openingHours": "",
   "cuisineType": [
@@ -475,7 +475,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Samaná",
   "provinceId": "samana",
-  "shortDescription": "Cafetería con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Cafetería en Samaná · Tel. +1 809-820-5533",
   "description": "Cafeteria Yarabiazuba es un establecimiento de cafetería en  (Samaná), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -486,7 +486,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Samaná",
+  "address": "Samaná",
   "phone": "+1 809-820-5533",
   "openingHours": "",
   "cuisineType": [
@@ -504,7 +504,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Distrito Nacional · Tel. +1 809-487-4972",
   "description": "CALLEJEROS PRIME RD es un establecimiento de restaurante en  (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -515,7 +515,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Distrito Nacional",
+  "address": "Distrito Nacional",
   "phone": "+1 809-487-4972",
   "openingHours": "",
   "cuisineType": [
@@ -533,7 +533,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Distrito Nacional · Tel. +1 809-893-6717",
   "description": "CALLEJEROS PRIME RD es un establecimiento de restaurante en  (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -544,7 +544,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Distrito Nacional",
+  "address": "Distrito Nacional",
   "phone": "+1 809-893-6717",
   "openingHours": "",
   "cuisineType": [
@@ -562,7 +562,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Santiago - Centro Ciudad",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago - Centro Ciudad, Santiago · Tel. +1 809-276-6400",
   "description": "CAMP DAVID RANCH es un establecimiento de restaurante en Santiago - Centro Ciudad (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -591,7 +591,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "El Batey",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en El Batey, Puerto Plata · Tel. +1 809-803-3383",
   "description": "CAPTAINBAILEE es un establecimiento de restaurante en El Batey (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -620,7 +620,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Naco",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Naco, Distrito Nacional · Tel. +1 809-962-2855",
   "description": "CASA BRAVA POR VIDAL es un establecimiento de restaurante en Naco (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -649,7 +649,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Santiago",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago, Santiago · Tel. +1 809-471-2020",
   "description": "CBP GREEN PARK GOURMET es un establecimiento de restaurante en Santiago (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -678,7 +678,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Macao",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Macao, La Altagracia · Tel. +1 829-341-7284",
   "description": "CHRS; FOOD & BEACH es un establecimiento de restaurante en Macao (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -707,7 +707,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Gaspar Hernández",
   "province": "Espaillat",
   "provinceId": "espaillat",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Gaspar Hernández, Espaillat · Tel. +1 829-353-1476",
   "description": "CLARINE BEACH AND GRILL es un establecimiento de restaurante en Gaspar Hernández (Espaillat), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -736,7 +736,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Puerto Plata",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Puerto Plata, Puerto Plata · Tel. +1 829-840-7664",
   "description": "COSITA RICA DIVISION NEPTUNO COSTA NORTE es un establecimiento de restaurante en Puerto Plata (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -765,7 +765,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Distrito Nacional · Tel. +1 829-931-9705",
   "description": "CURCIO PIZZA AL TAGLIO es un establecimiento de restaurante en  (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -776,7 +776,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Distrito Nacional",
+  "address": "Distrito Nacional",
   "phone": "+1 829-931-9705",
   "openingHours": "",
   "cuisineType": [
@@ -794,7 +794,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Zona Colonial",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Zona Colonial, Distrito Nacional · Tel. +1 809-686-2940",
   "description": "D´LUIS PARRILLADA es un establecimiento de restaurante en Zona Colonial (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -823,7 +823,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Las Terrenas",
   "province": "Samaná",
   "provinceId": "samana",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Las Terrenas, Samaná · Tel. +1 809-907-6256",
   "description": "DA MAX TRATTORIA ITALIANA SRL es un establecimiento de restaurante en Las Terrenas (Samaná), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -852,7 +852,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en La Altagracia · Tel. +1 829-254-9434",
   "description": "DOMINICAN TAINO PARK, DOMITAI PARK es un establecimiento de restaurante en  (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -863,7 +863,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", La Altagracia",
+  "address": "La Altagracia",
   "phone": "+1 829-254-9434",
   "openingHours": "",
   "cuisineType": [
@@ -881,7 +881,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "San Juan",
   "provinceId": "san-juan",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en San Juan · Tel. +1 809-563-4705",
   "description": "Domino's Pizza es un establecimiento de restaurante en  (San Juan), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -892,7 +892,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", San Juan",
+  "address": "San Juan",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -910,7 +910,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "María Trinidad Sánchez",
   "provinceId": "maria-trinidad-sanchez",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en María Trinidad Sánchez · Tel. +1 809-563-4705",
   "description": "Domino's Pizza es un establecimiento de restaurante en  (María Trinidad Sánchez), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -921,7 +921,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", María Trinidad Sánchez",
+  "address": "María Trinidad Sánchez",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -939,7 +939,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Bella Vista",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Bella Vista, Distrito Nacional · Tel. +1 809-990-4214",
   "description": "Domino's Pizza - Bella Vista es un establecimiento de restaurante en Bella Vista (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -968,7 +968,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Engombe",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Engombe, Santo Domingo · Tel. +1 809-990-4214",
   "description": "Domino's Pizza - Bomba Sigma Petroleum es un establecimiento de restaurante en Engombe (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -997,7 +997,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Santiago",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago, Santiago · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - El Embrujo III es un establecimiento de restaurante en Santiago (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1026,7 +1026,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Distrito Nacional · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - Galerías 360 es un establecimiento de restaurante en  (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1037,7 +1037,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Distrito Nacional",
+  "address": "Distrito Nacional",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -1055,7 +1055,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Distrito Nacional · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - Gazcue es un establecimiento de restaurante en  (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1066,7 +1066,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Distrito Nacional",
+  "address": "Distrito Nacional",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -1084,7 +1084,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Costa Caribe",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Costa Caribe, Distrito Nacional · Tel. +1 809-990-4214",
   "description": "Domino's Pizza - LA PLAZA COMERCIAL JJ GONZÁLEZ es un establecimiento de restaurante en Costa Caribe (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1113,7 +1113,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "La Romana",
   "provinceId": "la-romana",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en La Romana · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - La Romana es un establecimiento de restaurante en  (La Romana), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1124,7 +1124,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", La Romana",
+  "address": "La Romana",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -1142,7 +1142,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "La Vega - Centro Ciudad",
   "province": "La Vega",
   "provinceId": "la-vega",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en La Vega - Centro Ciudad, La Vega · Tel. +1 809-990-4214",
   "description": "Domino's Pizza - La Sirena de la Vega es un establecimiento de restaurante en La Vega - Centro Ciudad (La Vega), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1171,7 +1171,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "República De Colombia",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en República De Colombia, Distrito Nacional · Tel. +1 809-990-4214",
   "description": "Domino's Pizza - LAZA PATIO COLOMBIA es un establecimiento de restaurante en República De Colombia (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1200,7 +1200,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Los Jardines Metropolitanos",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Los Jardines Metropolitanos, Santiago · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - Los Jardines es un establecimiento de restaurante en Los Jardines Metropolitanos (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1229,7 +1229,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santo Domingo · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - Megacentro es un establecimiento de restaurante en  (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1240,7 +1240,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santo Domingo",
+  "address": "Santo Domingo",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -1258,7 +1258,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Peravia",
   "provinceId": "peravia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Peravia · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - Multicentro Baní es un establecimiento de restaurante en  (Peravia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1269,7 +1269,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Peravia",
+  "address": "Peravia",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -1287,7 +1287,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Espaillat",
   "provinceId": "espaillat",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Espaillat · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - Multicentro La Sirena es un establecimiento de restaurante en  (Espaillat), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1298,7 +1298,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Espaillat",
+  "address": "Espaillat",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -1316,7 +1316,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Puerto Plata",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Puerto Plata, Puerto Plata · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - Multicentro Pto Plata es un establecimiento de restaurante en Puerto Plata (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1345,7 +1345,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Duarte",
   "provinceId": "duarte",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Duarte · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - Multicentro SFM es un establecimiento de restaurante en  (Duarte), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1356,7 +1356,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Duarte",
+  "address": "Duarte",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -1374,7 +1374,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "San Miguel",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en San Miguel, Santo Domingo · Tel. +1 809-990-4214",
   "description": "Domino's Pizza - Pintura es un establecimiento de restaurante en San Miguel (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1403,7 +1403,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Distrito Nacional · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - Plaza Austriana es un establecimiento de restaurante en  (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1414,7 +1414,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Distrito Nacional",
+  "address": "Distrito Nacional",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -1432,7 +1432,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santo Domingo · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - Plaza Barlovento es un establecimiento de restaurante en  (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1443,7 +1443,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santo Domingo",
+  "address": "Santo Domingo",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -1461,7 +1461,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Duarte",
   "provinceId": "duarte",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Duarte · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - Plaza Don Pedro SFM es un establecimiento de restaurante en  (Duarte), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1472,7 +1472,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Duarte",
+  "address": "Duarte",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -1490,7 +1490,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santo Domingo · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - Plaza El Dorado es un establecimiento de restaurante en  (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1501,7 +1501,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santo Domingo",
+  "address": "Santo Domingo",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -1519,7 +1519,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Barahona",
   "provinceId": "barahona",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Barahona · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - Plaza El Encanto es un establecimiento de restaurante en  (Barahona), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1530,7 +1530,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Barahona",
+  "address": "Barahona",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -1548,7 +1548,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "La Vega",
   "provinceId": "la-vega",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en La Vega · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - Plaza Michelle es un establecimiento de restaurante en  (La Vega), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1559,7 +1559,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", La Vega",
+  "address": "La Vega",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -1577,7 +1577,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santo Domingo · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - Plaza Paola es un establecimiento de restaurante en  (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1588,7 +1588,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santo Domingo",
+  "address": "Santo Domingo",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -1606,7 +1606,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santo Domingo · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - Plaza Polvorín es un establecimiento de restaurante en  (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1617,7 +1617,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santo Domingo",
+  "address": "Santo Domingo",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -1635,7 +1635,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santo Domingo · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - Plaza Shantell es un establecimiento de restaurante en  (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1646,7 +1646,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santo Domingo",
+  "address": "Santo Domingo",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -1664,7 +1664,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Punta Cana",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Punta Cana, La Altagracia · Tel. +1 809-990-4214",
   "description": "Domino's Pizza - Punta Cana es un establecimiento de restaurante en Punta Cana (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1693,7 +1693,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "San Cristóbal",
   "provinceId": "san-cristobal",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en San Cristóbal · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - San Cristobal es un establecimiento de restaurante en  (San Cristóbal), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1704,7 +1704,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", San Cristóbal",
+  "address": "San Cristóbal",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -1722,7 +1722,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "San Pedro de Macorís",
   "provinceId": "san-pedro-de-macoris",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en San Pedro de Macorís · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - SPM es un establecimiento de restaurante en  (San Pedro de Macorís), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1733,7 +1733,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", San Pedro de Macorís",
+  "address": "San Pedro de Macorís",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -1751,7 +1751,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santo Domingo · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - Texaco La Pista es un establecimiento de restaurante en  (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1762,7 +1762,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santo Domingo",
+  "address": "Santo Domingo",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -1780,7 +1780,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santo Domingo · Tel. +1 809-563-4705",
   "description": "Domino's Pizza - Villa Duarte es un establecimiento de restaurante en  (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1791,7 +1791,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santo Domingo",
+  "address": "Santo Domingo",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -1809,7 +1809,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Ágora Mall",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Ágora Mall, Distrito Nacional · Tel. +1 809-563-4705",
   "description": "Domino's Pizza- Ágora Mall es un establecimiento de restaurante en Ágora Mall (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1838,7 +1838,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santo Domingo · Tel. +1 809-563-4705",
   "description": "Domino's Pizza- Ensanche Ozama es un establecimiento de restaurante en  (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1849,7 +1849,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santo Domingo",
+  "address": "Santo Domingo",
   "phone": "+1 809-563-4705",
   "openingHours": "",
   "cuisineType": [
@@ -1867,7 +1867,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Santiago",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago, Santiago · Tel. +1 809-563-4705",
   "description": "DOMINO′S PIZZA - COLINAS MALL es un establecimiento de restaurante en Santiago (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1896,7 +1896,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Arroyo Hondo",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Arroyo Hondo, Distrito Nacional · Tel. +1 809-990-4214",
   "description": "Domino´s Pizza - Arroyo Hondo es un establecimiento de restaurante en Arroyo Hondo (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1925,7 +1925,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Ciudad Satelite",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Ciudad Satelite, Santo Domingo · Tel. +1 809-563-4705",
   "description": "Domino´s Pizza - Ciudad Satélite es un establecimiento de restaurante en Ciudad Satelite (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1954,7 +1954,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "El Embrujo",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en El Embrujo, Santiago · Tel. +1 809-563-4705",
   "description": "Domino´s Pizza - El Embrujo es un establecimiento de restaurante en El Embrujo (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -1983,7 +1983,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Santiago",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago, Santiago · Tel. +1 809-563-4705",
   "description": "Domino´s Pizza - Master Plaza es un establecimiento de restaurante en Santiago (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2012,7 +2012,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Santiago",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago, Santiago · Tel. +1 809-563-4705",
   "description": "Domino´s Pizza - Next Canabacoa es un establecimiento de restaurante en Santiago (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2041,7 +2041,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Santiago",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago, Santiago · Tel. +1 809-563-4705",
   "description": "Domino´s Pizza - Next Estrella Sadhalá es un establecimiento de restaurante en Santiago (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2070,7 +2070,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Santiago",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago, Santiago · Tel. +1 809-563-4705",
   "description": "Domino´s Pizza - Plaza Cibao es un establecimiento de restaurante en Santiago (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2099,7 +2099,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Piantini",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Piantini, Distrito Nacional · Tel. +1 809-563-4705",
   "description": "Domino´s Pizza - Plaza las Americas 2 es un establecimiento de restaurante en Piantini (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2128,7 +2128,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "El Millòn",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en El Millòn, Distrito Nacional · Tel. +1 809-563-4705",
   "description": "Domino´s Pizza - Plaza Saint Michelle es un establecimiento de restaurante en El Millòn (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2157,7 +2157,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Zona Colonial",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Zona Colonial, Distrito Nacional · Tel. +1 809-563-4705",
   "description": "Domino´s Pizza - Zona Colonial es un establecimiento de restaurante en Zona Colonial (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2186,7 +2186,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Las Terrenas",
   "province": "Samaná",
   "provinceId": "samana",
-  "shortDescription": "Restaurante de Playa & Mariscos con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante de Playa & Mariscos en Las Terrenas, Samaná · Tel. +1 809-240-6123",
   "description": "El Cayo Restaurant & Lounge es un establecimiento de restaurante de playa & mariscos en Las Terrenas (Samaná), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2215,7 +2215,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Peravia",
   "provinceId": "peravia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Peravia · Tel. +1 809-522-1122",
   "description": "EL MANDIL PASTELERIA & CAFE es un establecimiento de restaurante en  (Peravia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2226,7 +2226,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Peravia",
+  "address": "Peravia",
   "phone": "+1 809-522-1122",
   "openingHours": "",
   "cuisineType": [
@@ -2244,7 +2244,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Punta Rucia",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Punta Rucia, Puerto Plata · Tel. +1 809-756-5878",
   "description": "EL PARAISO TOURS es un establecimiento de restaurante en Punta Rucia (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2273,7 +2273,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Santiago - Centro Ciudad",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago - Centro Ciudad, Santiago · Tel. +1 809-581-3813",
   "description": "EL TABLON LATINO es un establecimiento de restaurante en Santiago - Centro Ciudad (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2302,7 +2302,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Las Galeras",
   "province": "Samaná",
   "provinceId": "samana",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Las Galeras, Samaná · Tel. +1 829-830-2104",
   "description": "ELESAB BOUT DU MONDE es un establecimiento de restaurante en Las Galeras (Samaná), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2331,7 +2331,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Distrito Nacional · Tel. +1 809-809-9159",
   "description": "Flor de Cafe es un establecimiento de restaurante en  (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2342,7 +2342,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Distrito Nacional",
+  "address": "Distrito Nacional",
   "phone": "+1 809-809-9159",
   "openingHours": "",
   "cuisineType": [
@@ -2360,7 +2360,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Cabarete",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Cabarete, Puerto Plata · Tel. +1 829-870-1013",
   "description": "FRIENDS CABARETE es un establecimiento de restaurante en Cabarete (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2389,7 +2389,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Monseñor Nouel",
   "provinceId": "monsenor-nouel",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Monseñor Nouel · Tel. +1 809-525-5302",
   "description": "Frisco es un establecimiento de restaurante en  (Monseñor Nouel), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2400,7 +2400,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Monseñor Nouel",
+  "address": "Monseñor Nouel",
   "phone": "+1 809-525-5302",
   "openingHours": "",
   "cuisineType": [
@@ -2418,7 +2418,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "La Cumbre",
   "province": "San Cristóbal",
   "provinceId": "san-cristobal",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en La Cumbre, San Cristóbal · Tel. +1 809-525-3769",
   "description": "INDUSTRIA TAVERAS es un establecimiento de restaurante en La Cumbre (San Cristóbal), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2447,7 +2447,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en La Altagracia · Tel. +1 809-770-6991",
   "description": "IRIE RESTAURANT & CATERING es un establecimiento de restaurante en  (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2458,7 +2458,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", La Altagracia",
+  "address": "La Altagracia",
   "phone": "+1 809-770-6991",
   "openingHours": "",
   "cuisineType": [
@@ -2476,7 +2476,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Zona Colonial",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Gastronomía Tradicional Dominicana con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Gastronomía Tradicional Dominicana en Zona Colonial, Distrito Nacional · Tel. +1 809-687-8373",
   "description": "Jalao Restaurante & Cultura es un establecimiento de gastronomía tradicional dominicana en Zona Colonial (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2505,7 +2505,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Autopista Duarte",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante & Entretenimiento con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante & Entretenimiento en Autopista Duarte, Santiago · Tel. +1 809-581-8989",
   "description": "Kaskada Park & Grill es un establecimiento de restaurante & entretenimiento en Autopista Duarte (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2534,7 +2534,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Playa Bávaro",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Playa Bávaro, La Altagracia · Tel. +1 809-829-9076",
   "description": "KAT'S CORNER es un establecimiento de restaurante en Playa Bávaro (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2563,7 +2563,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "La Vega",
   "provinceId": "la-vega",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en La Vega · Tel. +1 809-368-0026",
   "description": "KFC es un establecimiento de restaurante en  (La Vega), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2574,7 +2574,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", La Vega",
+  "address": "La Vega",
   "phone": "+1 809-368-0026",
   "openingHours": "",
   "cuisineType": [
@@ -2592,7 +2592,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago · Tel. +1 809-368-0026",
   "description": "KFC es un establecimiento de restaurante en  (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2603,7 +2603,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santiago",
+  "address": "Santiago",
   "phone": "+1 809-368-0026",
   "openingHours": "",
   "cuisineType": [
@@ -2621,7 +2621,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Puerto Plata · Tel. +1 809-368-0026",
   "description": "KFC es un establecimiento de restaurante en  (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2632,7 +2632,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Puerto Plata",
+  "address": "Puerto Plata",
   "phone": "+1 809-368-0026",
   "openingHours": "",
   "cuisineType": [
@@ -2650,7 +2650,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Piantini",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Piantini, Distrito Nacional · Tel. +1 809-819-1648",
   "description": "KFC - ACROPOLIS es un establecimiento de restaurante en Piantini (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2679,7 +2679,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santo Domingo · Tel. +1 809-368-0026",
   "description": "KFC - ALMA ROSA es un establecimiento de restaurante en  (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2690,7 +2690,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santo Domingo",
+  "address": "Santo Domingo",
   "phone": "+1 809-368-0026",
   "openingHours": "",
   "cuisineType": [
@@ -2708,7 +2708,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Bavaro",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Bavaro, La Altagracia · Tel. +1 809-368-0026",
   "description": "KFC - BÁVARO es un establecimiento de restaurante en Bavaro (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2737,7 +2737,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Bella Vista",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Bella Vista, Distrito Nacional · Tel. +1 809-819-1648",
   "description": "KFC - BELLA VISTA es un establecimiento de restaurante en Bella Vista (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2766,7 +2766,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Los Rios",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Los Rios, Santo Domingo · Tel. +1 809-819-1648",
   "description": "KFC - CARREFOUR es un establecimiento de restaurante en Los Rios (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2795,7 +2795,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santo Domingo · Tel. +1 809-368-0026",
   "description": "KFC - COLINA CENTRO es un establecimiento de restaurante en  (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2806,7 +2806,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santo Domingo",
+  "address": "Santo Domingo",
   "phone": "+1 809-368-0026",
   "openingHours": "",
   "cuisineType": [
@@ -2824,7 +2824,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Viejo Arroyo Hondo",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Viejo Arroyo Hondo, Distrito Nacional · Tel. +1 809-819-1648",
   "description": "KFC - GALERIA 360 es un establecimiento de restaurante en Viejo Arroyo Hondo (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2853,7 +2853,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Costa Caribe",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Costa Caribe, Distrito Nacional · Tel. +1 809-819-1648",
   "description": "KFC - INDEPENDENCIA II es un establecimiento de restaurante en Costa Caribe (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2882,7 +2882,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Santiago - Centro Ciudad",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago - Centro Ciudad, Santiago · Tel. +1 809-819-1648",
   "description": "KFC - JARDINES es un establecimiento de restaurante en Santiago - Centro Ciudad (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2911,7 +2911,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Los Restauradores",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Los Restauradores, Distrito Nacional · Tel. +1 809-368-0026",
   "description": "KFC - JUMBO LUPERON es un establecimiento de restaurante en Los Restauradores (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2940,7 +2940,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Las Caobas",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Las Caobas, Santo Domingo · Tel. +1 809-819-1648",
   "description": "KFC - LA SIRENA LAS CAOBAS es un establecimiento de restaurante en Las Caobas (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2969,7 +2969,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Sabana Larga",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Sabana Larga, Santo Domingo · Tel. +1 809-368-0026",
   "description": "KFC - LAS AMERICAS es un establecimiento de restaurante en Sabana Larga (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -2998,7 +2998,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago · Tel. +1 809-368-0026",
   "description": "KFC - LAS COLINAS STGO es un establecimiento de restaurante en  (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3009,7 +3009,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santiago",
+  "address": "Santiago",
   "phone": "+1 809-368-0026",
   "openingHours": "",
   "cuisineType": [
@@ -3027,7 +3027,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Los Frailes Ii",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Los Frailes Ii, Santo Domingo · Tel. +1 809-819-1648",
   "description": "KFC - LOS FRAILES es un establecimiento de restaurante en Los Frailes Ii (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3056,7 +3056,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Arroyo Hondo",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Arroyo Hondo, Distrito Nacional · Tel. +1 809-819-1648",
   "description": "KFC - LOS PROCERES es un establecimiento de restaurante en Arroyo Hondo (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3085,7 +3085,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Gazcue",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Gazcue, Distrito Nacional · Tel. +1 809-819-1648",
   "description": "KFC - MAXIMO GOMEZ es un establecimiento de restaurante en Gazcue (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3114,7 +3114,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Los Mina",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Los Mina, Santo Domingo · Tel. +1 809-819-1648",
   "description": "KFC - MEGA CENTRO es un establecimiento de restaurante en Los Mina (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3143,7 +3143,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "El Millon",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en El Millon, Distrito Nacional · Tel. +1 809-819-1648",
   "description": "KFC - NUÑEZ DE CACERES es un establecimiento de restaurante en El Millon (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3172,7 +3172,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "San Francisco De Macorís",
   "province": "Duarte",
   "provinceId": "duarte",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en San Francisco De Macorís, Duarte · Tel. +1 829-604-2860",
   "description": "KFC - PALMARES MALL es un establecimiento de restaurante en San Francisco De Macorís (Duarte), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3201,7 +3201,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "República De Colombia",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en República De Colombia, Distrito Nacional · Tel. +1 809-819-1648",
   "description": "KFC - PATIO COLOMBIA es un establecimiento de restaurante en República De Colombia (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3230,7 +3230,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Punta Cana",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Punta Cana, La Altagracia · Tel. +1 809-368-0026",
   "description": "KFC - PUNTA CANA es un establecimiento de restaurante en Punta Cana (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3259,7 +3259,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Serrallés",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Serrallés, Distrito Nacional · Tel. +1 809-819-1648",
   "description": "KFC - SAMBIL es un establecimiento de restaurante en Serrallés (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3288,7 +3288,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Urbanización Italia",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Urbanización Italia, Santo Domingo · Tel. +1 809-368-0026",
   "description": "KFC - SAN ISIDRO es un establecimiento de restaurante en Urbanización Italia (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3317,7 +3317,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Ensanche Naco",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Ensanche Naco, Distrito Nacional · Tel. +1 809-368-0026",
   "description": "KFC - TIRADENTES es un establecimiento de restaurante en Ensanche Naco (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3346,7 +3346,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Ensanche Ozama",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Ensanche Ozama, Santo Domingo · Tel. +1 809-819-1648",
   "description": "KFC - VENEZUELA es un establecimiento de restaurante en Ensanche Ozama (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3375,7 +3375,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Bella Vista",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Bella Vista, Santo Domingo · Tel. +1 809-819-1648",
   "description": "KFC - VILLA MELLA es un establecimiento de restaurante en Bella Vista (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3404,7 +3404,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Piantini",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Piantini, Distrito Nacional · Tel. +1 809-368-0026",
   "description": "KFC -AGORA MALL es un establecimiento de restaurante en Piantini (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3433,7 +3433,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Hainamosa",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Hainamosa, Santo Domingo · Tel. +1 809-819-1648",
   "description": "KFC CHARLES DE GAULLE es un establecimiento de restaurante en Hainamosa (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3462,7 +3462,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "La Romana - Centro Ciudad",
   "province": "La Romana",
   "provinceId": "la-romana",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en La Romana - Centro Ciudad, La Romana · Tel. +1 809-819-1648",
   "description": "KFC LA ROMANA es un establecimiento de restaurante en La Romana - Centro Ciudad (La Romana), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3491,7 +3491,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Herrera",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Herrera, Distrito Nacional · Tel. +1 809-819-1648",
   "description": "KFC LAS PALMAS es un establecimiento de restaurante en Herrera (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3520,7 +3520,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Santiago - Centro Ciudad",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago - Centro Ciudad, Santiago · Tel. +1 809-819-1648",
   "description": "KFC- EL EMBRUJO II (SANTIAGO) es un establecimiento de restaurante en Santiago - Centro Ciudad (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3549,7 +3549,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santo Domingo · Tel. +1 809-368-0026",
   "description": "KFC- EN LOS ROSALES es un establecimiento de restaurante en  (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3560,7 +3560,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santo Domingo",
+  "address": "Santo Domingo",
   "phone": "+1 809-368-0026",
   "openingHours": "",
   "cuisineType": [
@@ -3578,7 +3578,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Ciudad Satelite",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Ciudad Satelite, Santo Domingo · Tel. +1 809-368-0026",
   "description": "KFC- JACOBO MAJLUTA EST. DE COMB. ECOPETROLEO DON RAMON es un establecimiento de restaurante en Ciudad Satelite (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3607,7 +3607,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Viejo Arroyo Hondo",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Viejo Arroyo Hondo, Distrito Nacional · Tel. +1 809-368-0026",
   "description": "KFC- KENNEDY es un establecimiento de restaurante en Viejo Arroyo Hondo (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3636,7 +3636,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "El Paredón",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en El Paredón, Santo Domingo · Tel. +1 809-607-7613",
   "description": "KFC- NUEVA JERUSALEN es un establecimiento de restaurante en El Paredón (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3665,7 +3665,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Punta Cana",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Punta Cana, La Altagracia · Tel. +1 809-368-0026",
   "description": "KFC- Plaza Marling Shopping Center es un establecimiento de restaurante en Punta Cana (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3694,7 +3694,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Mendoza",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Mendoza, Santo Domingo · Tel. +1 809-368-0026",
   "description": "KFC- SAN ISIDRO es un establecimiento de restaurante en Mendoza (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3723,7 +3723,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Zona Colonial",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Zona Colonial, Distrito Nacional · Tel. +1 809-368-0026",
   "description": "KFC- ZONA COLONIAL es un establecimiento de restaurante en Zona Colonial (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3752,7 +3752,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Arroyo Hondo",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Arroyo Hondo, Distrito Nacional · Tel. +1 809-819-1648",
   "description": "KFC-ARROYO HONDO es un establecimiento de restaurante en Arroyo Hondo (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3781,7 +3781,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Los Prados",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Los Prados, Distrito Nacional · Tel. +1 809-819-1648",
   "description": "KFC-CHARLES SUMMER es un establecimiento de restaurante en Los Prados (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3810,7 +3810,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Piantini",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Piantini, Distrito Nacional · Tel. +1 809-368-0026",
   "description": "KFC-CHURCHILL es un establecimiento de restaurante en Piantini (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3839,7 +3839,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Mirador Sur",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Mirador Sur, Distrito Nacional · Tel. +1 809-819-1648",
   "description": "KFC-DOWNTOWN es un establecimiento de restaurante en Mirador Sur (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3868,7 +3868,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Verón",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Verón, La Altagracia · Tel. +1 809-368-0026",
   "description": "KFC-HIGUEY es un establecimiento de restaurante en Verón (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3897,7 +3897,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Bávaro",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Bávaro, La Altagracia · Tel. +1 829-472-2968",
   "description": "KUKUA es un establecimiento de restaurante en Bávaro (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3926,7 +3926,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago · Tel. +1 809-582-8255",
   "description": "LA CAMPAGNA es un establecimiento de restaurante en  (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3937,7 +3937,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santiago",
+  "address": "Santiago",
   "phone": "+1 809-582-8255",
   "openingHours": "",
   "cuisineType": [
@@ -3955,7 +3955,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Rio San Juan",
   "province": "María Trinidad Sánchez",
   "provinceId": "maria-trinidad-sanchez",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Rio San Juan, María Trinidad Sánchez · Tel. +1 809-683-9111",
   "description": "La Costa Pool Bar & Cocina es un establecimiento de restaurante en Rio San Juan (María Trinidad Sánchez), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3984,7 +3984,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Distrito Nacional · Tel. +1 809-542-2929",
   "description": "LA NETA es un establecimiento de restaurante en  (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -3995,7 +3995,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Distrito Nacional",
+  "address": "Distrito Nacional",
   "phone": "+1 809-542-2929",
   "openingHours": "",
   "cuisineType": [
@@ -4013,7 +4013,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Distrito Nacional · Tel. +1 849-638-6711",
   "description": "LA PINSERIA es un establecimiento de restaurante en  (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4024,7 +4024,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Distrito Nacional",
+  "address": "Distrito Nacional",
   "phone": "+1 849-638-6711",
   "openingHours": "",
   "cuisineType": [
@@ -4042,7 +4042,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Samaná",
   "provinceId": "samana",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Samaná · Tel. +1 849-624-2493",
   "description": "LA PLAYA 18 BEACH CLUB es un establecimiento de restaurante en  (Samaná), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4053,7 +4053,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Samaná",
+  "address": "Samaná",
   "phone": "+1 849-624-2493",
   "openingHours": "",
   "cuisineType": [
@@ -4071,7 +4071,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Puerto Plata · Tel. +1 809-223-8342",
   "description": "LA PLAYA MULTISERVICES es un establecimiento de restaurante en  (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4082,7 +4082,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Puerto Plata",
+  "address": "Puerto Plata",
   "phone": "+1 809-223-8342",
   "openingHours": "",
   "cuisineType": [
@@ -4100,7 +4100,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Los Prados",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Los Prados, Distrito Nacional · Tel. +1 809-383-1787",
   "description": "LA ROSTICERIA es un establecimiento de restaurante en Los Prados (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4129,7 +4129,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Juan Dolio",
   "province": "San Pedro de Macorís",
   "provinceId": "san-pedro-de-macoris",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Juan Dolio, San Pedro de Macorís · Tel. +1 809-732-7240",
   "description": "LA TERRAZA DE PLAYA HEMINGWAY es un establecimiento de restaurante en Juan Dolio (San Pedro de Macorís), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4158,7 +4158,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Punta Cana",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Punta Cana, La Altagracia · Tel. +1 809-541-2714",
   "description": "La Yola Restaurant es un establecimiento de restaurante en Punta Cana (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4187,7 +4187,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Punta Cana Resort",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Mariscos & Fusión Mediterránea con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Mariscos & Fusión Mediterránea en Punta Cana Resort, La Altagracia · Tel. +1 809-959-2222",
   "description": "La Yola Restaurante Marina Punta Cana es un establecimiento de mariscos & fusión mediterránea en Punta Cana Resort (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4216,7 +4216,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Rio San Juan",
   "province": "María Trinidad Sánchez",
   "provinceId": "maria-trinidad-sanchez",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Rio San Juan, María Trinidad Sánchez · Tel. +1 849-451-0690",
   "description": "LAS BRASAS AT PLAYA GRANDE GOLF AND OCEAN CLUB es un establecimiento de restaurante en Rio San Juan (María Trinidad Sánchez), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4245,7 +4245,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Puerto Plata",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Puerto Plata, Puerto Plata · Tel. +1 809-261-8609",
   "description": "LAS VELAS RESTAURANT es un establecimiento de restaurante en Puerto Plata (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4274,7 +4274,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "El Limón",
   "province": "Samaná",
   "provinceId": "samana",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en El Limón, Samaná · Tel. +1 829-448-8220",
   "description": "LUGAR LENOIR es un establecimiento de restaurante en El Limón (Samaná), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4303,7 +4303,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "El Batey",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en El Batey, Puerto Plata · Tel. +1 809-895-6907",
   "description": "Luisa R. King Great Food es un establecimiento de restaurante en El Batey (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4332,7 +4332,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Samaná",
   "provinceId": "samana",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Samaná · Tel. +1 849-250-9196",
   "description": "MANGIO AMORE es un establecimiento de restaurante en  (Samaná), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4343,7 +4343,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Samaná",
+  "address": "Samaná",
   "phone": "+1 849-250-9196",
   "openingHours": "",
   "cuisineType": [
@@ -4361,7 +4361,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Serrallés",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Serrallés, Distrito Nacional · Tel. +1 809-533-4800",
   "description": "MCDONALD'S - AGORA MALL es un establecimiento de restaurante en Serrallés (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4390,7 +4390,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Bella Vista",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Bella Vista, Distrito Nacional · Tel. +1 809-533-4800",
   "description": "MCDONALD'S - AV. SARASOTA es un establecimiento de restaurante en Bella Vista (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4419,7 +4419,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Piantini",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Piantini, Distrito Nacional · Tel. +1 809-533-4800",
   "description": "MCDONALD'S - ENS. PIANTINI es un establecimiento de restaurante en Piantini (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4448,7 +4448,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Arroyo Hondo",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Arroyo Hondo, Distrito Nacional · Tel. +1 809-533-4800",
   "description": "MCDONALD'S - LOS PROCERES es un establecimiento de restaurante en Arroyo Hondo (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4477,7 +4477,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Zona Universitaria",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Zona Universitaria, Distrito Nacional · Tel. +1 809-533-4800",
   "description": "MCDONALD'S - MÁXIMO GOMEZ es un establecimiento de restaurante en Zona Universitaria (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4506,7 +4506,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "El Millón",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en El Millón, Distrito Nacional · Tel. +1 809-533-4800",
   "description": "MCDONALD'S - NÚÑEZ DE CÁCERES) es un establecimiento de restaurante en El Millón (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4535,7 +4535,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Piantini",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Piantini, Distrito Nacional · Tel. +1 809-533-4800",
   "description": "MCDONALD'S - PIANTINI es un establecimiento de restaurante en Piantini (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4564,7 +4564,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago · Tel. +1 809-533-4800",
   "description": "MCDONALD`S es un establecimiento de restaurante en  (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4575,7 +4575,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santiago",
+  "address": "Santiago",
   "phone": "+1 809-533-4800",
   "openingHours": "",
   "cuisineType": [
@@ -4593,7 +4593,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Santiago",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago, Santiago · Tel. +1 809-533-4800",
   "description": "MCDONALD`S - CALLE EL SOL STGO es un establecimiento de restaurante en Santiago (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4622,7 +4622,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Cancino",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Cancino, Santo Domingo · Tel. +1 809-533-4800",
   "description": "MCDONALD`S - LA SIRENA CHARLES DE GAULLE es un establecimiento de restaurante en Cancino (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4651,7 +4651,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Santiago",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago, Santiago · Tel. +1 809-533-4800",
   "description": "MCDONALD`S - LOS ÁLAMOS es un establecimiento de restaurante en Santiago (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4680,7 +4680,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Bella Vista",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Bella Vista, Distrito Nacional · Tel. +1 829-762-1615",
   "description": "Meson de la Cava es un establecimiento de restaurante en Bella Vista (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4709,7 +4709,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Cabarete",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Cabarete, Puerto Plata · Tel. +1 809-964-9916",
   "description": "MI BODEGON CABARETE es un establecimiento de restaurante en Cabarete (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4738,7 +4738,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Punta Cana",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Punta Cana, La Altagracia · Tel. +1 829-649-5149",
   "description": "NOVA BEACH CLUB es un establecimiento de restaurante en Punta Cana (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4767,7 +4767,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Piantini",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Piantini, Distrito Nacional · Tel. +1 809-809-2234",
   "description": "O.Livia Osteria es un establecimiento de restaurante en Piantini (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4796,7 +4796,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "La Vega",
   "province": "La Vega",
   "provinceId": "la-vega",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en La Vega, La Vega · Tel. +1 809-213-4903",
   "description": "OHLALA COFFE & BISTROBAR es un establecimiento de restaurante en La Vega (La Vega), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4825,7 +4825,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Ciudad Colonial",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Ciudad Colonial, Distrito Nacional · Tel. +1 664-354-6871",
   "description": "OTANEXT DOMINICANA es un establecimiento de restaurante en Ciudad Colonial (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4854,7 +4854,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Piantini",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Piantini, Distrito Nacional · Tel. +1 809-697-0199",
   "description": "Outback Steakhouse es un establecimiento de restaurante en Piantini (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4883,7 +4883,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Mirador Sur",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Mirador Sur, Distrito Nacional · Tel. +1 809-990-4214",
   "description": "P.F. CHANG’S es un establecimiento de restaurante en Mirador Sur (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4912,7 +4912,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Sánchez",
   "province": "Samaná",
   "provinceId": "samana",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Sánchez, Samaná · Tel. +1 809-240-5301",
   "description": "PACO CABANA es un establecimiento de restaurante en Sánchez (Samaná), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4941,7 +4941,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Jarabacoa",
   "province": "La Vega",
   "provinceId": "la-vega",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Jarabacoa, La Vega · Tel. +1 809-560-5192",
   "description": "PARADOR CORAZON DE JESUS es un establecimiento de restaurante en Jarabacoa (La Vega), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4970,7 +4970,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Bávaro - Punta Cana",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Alta Cocina Internacional con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Alta Cocina Internacional en Bávaro - Punta Cana, La Altagracia · Tel. +1 809-688-5000",
   "description": "Passion by Martín Berasategui es un establecimiento de alta cocina internacional en Bávaro - Punta Cana (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -4999,7 +4999,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "La Vega",
   "provinceId": "la-vega",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en La Vega · Tel. +1 809-222-4010",
   "description": "PELE KITCHEN GRILL es un establecimiento de restaurante en  (La Vega), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5010,7 +5010,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", La Vega",
+  "address": "La Vega",
   "phone": "+1 809-222-4010",
   "openingHours": "",
   "cuisineType": [
@@ -5028,7 +5028,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Puerto Plata · Tel. +1 829-543-9650",
   "description": "PESCADERIA LOS PRIMOS V&G es un establecimiento de restaurante en  (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5039,7 +5039,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Puerto Plata",
+  "address": "Puerto Plata",
   "phone": "+1 829-543-9650",
   "openingHours": "",
   "cuisineType": [
@@ -5057,7 +5057,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Puerto Plata",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Puerto Plata, Puerto Plata · Tel. +1 809-223-8342",
   "description": "PESCADERIA MAIMON MULTISERVICES QUINTINO VENTURA es un establecimiento de restaurante en Puerto Plata (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5086,7 +5086,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago · Tel. +1 809-274-7492",
   "description": "PIZZARELLI es un establecimiento de restaurante en  (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5097,7 +5097,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santiago",
+  "address": "Santiago",
   "phone": "+1 809-274-7492",
   "openingHours": "",
   "cuisineType": [
@@ -5115,7 +5115,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Los Ríos",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Los Ríos, Distrito Nacional · Tel. +1 809-540-1644",
   "description": "Pizzarelli - Los Rios es un establecimiento de restaurante en Los Ríos (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5144,7 +5144,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Ciudad Nueva",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Ciudad Nueva, Distrito Nacional · Tel. +1 809-540-1644",
   "description": "Pizzarelli - Malecon es un establecimiento de restaurante en Ciudad Nueva (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5173,7 +5173,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Cancino",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Cancino, Santo Domingo · Tel. +1 809-540-1644",
   "description": "Pizzarelli - Megacentro es un establecimiento de restaurante en Cancino (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5202,7 +5202,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Palma Real",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Palma Real, La Altagracia · Tel. +1 809-540-1644",
   "description": "Pizzarelli - Multiplaza Higuey es un establecimiento de restaurante en Palma Real (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5231,7 +5231,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Villa Juana",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Villa Juana, Distrito Nacional · Tel. +1 809-540-1644",
   "description": "Pizzarelli - Sambil es un establecimiento de restaurante en Villa Juana (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5260,7 +5260,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago · Tel. +1 809-583-4828",
   "description": "PIZZERIA LA ANTILLANA es un establecimiento de restaurante en  (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5271,7 +5271,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santiago",
+  "address": "Santiago",
   "phone": "+1 809-583-4828",
   "openingHours": "",
   "cuisineType": [
@@ -5289,7 +5289,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Cancino",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Cancino, Santo Domingo · Tel. +1 809-955-2727",
   "description": "POLLOS VICTORINA es un establecimiento de restaurante en Cancino (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5318,7 +5318,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "La Fe",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en La Fe, Distrito Nacional · Tel. +1 809-955-2727",
   "description": "POLLOS VICTORINA es un establecimiento de restaurante en La Fe (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5347,7 +5347,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Los Restauradores",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Los Restauradores, Distrito Nacional · Tel. +1 809-955-2727",
   "description": "POLLOS VICTORINA es un establecimiento de restaurante en Los Restauradores (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5376,7 +5376,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Ensanche Naco",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Ensanche Naco, Distrito Nacional · Tel. +1 809-955-2727",
   "description": "POLLOS VICTORINA es un establecimiento de restaurante en Ensanche Naco (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5405,7 +5405,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Ensanche Serrallés",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Ensanche Serrallés, Distrito Nacional · Tel. +1 809-955-2727",
   "description": "POLLOS VICTORINA es un establecimiento de restaurante en Ensanche Serrallés (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5434,7 +5434,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "La Romana",
   "province": "La Romana",
   "provinceId": "la-romana",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en La Romana, La Romana · Tel. +1 809-955-2727",
   "description": "POLLOS VICTORINA es un establecimiento de restaurante en La Romana (La Romana), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5463,7 +5463,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Arroyo Hondo",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Arroyo Hondo, Distrito Nacional · Tel. +1 809-955-2727",
   "description": "POLLOS VICTORINA es un establecimiento de restaurante en Arroyo Hondo (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5492,7 +5492,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Punta Cana",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Punta Cana, La Altagracia · Tel. +1 809-955-2727",
   "description": "POLLOS VICTORINA es un establecimiento de restaurante en Punta Cana (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5521,7 +5521,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "La Romana",
   "provinceId": "la-romana",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en La Romana · Tel. +1 809-955-2727",
   "description": "POLLOS VICTORINA es un establecimiento de restaurante en  (La Romana), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5532,7 +5532,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", La Romana",
+  "address": "La Romana",
   "phone": "+1 809-955-2727",
   "openingHours": "",
   "cuisineType": [
@@ -5550,7 +5550,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago · Tel. +1 809-955-2727",
   "description": "POLLOS VICTORINA es un establecimiento de restaurante en  (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5561,7 +5561,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santiago",
+  "address": "Santiago",
   "phone": "+1 809-955-2727",
   "openingHours": "",
   "cuisineType": [
@@ -5579,7 +5579,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Distrito Nacional · Tel. +1 809-955-2727",
   "description": "POLLOS VICTORINA es un establecimiento de restaurante en  (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5590,7 +5590,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Distrito Nacional",
+  "address": "Distrito Nacional",
   "phone": "+1 809-955-2727",
   "openingHours": "",
   "cuisineType": [
@@ -5608,7 +5608,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santo Domingo · Tel. +1 809-955-2727",
   "description": "POLLOS VICTORINA es un establecimiento de restaurante en  (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5619,7 +5619,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santo Domingo",
+  "address": "Santo Domingo",
   "phone": "+1 809-955-2727",
   "openingHours": "",
   "cuisineType": [
@@ -5637,7 +5637,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santo Domingo · Tel. +1 809-955-2727",
   "description": "POLLOS VICTORINA es un establecimiento de restaurante en  (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5648,7 +5648,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santo Domingo",
+  "address": "Santo Domingo",
   "phone": "+1 809-955-2727",
   "openingHours": "",
   "cuisineType": [
@@ -5666,7 +5666,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago · Tel. +1 809-955-2727",
   "description": "POLLOS VICTORINA (SANTIAGO CENTER) es un establecimiento de restaurante en  (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5677,7 +5677,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santiago",
+  "address": "Santiago",
   "phone": "+1 809-955-2727",
   "openingHours": "",
   "cuisineType": [
@@ -5695,7 +5695,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Puerto Plata · Tel. +1 809-399-2927",
   "description": "PUNTA RUCIA BLUE ISLAND-PRBI″, es un establecimiento de restaurante en  (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5706,7 +5706,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Puerto Plata",
+  "address": "Puerto Plata",
   "phone": "+1 809-399-2927",
   "openingHours": "",
   "cuisineType": [
@@ -5724,7 +5724,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Sabana Buey",
   "province": "Peravia",
   "provinceId": "peravia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Sabana Buey, Peravia · Tel. +1 829-213-8200",
   "description": "PUNTARENA CASA CLUB es un establecimiento de restaurante en Sabana Buey (Peravia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5753,7 +5753,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "El Batey",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en El Batey, Puerto Plata · Tel. +1 809-571-4070",
   "description": "Rancho El Rico es un establecimiento de restaurante en El Batey (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5782,7 +5782,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Hato Mayor",
   "provinceId": "hato-mayor",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Hato Mayor · Tel. +1 809-552-3094",
   "description": "RANCHO TURISTICO LA JARDA P.Z. es un establecimiento de restaurante en  (Hato Mayor), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5793,7 +5793,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Hato Mayor",
+  "address": "Hato Mayor",
   "phone": "+1 809-552-3094",
   "openingHours": "",
   "cuisineType": [
@@ -5811,7 +5811,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Playa Grande",
   "province": "María Trinidad Sánchez",
   "provinceId": "maria-trinidad-sanchez",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Playa Grande, María Trinidad Sánchez · Tel. +1 809-338-4200",
   "description": "Rest. The Point Tree es un establecimiento de restaurante en Playa Grande (María Trinidad Sánchez), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5840,7 +5840,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Playa Bavaro",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Playa Bavaro, La Altagracia · Tel. +1 809-552-0645",
   "description": "RESTAURANT CAPITANCOOK es un establecimiento de restaurante en Playa Bavaro (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5869,7 +5869,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Distrito Nacional · Tel. +1 809-562-3389",
   "description": "Restaurant Sully es un establecimiento de restaurante en  (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5880,7 +5880,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Distrito Nacional",
+  "address": "Distrito Nacional",
   "phone": "+1 809-562-3389",
   "openingHours": "",
   "cuisineType": [
@@ -5898,7 +5898,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Centro Ciudad",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Centro Ciudad, Puerto Plata · Tel. +1 809-544-5500",
   "description": "RESTAURANT TIPICO LA PONDEROSA DEL MAR es un establecimiento de restaurante en Centro Ciudad (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5927,7 +5927,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Callejón De La Loma",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Callejón De La Loma, Puerto Plata · Tel. +1 829-447-5020",
   "description": "RESTAURANTE BLISS es un establecimiento de restaurante en Callejón De La Loma (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5956,7 +5956,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Samana",
   "province": "Samaná",
   "provinceId": "samana",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Samana, Samaná · Tel. +1 809-732-0099",
   "description": "RESTAURANTE CAROBA es un establecimiento de restaurante en Samana (Samaná), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -5985,7 +5985,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Mirador Sur",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante Gourmet & Cueva Natural con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante Gourmet & Cueva Natural en Mirador Sur, Distrito Nacional · Tel. +1 809-533-2818",
   "description": "Restaurante El Mesón de la Cava es un establecimiento de restaurante gourmet & cueva natural en Mirador Sur (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6014,7 +6014,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Zona Colonial",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Zona Colonial, Distrito Nacional · Tel. +1 809-508-1818",
   "description": "RESTAURANTE EL PATIO DE LAS MERCEDES es un establecimiento de restaurante en Zona Colonial (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6043,7 +6043,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Distrito Nacional · Tel. +1 809-508-1818",
   "description": "RESTAURANTE EL ZOLA es un establecimiento de restaurante en  (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6054,7 +6054,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Distrito Nacional",
+  "address": "Distrito Nacional",
   "phone": "+1 809-508-1818",
   "openingHours": "",
   "cuisineType": [
@@ -6072,7 +6072,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Playa Nueva Romana",
   "province": "La Romana",
   "provinceId": "la-romana",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Playa Nueva Romana, La Romana · Tel. +1 809-547-1654",
   "description": "Restaurante Hoyo 19 Bahia Principe Residences es un establecimiento de restaurante en Playa Nueva Romana (La Romana), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6101,7 +6101,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Ensanche Naco",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Ensanche Naco, Distrito Nacional · Tel. +1 809-368-3030",
   "description": "RESTAURANTE LA FORCHETTA es un establecimiento de restaurante en Ensanche Naco (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6130,7 +6130,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Costa Dorada",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Costa Dorada, Puerto Plata · Tel. +1 829-262-0077",
   "description": "RESTAURANTE MARTIRES es un establecimiento de restaurante en Costa Dorada (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6159,7 +6159,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Cabeza De Toro",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Cabeza De Toro, La Altagracia · Tel. +1 809-933-3171",
   "description": "Restaurante Pearl Beach Club es un establecimiento de restaurante en Cabeza De Toro (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6188,7 +6188,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Punta Cana",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Punta Cana, La Altagracia · Tel. +1 809-541-2715",
   "description": "Restaurante Playa Blanca es un establecimiento de restaurante en Punta Cana (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6217,7 +6217,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago · Tel. +1 809-581-8500",
   "description": "Sabrass es un establecimiento de restaurante en  (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6228,7 +6228,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santiago",
+  "address": "Santiago",
   "phone": "+1 809-581-8500",
   "openingHours": "",
   "cuisineType": [
@@ -6246,7 +6246,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Puerto Plata",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Puerto Plata, Puerto Plata · Tel. +1 809-959-4771",
   "description": "SAMBALU LATIN  EATERY es un establecimiento de restaurante en Puerto Plata (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6275,7 +6275,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Bavaro",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Bavaro, La Altagracia · Tel. +1 829-570-6093",
   "description": "Santa Mulata restaurant & Bar es un establecimiento de restaurante en Bavaro (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6304,7 +6304,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Sosúa",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Sosúa, Puerto Plata · Tel. +1 809-571-0722",
   "description": "SERENADE OCEAN CABARETE RESTAURANTE, BAR & LOUNGE es un establecimiento de restaurante en Sosúa (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6333,7 +6333,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "El Batey",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en El Batey, Puerto Plata · Tel. +1 809-571-2143",
   "description": "SHIRA LOWE CAFE CUBANO es un establecimiento de restaurante en El Batey (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6362,7 +6362,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Las Terrenas",
   "province": "Samaná",
   "provinceId": "samana",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Las Terrenas, Samaná · Tel. +1 809-563-1273",
   "description": "Solmarella By Donoma es un establecimiento de restaurante en Las Terrenas (Samaná), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6391,7 +6391,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Santiago",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago, Santiago · Tel. +1 809-583-0660",
   "description": "SQUARE ONE es un establecimiento de restaurante en Santiago (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6420,7 +6420,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Distrito Nacional · Tel. +1 809-732-4462",
   "description": "Starbucks es un establecimiento de restaurante en  (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6431,7 +6431,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Distrito Nacional",
+  "address": "Distrito Nacional",
   "phone": "+1 809-732-4462",
   "openingHours": "",
   "cuisineType": [
@@ -6449,7 +6449,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "La Romana",
   "provinceId": "la-romana",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en La Romana · Tel. +1 809-732-4462",
   "description": "Starbucks es un establecimiento de restaurante en  (La Romana), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6460,7 +6460,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", La Romana",
+  "address": "La Romana",
   "phone": "+1 809-732-4462",
   "openingHours": "",
   "cuisineType": [
@@ -6478,7 +6478,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Distrito Nacional · Tel. +1 809-732-4462",
   "description": "Starbucks es un establecimiento de restaurante en  (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6489,7 +6489,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Distrito Nacional",
+  "address": "Distrito Nacional",
   "phone": "+1 809-732-4462",
   "openingHours": "",
   "cuisineType": [
@@ -6507,7 +6507,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Distrito Nacional · Tel. +1 809-732-4462",
   "description": "Starbucks es un establecimiento de restaurante en  (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6518,7 +6518,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Distrito Nacional",
+  "address": "Distrito Nacional",
   "phone": "+1 809-732-4462",
   "openingHours": "",
   "cuisineType": [
@@ -6536,7 +6536,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago · Tel. +1 809-732-4462",
   "description": "Starbucks es un establecimiento de restaurante en  (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6547,7 +6547,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santiago",
+  "address": "Santiago",
   "phone": "+1 809-732-4462",
   "openingHours": "",
   "cuisineType": [
@@ -6565,7 +6565,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santo Domingo · Tel. +1 809-732-4462",
   "description": "Starbucks es un establecimiento de restaurante en  (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6576,7 +6576,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santo Domingo",
+  "address": "Santo Domingo",
   "phone": "+1 809-732-4462",
   "openingHours": "",
   "cuisineType": [
@@ -6594,7 +6594,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Distrito Nacional · Tel. +1 809-732-4462",
   "description": "Starbucks es un establecimiento de restaurante en  (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6605,7 +6605,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Distrito Nacional",
+  "address": "Distrito Nacional",
   "phone": "+1 809-732-4462",
   "openingHours": "",
   "cuisineType": [
@@ -6623,7 +6623,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Los Mina Norte",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Los Mina Norte, Santo Domingo · Tel. +1 809-732-4462",
   "description": "STARBUCKS es un establecimiento de restaurante en Los Mina Norte (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6652,7 +6652,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Arroyo Hondo",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Arroyo Hondo, Distrito Nacional · Tel. +1 809-732-4462",
   "description": "STARBUCKS -Galería 360 es un establecimiento de restaurante en Arroyo Hondo (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6681,7 +6681,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Distrito Nacional · Tel. +1 809-732-4462",
   "description": "Starbucks -Piantini es un establecimiento de restaurante en  (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6692,7 +6692,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Distrito Nacional",
+  "address": "Distrito Nacional",
   "phone": "+1 809-732-4462",
   "openingHours": "",
   "cuisineType": [
@@ -6710,7 +6710,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Bella Vista",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Bella Vista, Distrito Nacional · Tel. +1 809-979-5230",
   "description": "Starbucks ( Downtown Center) es un establecimiento de restaurante en Bella Vista (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6739,7 +6739,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Aila",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Aila, Santo Domingo · Tel. +1 809-732-4462",
   "description": "Starbucks (AILA) es un establecimiento de restaurante en Aila (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6768,7 +6768,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Piantini",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Piantini, Distrito Nacional · Tel. +1 809-979-5230",
   "description": "Starbucks (Plaza Acropolis) es un establecimiento de restaurante en Piantini (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6797,7 +6797,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Playa Cabeza De Toro",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Playa Cabeza De Toro, La Altagracia · Tel. +1 809-732-4462",
   "description": "STARBUCKS- BLUE MALL PUNTA CANA es un establecimiento de restaurante en Playa Cabeza De Toro (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6826,7 +6826,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Gazcue",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Gazcue, Distrito Nacional · Tel. +1 809-732-4462",
   "description": "Starbucks- UNIBE es un establecimiento de restaurante en Gazcue (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6855,7 +6855,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "San Isidro",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en San Isidro, Santo Domingo · Tel. +1 809-732-4462",
   "description": "Starbucks-Metro Plaza es un establecimiento de restaurante en San Isidro (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6884,7 +6884,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "La Romana",
   "province": "San Pedro de Macorís",
   "provinceId": "san-pedro-de-macoris",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en La Romana, San Pedro de Macorís · Tel. +1 809-547-1654",
   "description": "TASTEE PLAYA NUEVA ROMANA es un establecimiento de restaurante en La Romana (San Pedro de Macorís), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6913,7 +6913,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Piantini",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Piantini, Distrito Nacional · Tel. +1 809-819-1648",
   "description": "TGI FRIDAY′S es un establecimiento de restaurante en Piantini (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6942,7 +6942,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Santiago - Centro Ciudad",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago - Centro Ciudad, Santiago · Tel. +1 809-819-1648",
   "description": "TGI FRIDAYS (SANTIAGO) es un establecimiento de restaurante en Santiago - Centro Ciudad (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -6971,7 +6971,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Arena Gorda",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Arena Gorda, La Altagracia · Tel. +1 829-467-3104",
   "description": "THE BEACH CLUB CANA BAY es un establecimiento de restaurante en Arena Gorda (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -7000,7 +7000,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Punta Cana",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Punta Cana, La Altagracia · Tel. +1 829-380-2754",
   "description": "THE TAP ROOM es un establecimiento de restaurante en Punta Cana (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -7029,7 +7029,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Bonao",
   "province": "Monseñor Nouel",
   "provinceId": "monsenor-nouel",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Bonao, Monseñor Nouel · Tel. +1 809-296-1101",
   "description": "TIPICO BONAO (NORTE) es un establecimiento de restaurante en Bonao (Monseñor Nouel), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -7058,7 +7058,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Bonao",
   "province": "Monseñor Nouel",
   "provinceId": "monsenor-nouel",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Bonao, Monseñor Nouel · Tel. +1 809-525-3941",
   "description": "TIPICO BONAO (SUR) es un establecimiento de restaurante en Bonao (Monseñor Nouel), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -7087,7 +7087,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Puerto Plata · Tel. +1 809-224-1198",
   "description": "TOSTACOS es un establecimiento de restaurante en  (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -7098,7 +7098,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Puerto Plata",
+  "address": "Puerto Plata",
   "phone": "+1 809-224-1198",
   "openingHours": "",
   "cuisineType": [
@@ -7116,7 +7116,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Bayahibe",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Bayahibe, La Altagracia · Tel. +1 809-833-0626",
   "description": "Tracadero Restaurante es un establecimiento de restaurante en Bayahibe (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -7145,7 +7145,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago · Tel. +1 809-274-7492",
   "description": "TRATTORIA PIZZARELLI es un establecimiento de restaurante en  (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -7156,7 +7156,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santiago",
+  "address": "Santiago",
   "phone": "+1 809-274-7492",
   "openingHours": "",
   "cuisineType": [
@@ -7174,7 +7174,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago · Tel. +1 809-274-7492",
   "description": "TRATTORIA PIZZARELLI es un establecimiento de restaurante en  (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -7185,7 +7185,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santiago",
+  "address": "Santiago",
   "phone": "+1 809-274-7492",
   "openingHours": "",
   "cuisineType": [
@@ -7203,7 +7203,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Punta Cana,",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Punta Cana,, La Altagracia · Tel. +1 809-990-3896",
   "description": "TREBOL- PC RESTAURANT & BAR es un establecimiento de restaurante en Punta Cana, (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -7232,7 +7232,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Puerto Plata · Tel. +1 809-571-3633",
   "description": "VAGAMUNDO COFFEE AND WAFFLES es un establecimiento de restaurante en  (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -7243,7 +7243,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Puerto Plata",
+  "address": "Puerto Plata",
   "phone": "+1 809-571-3633",
   "openingHours": "",
   "cuisineType": [
@@ -7261,7 +7261,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Piantini",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Piantini, Distrito Nacional · Tel. +1 809-399-7476",
   "description": "Victoria by Porterhouse es un establecimiento de restaurante en Piantini (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -7290,7 +7290,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Bella Vista",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Bella Vista, Distrito Nacional · Tel. +1 809-338-0011",
   "description": "VIRALATA es un establecimiento de restaurante en Bella Vista (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -7319,7 +7319,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Higuey",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Higuey, La Altagracia · Tel. +1 809-454-0609",
   "description": "WOWZER BRUNCH Y COFFEE es un establecimiento de restaurante en Higuey (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -7348,7 +7348,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santo Domingo",
   "provinceId": "santo-domingo",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santo Domingo · Tel. +1 809-535-3690",
   "description": "YAO es un establecimiento de restaurante en  (Santo Domingo), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -7359,7 +7359,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santo Domingo",
+  "address": "Santo Domingo",
   "phone": "+1 809-535-3690",
   "openingHours": "",
   "cuisineType": [
@@ -7377,7 +7377,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Distrito Nacional",
   "provinceId": "distrito-nacional",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Distrito Nacional · Tel. +1 809-535-3690",
   "description": "YAO es un establecimiento de restaurante en  (Distrito Nacional), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -7388,7 +7388,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Distrito Nacional",
+  "address": "Distrito Nacional",
   "phone": "+1 809-535-3690",
   "openingHours": "",
   "cuisineType": [
@@ -7406,7 +7406,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "Bàvaro",
   "province": "La Altagracia",
   "provinceId": "la-altagracia",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Bàvaro, La Altagracia · Tel. +1 829-761-2712",
   "description": "Yao (Bávaro) es un establecimiento de restaurante en Bàvaro (La Altagracia), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -7435,7 +7435,7 @@ export const rntRestaurants: Restaurant[] = [
   "destinationName": "",
   "province": "Santiago",
   "provinceId": "santiago",
-  "shortDescription": "Restaurante con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Restaurante en Santiago · Tel. +1 809-382-1549",
   "description": "YEFFRY BELLY COFFEE BAR & SUSHI es un establecimiento de restaurante en  (Santiago), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -7446,7 +7446,7 @@ export const rntRestaurants: Restaurant[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Santiago",
+  "address": "Santiago",
   "phone": "+1 809-382-1549",
   "openingHours": "",
   "cuisineType": [
@@ -7467,7 +7467,7 @@ export const rntBars: Bar[] = [
   "destinationName": "",
   "province": "Puerto Plata",
   "provinceId": "puerto-plata",
-  "shortDescription": "Bar con licencia turística activa en el Registro Nacional Turístico del MITUR. Foto ilustrativa.",
+  "shortDescription": "Bar en Puerto Plata · Tel. +1 809-571-0805",
   "description": "VOYVOY RESTAURANT & BAR es un establecimiento de bar en  (Puerto Plata), registrado en el Registro Nacional Turístico (RNT) del Ministerio de Turismo con la licencia activa.",
   "imageUrl": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1200&h=800&fit=crop&q=80",
   "gallery": [
@@ -7478,7 +7478,7 @@ export const rntBars: Bar[] = [
   "priceRange": "",
   "rating": 0,
   "reviewCount": 0,
-  "address": ", Puerto Plata",
+  "address": "Puerto Plata",
   "phone": "+1 809-571-0805",
   "openingHours": "",
   "barType": "pub",

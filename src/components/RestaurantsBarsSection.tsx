@@ -23,13 +23,13 @@ function onePerProvince<T extends { province: string }>(items: T[], n: number): 
   const seen = new Set<string>();
   return items.filter((x) => !seen.has(x.province) && seen.add(x.province)).slice(0, n);
 }
-const staticRestaurants = onePerProvince(rntRestaurants, 3).map((r) => ({
+const staticRestaurants: RestaurantType[] = onePerProvince(rntRestaurants, 3).map((r) => ({
   id: r.id, slug: r.slug, name: r.name, rating: 0, location: r.address, cuisine: r.cuisineType[0] || "Restaurante",
-  priceRange: "", image: r.imageUrl, openNow: false, speciality: "", photoIsIllustrative: true,
+  priceRange: "", image: r.imageUrl, openNow: false, speciality: "", phone: r.phone, photoIsIllustrative: true,
 }));
-const staticBars = [...rntBars, ...curatedBars.filter((b) => !b.photoIsIllustrative)].slice(0, 3).map((b) => ({
+const staticBars: BarType[] = [...rntBars, ...curatedBars.filter((b) => !b.photoIsIllustrative)].slice(0, 3).map((b) => ({
   id: b.id, slug: b.slug, name: b.name, rating: b.rating, location: b.address, type: b.photoIsIllustrative ? "Bar" : b.barType,
-  specialty: "", image: b.imageUrl, atmosphere: "", photoIsIllustrative: b.photoIsIllustrative,
+  specialty: "", image: b.imageUrl, atmosphere: "", phone: b.phone, photoIsIllustrative: b.photoIsIllustrative,
 }));
 
 interface RestaurantType {
@@ -47,6 +47,7 @@ interface RestaurantType {
   adUrl?: string;
   onAdClick?: () => void;
   photoIsIllustrative?: boolean;
+  phone?: string;
 }
 
 function RestaurantCard({ restaurant, index, t }: { restaurant: RestaurantType; index: number; t: (key: string) => string }) {
@@ -119,7 +120,11 @@ function RestaurantCard({ restaurant, index, t }: { restaurant: RestaurantType; 
             <p className="text-sm text-muted-foreground mb-4">
               <span className="font-medium text-foreground">{t("restaurants.specialty")}</span> {restaurant.speciality}
             </p>
-          ) : restaurant.photoIsIllustrative && <p className="text-xs italic text-muted-foreground mb-4">Licencia turística activa (RNT). Foto ilustrativa, no del local.</p>}
+          ) : restaurant.phone ? (
+            <p className="text-sm text-muted-foreground mb-4">
+              <span className="font-medium text-foreground">Teléfono:</span> <span className="tabular-nums">{restaurant.phone}</span>
+            </p>
+          ) : null}
 
           <div className="flex items-center justify-between pt-4 border-t border-border">
             <Button size="sm" className="gap-1">
@@ -151,6 +156,7 @@ interface BarType {
   adUrl?: string;
   onAdClick?: () => void;
   photoIsIllustrative?: boolean;
+  phone?: string;
 }
 
 function BarCard({ bar, index, t }: { bar: BarType; index: number; t: (key: string) => string }) {
@@ -204,7 +210,7 @@ function BarCard({ bar, index, t }: { bar: BarType; index: number; t: (key: stri
             </div>
             {bar.specialty ? <p className="text-xs text-amber-300 font-medium truncate mt-1">
               🍹 {bar.specialty}
-            </p> : bar.photoIsIllustrative && <p className="text-2xs italic text-white/75 mt-1">Foto ilustrativa, no del local.</p>}
+            </p> : bar.phone ? <p className="text-xs text-white/85 truncate mt-1 tabular-nums">Tel. {bar.phone}</p> : null}
           </div>
 
           <div className="flex items-center justify-between pt-2 border-t border-white/15">

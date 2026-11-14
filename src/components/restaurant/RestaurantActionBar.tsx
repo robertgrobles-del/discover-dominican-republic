@@ -11,7 +11,7 @@ interface RestaurantActionBarProps {
 }
 
 /** Consumo medio por persona según la gama de precio. Es una referencia, no la carta del local. */
-const AVERAGE_SPEND: Record<Restaurant["priceRange"], { dop: string; usd: string }> = {
+const AVERAGE_SPEND: Partial<Record<Restaurant["priceRange"], { dop: string; usd: string }>> = {
   $: { dop: "RD$ 350 – 750", usd: "$6–$12" },
   $$: { dop: "RD$ 750 – 1,600", usd: "$12–$25" },
   $$$: { dop: "RD$ 1,600 – 2,800", usd: "$25–$45" },
@@ -59,14 +59,16 @@ export function RestaurantActionBar({ restaurant }: RestaurantActionBarProps) {
           </div>
 
           <dl className="flex flex-col gap-x-5 gap-y-1.5 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:items-center">
-            <div className="flex items-center gap-1.5">
-              <Wallet className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-              <dt className="sr-only">Consumo promedio por persona</dt>
-              <dd>
-                <span className="font-semibold text-foreground">{spend.dop}</span>{" "}
-                <span className="text-xs">(~{spend.usd} USD) por persona</span>
-              </dd>
-            </div>
+            {spend && (
+              <div className="flex items-center gap-1.5">
+                <Wallet className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                <dt className="sr-only">Consumo promedio por persona</dt>
+                <dd>
+                  <span className="font-semibold text-foreground">{spend.dop}</span>{" "}
+                  <span className="text-xs">(~{spend.usd} USD) por persona</span>
+                </dd>
+              </div>
+            )}
             {restaurant.address && (
               <div className="flex min-w-0 items-center gap-1.5">
                 <MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />

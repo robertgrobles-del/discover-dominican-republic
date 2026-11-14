@@ -128,7 +128,7 @@ export function RestaurantListCard({ restaurant, labels, priority = false }: Res
           </span>
         </div>
 
-        {(restaurant.imageNote || restaurant.photoIsIllustrative) && <p className="text-2xs italic text-muted-foreground">Foto ilustrativa, no del local.</p>}
+        {restaurant.imageNote && <p className="text-2xs italic text-muted-foreground">Imagen de referencia.</p>}
       </div>
     </article>
   );
