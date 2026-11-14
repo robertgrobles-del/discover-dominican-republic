@@ -15,7 +15,6 @@ import whaleSamanaImg from "@/assets/whale-samana.jpg";
 import heroAvif from "@/assets/whale-samana.avif";
 import heroWebp from "@/assets/whale-samana.webp";
 import heroBeachImg from "@/assets/hero-beach.jpg";
-import santoDomingoImg from "@/assets/santo-domingo.jpg";
 import puntaCanaImg from "@/assets/punta-cana.jpg";
 import adLuxuryHotelImg from "@/assets/promo/promo-luxury-hotel.jpg";
 import capCanaImg from "@/assets/cap-cana.jpg";
@@ -24,6 +23,7 @@ import { usePageContent } from "@/lib/pageContent";
 import { useAdBannerList, trackBannerClick, trackBannerImpression, type AdBanner } from "@/hooks/useAdBanners";
 
 import { AdSlotTag } from "@/components/promo/AdSlotTag";
+const ciudadColonialImg = encodeURI("/img/venero-encarnacion-martinez-Ciudad Colonial Santo Domingo Republica Dominicana.jpg");
 
 interface SlideStat {
   icon: typeof Sun;
@@ -98,13 +98,13 @@ const slidesData: SlideData[] = [
   },
   {
     id: 5,
-    image: santoDomingoImg,
+    image: ciudadColonialImg,
     tag: "Patrimonio de la Humanidad UNESCO",
     title: "Ciudad Colonial",
     subtitle: "La Primera Ciudad del Nuevo Mundo",
     description: "Camina por las calles empedradas donde comenzó la historia de América. Arquitectura del siglo XVI, museos primados, catedrales y una vibrante vida cultural y nocturna.",
     card: {
-      image: santoDomingoImg,
+      image: ciudadColonialImg,
       title: "Zona Colonial",
       location: "Santo Domingo",
       rating: 0, // sin valoraciones reales todavía

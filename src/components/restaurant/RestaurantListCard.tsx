@@ -7,7 +7,7 @@ import type { Restaurant } from "@/data/restaurants";
 import { getSafeCoverImage } from "@/lib/imageCovers";
 
 /** Lo que cuesta, en palabras: el símbolo solo no dice nada a quien no conoce la escala. */
-const PRICE_LABEL: Record<Restaurant["priceRange"], string> = { $: "Económico", $$: "Precio medio", $$$: "Precio alto", $$$$: "Alta cocina" };
+const PRICE_LABEL: Record<Restaurant["priceRange"], string> = { $: "Económico", $$: "Precio medio", $$$: "Precio alto", $$$$: "Alta cocina", "": "" };
 
 const reviews = (count: number) => (count >= 1000 ? `${(count / 1000).toFixed(1).replace(".0", "")} mil` : String(count));
 
@@ -64,10 +64,12 @@ export function RestaurantListCard({ restaurant, labels, priority = false }: Res
               <span key={cuisine} className="rounded-full bg-black/55 px-2.5 py-1 text-xs font-medium backdrop-blur-sm">{cuisine}</span>
             ))}
           </div>
-          <span className="shrink-0 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-neutral-900" title={PRICE_LABEL[restaurant.priceRange]}>
-            <span aria-hidden="true">{restaurant.priceRange}</span>
-            <span className="sr-only">{PRICE_LABEL[restaurant.priceRange]}</span>
-          </span>
+          {restaurant.priceRange && (
+            <span className="shrink-0 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-neutral-900" title={PRICE_LABEL[restaurant.priceRange]}>
+              <span aria-hidden="true">{restaurant.priceRange}</span>
+              <span className="sr-only">{PRICE_LABEL[restaurant.priceRange]}</span>
+            </span>
+          )}
         </div>
       </div>
 
@@ -126,7 +128,7 @@ export function RestaurantListCard({ restaurant, labels, priority = false }: Res
           </span>
         </div>
 
-        {restaurant.imageNote && <p className="text-2xs italic text-muted-foreground">Imagen de referencia.</p>}
+        {(restaurant.imageNote || restaurant.photoIsIllustrative) && <p className="text-2xs italic text-muted-foreground">Foto ilustrativa, no del local.</p>}
       </div>
     </article>
   );

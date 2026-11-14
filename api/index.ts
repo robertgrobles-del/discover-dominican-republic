@@ -4,6 +4,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 // Cliente web: habla con Turso por HTTP, sin el módulo nativo de SQLite que no hace falta en Vercel.
 import { createClient, type Client, type InValue } from "@libsql/client/web";
 import { createHmac, randomBytes, randomUUID, scryptSync, timingSafeEqual } from "node:crypto";
+import { RNT_GASTRONOMIA } from "./_rnt_gastronomia.js";
 import { dueDraws, isIsoDate, rdNow, scrapeAndSyncLotteries } from "./scraper/loterias.js";
 
 // Mini backend de staging (Turso/SQLite): acceso al panel, provincias y noticias.
@@ -997,7 +998,7 @@ const MARINAS = ["casa-de-campo", "cap-cana", "ocean-world", "marina-zar-par", "
 export const STATIC_PAGES = [
   "/eventos", "/playas", "/loterias", "/loterias/como-se-gana", "/loterias/juego-responsable", "/loterias/estadisticas", "/requisitos-viaje", "/e-ticket", "/aeropuerto", ...AIRPORTS.map((x) => `/aeropuerto/${x}`),
   "/puertos-marinas", ...PORTS.map((x) => `/puerto/${x}`), ...MARINAS.map((x) => `/marina/${x}`),
-  "/provincias", "/negocios", "/anunciate", "/registra-tu-negocio", "/contacto", "/privacidad", "/terminos",
+  "/provincias", "/restaurante", ...RNT_GASTRONOMIA.map((x) => x.path), "/negocios", "/anunciate", "/registra-tu-negocio", "/contacto", "/privacidad", "/terminos",
 ];
 
 /** Fichas públicas que salen de Turso además de las noticias: eventos vigentes, playas, provincias, negocios y loterías. */
@@ -1189,7 +1190,9 @@ function llmsTxt(rows: NewsRow[], extras: PublicExtras = { events: [], businesse
     + `- [Números calientes y fríos](${siteUrl()}/loterias/estadisticas): cuántas veces salió cada número por sorteo y cuándo salió por última vez.\n`
     + `- [Juego responsable](${siteUrl()}/loterias/juego-responsable): consejos, señales de alerta y dónde pedir ayuda en RD.\n`
     + `- [Eventos en República Dominicana](${siteUrl()}/eventos): conciertos, festivales y deportes con fecha, lugar y provincia.\n`
-    + `- [Directorio de negocios turísticos](${siteUrl()}/negocios): negocios y servicios turísticos por provincia.\n\n`
+    + `- [Directorio de negocios turísticos](${siteUrl()}/negocios): negocios y servicios turísticos por provincia.\n`
+    + `- [Restaurantes de República Dominicana](${siteUrl()}/restaurante): restaurantes, cafeterías y bares, con ${RNT_GASTRONOMIA.length} fichas con licencia turística activa en el RNT del MITUR.\n\n`
+    + `## Restaurantes y bares del Registro Nacional Turístico\n\n${RNT_GASTRONOMIA.map((x) => `- [${x.name}](${siteUrl()}${x.path}): ${x.kind} en ${x.province}, licencia turística activa.`).join("\n")}\n\n`
     + `## Opcional\n\n- [Todas las noticias en un solo archivo](${siteUrl()}/llms-full.txt)\n`
     + `- [Listado de noticias](${siteUrl()}/noticias)\n- [Feed RSS](${siteUrl()}/noticias/rss.xml)\n- [Sitemap](${siteUrl()}/sitemap.xml)\n`;
 }

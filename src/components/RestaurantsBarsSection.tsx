@@ -13,87 +13,24 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { useTranslation } from "@/hooks/useI18n";
 import { useTrackedBanner } from "@/hooks/useAdBanners";
-import gastronomyImg from "@/assets/gastronomy.jpg";
-import divingImg from "@/assets/diving.jpg";
-import laBanderaImg from "@/assets/la-bandera.jpg";
-import beachCategoryImg from "@/assets/beach-category.jpg";
 import { SponsoredBadge } from "@/components/promo/SponsoredBadge";
+import { rntRestaurants, rntBars } from "@/data/rntGastronomia";
+import { bars as curatedBars } from "@/data/bars";
 
-// Restaurante patrocinado destacado
-const staticRestaurants = [
-  {
-    id: "sabor-premium",
-    slug: "pat-e-palo",
-    name: "Sabor Premium",
-    rating: 4.9,
-    location: "Zona Colonial, Santo Domingo",
-    cuisine: "Cocina Fusión Caribeña",
-    priceRange: "$$$",
-    image: gastronomyImg,
-    openNow: true,
-    speciality: "Ceviche de Marlín",
-  },
-  {
-    id: "el-conuco",
-    slug: "meson-de-bari",
-    name: "El Conuco Gourmet",
-    rating: 4.7,
-    location: "Piantini, Santo Domingo",
-    cuisine: "Cocina Dominicana Tradicional",
-    priceRange: "$$",
-    image: laBanderaImg,
-    openNow: true,
-    speciality: "La Bandera Dominicana",
-  },
-];
-
-// Bar patrocinado destacado
-const staticBars = [
-  {
-    id: "la-terraza-lounge",
-    slug: "lulu-tasting-bar",
-    name: "La Terraza Lounge",
-    rating: 4.8,
-    location: "Zona Colonial, Santo Domingo",
-    type: "Rooftop Bar",
-    specialty: "Cócteles Artesanales",
-    image: divingImg,
-    atmosphere: "Elegante",
-  },
-  {
-    id: "blue-mall-sky",
-    slug: "onno-s",
-    name: "Sky Bar RD",
-    rating: 4.6,
-    location: "Punta Cana",
-    type: "Beach Bar",
-    specialty: "Mojitos de Frutas",
-    image: beachCategoryImg,
-    atmosphere: "Tropical",
-  },
-  {
-    id: "merengue-club",
-    slug: "la-zona-colonial-pub",
-    name: "Club Merengue",
-    rating: 4.5,
-    location: "Malecón, Santo Domingo",
-    type: "Night Club",
-    specialty: "Mamajuana Premium",
-    image: gastronomyImg,
-    atmosphere: "Vibrante",
-  },
-  {
-    id: "coco-bongo-rd",
-    slug: "coco-bongo-punta-cana",
-    name: "Coco Bongo",
-    rating: 4.9,
-    location: "Bávaro, Punta Cana",
-    type: "Mega Club",
-    specialty: "Shows en Vivo",
-    image: laBanderaImg,
-    atmosphere: "Fiesta Total",
-  },
-];
+// Portada: restaurantes y bares del Registro Nacional Turístico con licencia activa (foto ilustrativa por tipo),
+// uno por provincia para que no salgan todos de la misma zona. Las fichas de Turso y los patrocinados van aparte.
+function onePerProvince<T extends { province: string }>(items: T[], n: number): T[] {
+  const seen = new Set<string>();
+  return items.filter((x) => !seen.has(x.province) && seen.add(x.province)).slice(0, n);
+}
+const staticRestaurants = onePerProvince(rntRestaurants, 3).map((r) => ({
+  id: r.id, slug: r.slug, name: r.name, rating: 0, location: r.address, cuisine: r.cuisineType[0] || "Restaurante",
+  priceRange: "", image: r.imageUrl, openNow: false, speciality: "", photoIsIllustrative: true,
+}));
+const staticBars = [...rntBars, ...curatedBars.filter((b) => !b.photoIsIllustrative)].slice(0, 3).map((b) => ({
+  id: b.id, slug: b.slug, name: b.name, rating: b.rating, location: b.address, type: b.photoIsIllustrative ? "Bar" : b.barType,
+  specialty: "", image: b.imageUrl, atmosphere: "", photoIsIllustrative: b.photoIsIllustrative,
+}));
 
 interface RestaurantType {
   id: string;
@@ -109,6 +46,7 @@ interface RestaurantType {
   isSponsored?: boolean;
   adUrl?: string;
   onAdClick?: () => void;
+  photoIsIllustrative?: boolean;
 }
 
 function RestaurantCard({ restaurant, index, t }: { restaurant: RestaurantType; index: number; t: (key: string) => string }) {
@@ -174,12 +112,14 @@ function RestaurantCard({ restaurant, index, t }: { restaurant: RestaurantType; 
                 {restaurant.location}
               </div>
             </div>
-            <span className="text-primary font-bold">{restaurant.priceRange}</span>
+            {restaurant.priceRange && <span className="text-primary font-bold">{restaurant.priceRange}</span>}
           </div>
 
-          <p className="text-sm text-muted-foreground mb-4">
-            <span className="font-medium text-foreground">{t("restaurants.specialty")}</span> {restaurant.speciality}
-          </p>
+          {restaurant.speciality ? (
+            <p className="text-sm text-muted-foreground mb-4">
+              <span className="font-medium text-foreground">{t("restaurants.specialty")}</span> {restaurant.speciality}
+            </p>
+          ) : restaurant.photoIsIllustrative && <p className="text-xs italic text-muted-foreground mb-4">Licencia turística activa (RNT). Foto ilustrativa, no del local.</p>}
 
           <div className="flex items-center justify-between pt-4 border-t border-border">
             <Button size="sm" className="gap-1">
@@ -210,6 +150,7 @@ interface BarType {
   isSponsored?: boolean;
   adUrl?: string;
   onAdClick?: () => void;
+  photoIsIllustrative?: boolean;
 }
 
 function BarCard({ bar, index, t }: { bar: BarType; index: number; t: (key: string) => string }) {
@@ -251,9 +192,9 @@ function BarCard({ bar, index, t }: { bar: BarType; index: number; t: (key: stri
 
         <div className="absolute inset-x-0 bottom-0 p-4 z-10 space-y-2">
           <div>
-            <span className="inline-block bg-white/15 backdrop-blur-md text-slate-200 text-3xs font-medium px-2 py-0.5 rounded mb-1.5 border border-white/10">
+            {bar.atmosphere && <span className="inline-block bg-white/15 backdrop-blur-md text-slate-200 text-3xs font-medium px-2 py-0.5 rounded mb-1.5 border border-white/10">
               {bar.atmosphere}
-            </span>
+            </span>}
             <h3 className="font-display text-lg font-bold text-white mb-1 group-hover:text-primary transition-colors leading-tight drop-shadow-sm">
               {bar.name}
             </h3>
@@ -261,9 +202,9 @@ function BarCard({ bar, index, t }: { bar: BarType; index: number; t: (key: stri
               <MapPin className="h-3 w-3 text-primary shrink-0" />
               <span className="truncate">{bar.location}</span>
             </div>
-            <p className="text-xs text-amber-300 font-medium truncate mt-1">
+            {bar.specialty ? <p className="text-xs text-amber-300 font-medium truncate mt-1">
               🍹 {bar.specialty}
-            </p>
+            </p> : bar.photoIsIllustrative && <p className="text-2xs italic text-white/75 mt-1">Foto ilustrativa, no del local.</p>}
           </div>
 
           <div className="flex items-center justify-between pt-2 border-t border-white/15">

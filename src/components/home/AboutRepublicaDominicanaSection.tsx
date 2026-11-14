@@ -9,19 +9,19 @@ const cinematicMoments = [
     title: "Bahía de las Águilas",
     location: "Pedernales",
     tag: "Paraíso Virgen",
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=80",
+    image: encodeURI("/img/Bahía de Las Águilas  - Expedia.jpg"),
   },
   {
     title: "Pico Duarte & Cordillera Central",
     location: "Jarabacoa",
     tag: "Techo del Caribe (3,087m)",
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&auto=format&fit=crop&q=80",
+    image: encodeURI("/img/wladimir-matos-reyes-unsplash- Pico Duarte, Dominican Republic.jpg"),
   },
   {
     title: "Ciudad Colonial de 1502",
     location: "Santo Domingo",
     tag: "Primada de América",
-    image: "https://images.unsplash.com/photo-1589561084283-930aa7b1ce50?w=800&auto=format&fit=crop&q=80",
+    image: encodeURI("/img/smailyn-avs-ciudad-colonial - Santo Domingo, República Dominicana.jpg"),
   },
 ];
 

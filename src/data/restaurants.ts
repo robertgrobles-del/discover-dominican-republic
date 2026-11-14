@@ -24,6 +24,8 @@
 // - provinceId: ID de la provincia (ej: 'santo-domingo')
 // - municipalityId: ID del municipio si aplica (opcional)
 
+import { rntRestaurants } from "./rntGastronomia";
+
 export interface Restaurant {
   id: string;
   slug: string;
@@ -41,7 +43,9 @@ export interface Restaurant {
   imageUrl: string;
   gallery: string[];
   signatureDishes: string[];
-  priceRange: '$' | '$$' | '$$$' | '$$$$';
+  priceRange: '$' | '$$' | '$$$' | '$$$$' | ''; // vacío: sin dato (fichas del RNT)
+  photoIsIllustrative?: boolean; // foto genérica por tipo, no del local
+  rntCode?: string; // código del Registro Nacional Turístico
   rating: number;
   reviewCount: number;
   address: string;
@@ -55,7 +59,7 @@ export interface Restaurant {
   isFeatured?: boolean;
 }
 
-export const restaurants: Restaurant[] = [
+const curatedRestaurant: Restaurant[] = [
   // === ZONA COLONIAL ===
   {
     id: 'pat-e-palo',
@@ -420,6 +424,9 @@ export const restaurants: Restaurant[] = [
     isFeatured: true
   }
 ];
+
+/** Fichas curadas primero y después los restaurantes y cafeterías del RNT con licencia activa. */
+export const restaurants: Restaurant[] = [...curatedRestaurant, ...rntRestaurants];
 
 // === FUNCIONES DE UTILIDAD ===
 
