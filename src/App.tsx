@@ -38,6 +38,8 @@ const PuertoDetalle = lazy(() => import("./pages/PuertoDetalle"));
 const MarinaDetalle = lazy(() => import("./pages/MarinaDetalle"));
 const Provincias = lazy(() => import("./pages/Provincias"));
 const ProvinciaDetalle = lazy(() => import("./pages/ProvinciaDetalle"));
+const Restaurantes = lazy(() => import("./pages/Restaurantes"));
+const VidaNocturna = lazy(() => import("./pages/VidaNocturna"));
 const Playas = lazy(() => import("./pages/Playas"));
 const PlayaDetalle = lazy(() => import("./pages/PlayaDetalle"));
 const EstadoPlayas = lazy(() => import("./pages/EstadoPlayas"));
@@ -60,7 +62,7 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const PUBLISHED = [
   "/noticias", "/eventos", "/evento", "/playas", "/playa", "/loterias", "/loteria", "/requisitos-viaje", "/e-ticket",
   "/privacidad", "/terminos", "/contacto", "/anunciate", "/registra-tu-negocio",
-  "/aeropuerto", "/aeropuertos", "/puertos-marinas", "/puerto", "/marina", "/provincias", "/provincia", "/negocios", "/negocio", "/empresa", "/empresas", "/restaurante", "/restaurantes", "/bar", "/vida-nocturna", "/404"
+  "/aeropuerto", "/aeropuertos", "/puertos-marinas", "/puerto", "/marina", "/provincias", "/provincia", "/negocios", "/negocio", "/empresa", "/empresas", "/restaurantes", "/vida-nocturna", "/404"
 ];
 const isPublishedPath = (path: string) => path === "/" || PUBLISHED.some((p) => path === p || path.startsWith(`${p}/`));
 
@@ -187,6 +189,10 @@ function AnimatedRoutes() {
             <Route path="/marina/:slug" element={<MarinaDetalle />} />
             <Route path="/provincias" element={<Provincias />} />
             <Route path="/provincia/:slug" element={<ProvinciaDetalle />} />
+            <Route path="/restaurantes" element={<Restaurantes />} />
+            <Route path="/restaurante" element={<Navigate to="/restaurantes" replace />} />
+            <Route path="/vida-nocturna" element={<VidaNocturna />} />
+            <Route path="/bar" element={<Navigate to="/vida-nocturna" replace />} />
             <Route path="/playas" element={<Playas />} />
             <Route path="/playa" element={<Navigate to="/playas" replace />} />
             <Route path="/playa/:slug" element={<PlayaDetalle />} />

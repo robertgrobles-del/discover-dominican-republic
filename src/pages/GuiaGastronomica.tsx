@@ -325,7 +325,7 @@ export default function GuiaGastronomica() {
             <h1 className="font-display text-4xl md:text-6xl font-bold text-foreground mb-4">{pc.tx("h1.1", "Sabores de República Dominicana")}</h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">{pc.tx("p.1", "Tu portal gastronómico interactivo: consulta menús en PDF o platos detallados, rutas del cacao y marisco, o afilia tu restaurante para patrocinar regalos y rifas.")}</p>
             <div className="flex flex-wrap gap-4 justify-center items-center">
-              <Link to="/restaurante">
+              <Link to="/restaurantes">
                 <Button size="lg" className="gap-2 shadow-lg">
                   <Utensils className="h-4 w-4" />{pc.tx("Button.1", "Ver todos los restaurantes")}</Button>
               </Link>
@@ -392,7 +392,7 @@ export default function GuiaGastronomica() {
                   className="hidden sm:flex gap-1.5 border-primary/40 text-primary"
                 >
                   <PlusCircle className="h-4 w-4" />{" "}{pc.tx("Button.3", "Registrar Local")}</Button>
-                <Link to="/restaurante">
+                <Link to="/restaurantes">
                   <Button variant="outline" size="sm" className="gap-1">{pc.tx("Button.4", "Ver todos")}{" "}<ChevronRight className="h-4 w-4" />
                   </Button>
                 </Link>
@@ -556,7 +556,7 @@ export default function GuiaGastronomica() {
               <div className="flex flex-wrap gap-4 justify-center">
                 <Button size="lg" className="gap-2">
                   <Download className="h-4 w-4" />{pc.tx("Button.7", "Descargar Gratis (PDF)")}</Button>
-                <Link to="/restaurante">
+                <Link to="/restaurantes">
                   <Button size="lg" variant="outline" className="gap-2">{pc.tx("Button.8", "Explorar restaurantes")}{" "}<ArrowRight className="h-4 w-4" />
                   </Button>
                 </Link>

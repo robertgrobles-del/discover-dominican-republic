@@ -328,7 +328,7 @@ export function RestaurantsBarsSection() {
               viewport={{ once: true }}
             >
               <Button variant="link" className="text-primary gap-2" asChild>
-                <Link to="/restaurante">
+                <Link to="/restaurantes">
                   {t("restaurants.viewAll")}
                   <ChevronRight className="h-4 w-4" />
                 </Link>

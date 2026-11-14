@@ -307,9 +307,10 @@ describe("SEO de noticias", () => {
     expect(map).not.toContain("evento-oculto");
     expect(map).toContain("<loc>https://descubrerepdom.com/provincia/santo-domingo</loc>"); // publicada en la prueba de territorio
     expect(map).not.toContain("/provincia/pedernales"); // borrador
-    // Restaurantes del RNT con licencia activa: salen en el sitemap y en llms.txt.
-    expect(map).toContain("<loc>https://descubrerepdom.com/restaurante/jalao-restaurante-cultura</loc>");
-    expect(html(await render("/llms.txt"))).toContain("](https://descubrerepdom.com/restaurante/jalao-restaurante-cultura)");
+    // Listados de restaurantes y bares publicados; sus fichas de detalle todavía no.
+    expect(map).toContain("<loc>https://descubrerepdom.com/restaurantes</loc>");
+    expect(map).not.toContain("/restaurante/"); // fichas de detalle sin publicar
+    expect(html(await render("/llms.txt"))).toContain("](https://descubrerepdom.com/restaurantes)");
     expect(html(await render("/llms.txt"))).toContain("[Festival del sitemap](https://descubrerepdom.com/evento/festival-sitemap)");
     for (const id of [fest, hidden]) await call("DELETE", `/admin/events/${id}`, undefined, auth); // la base es compartida
     expect(map).toContain("<loc>https://descubrerepdom.com/noticias/ballenas-seo</loc>");
