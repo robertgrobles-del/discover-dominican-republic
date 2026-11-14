@@ -24,8 +24,6 @@
 // - provinceId: ID de la provincia (ej: 'santo-domingo')
 // - municipalityId: ID del municipio si aplica (opcional)
 
-import { rntBars } from "./rntGastronomia";
-
 export interface Bar {
   id: string;
   slug: string;
@@ -45,6 +43,7 @@ export interface Bar {
   priceRange: '$' | '$$' | '$$$' | '$$$$' | ''; // vacío: sin dato (fichas del RNT)
   photoIsIllustrative?: boolean; // foto genérica por tipo, no del local
   rntCode?: string; // código del Registro Nacional Turístico
+  hasPage?: boolean; // true: ficha publicada en el panel (Turso) con página de detalle
   rating: number;
   reviewCount: number;
   address: string;
@@ -63,7 +62,7 @@ export interface Bar {
   coverPrice?: number;
 }
 
-const curatedBar: Bar[] = [
+export const bars: Bar[] = [
   // === ZONA COLONIAL ===
   {
     id: 'lulu-tasting-bar',
@@ -387,8 +386,6 @@ const curatedBar: Bar[] = [
   }
 ];
 
-/** Fichas curadas primero y después los bares del RNT con licencia activa. */
-export const bars: Bar[] = [...curatedBar, ...rntBars];
 
 // === FUNCIONES DE UTILIDAD ===
 

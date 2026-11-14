@@ -14,23 +14,24 @@ import { useMemo } from "react";
 import { useTranslation } from "@/hooks/useI18n";
 import { useTrackedBanner } from "@/hooks/useAdBanners";
 import { SponsoredBadge } from "@/components/promo/SponsoredBadge";
-import { rntRestaurants, rntBars } from "@/data/rntGastronomia";
-import { bars as curatedBars } from "@/data/bars";
+import { restaurants as curatedRestaurants, type Restaurant } from "@/data/restaurants";
+import { bars as curatedBars, type Bar } from "@/data/bars";
+import { eateryToBar, eateryToRestaurant, isBarKind, usePublicEateries } from "@/lib/eateries";
 
-// Portada: restaurantes y bares del Registro Nacional Turístico con licencia activa (foto ilustrativa por tipo),
-// uno por provincia para que no salgan todos de la misma zona. Las fichas de Turso y los patrocinados van aparte.
+// Portada: lo publicado en el panel (Turso) y, si aún no hay nada, las fichas locales. Uno por provincia para que no
+// salgan todos de la misma zona. Los patrocinados van aparte.
 function onePerProvince<T extends { province: string }>(items: T[], n: number): T[] {
   const seen = new Set<string>();
   return items.filter((x) => !seen.has(x.province) && seen.add(x.province)).slice(0, n);
 }
-const staticRestaurants: RestaurantType[] = onePerProvince(rntRestaurants, 3).map((r) => ({
-  id: r.id, slug: r.slug, name: r.name, rating: 0, location: r.address, cuisine: r.cuisineType[0] || "Restaurante",
-  priceRange: "", image: r.imageUrl, openNow: false, speciality: "", phone: r.phone, photoIsIllustrative: true,
-}));
-const staticBars: BarType[] = [...rntBars, ...curatedBars.filter((b) => !b.photoIsIllustrative)].slice(0, 3).map((b) => ({
-  id: b.id, slug: b.slug, name: b.name, rating: b.rating, location: b.address, type: b.photoIsIllustrative ? "Bar" : b.barType,
-  specialty: "", image: b.imageUrl, atmosphere: "", phone: b.phone, photoIsIllustrative: b.photoIsIllustrative,
-}));
+const toCard = (r: Restaurant): RestaurantType => ({
+  id: r.id, slug: r.slug, name: r.name, rating: r.rating, location: r.address || r.destinationName, cuisine: r.cuisineType[0] || "Restaurante",
+  priceRange: r.priceRange, image: r.imageUrl, openNow: false, speciality: r.signatureDishes[0] || "", phone: r.phone,
+});
+const toBarCard = (b: Bar): BarType => ({
+  id: b.id, slug: b.slug, name: b.name, rating: b.rating, location: b.address || b.destinationName, type: b.barType === "nightclub" ? "Discoteca" : "Bar",
+  specialty: "", image: b.imageUrl, atmosphere: "", phone: b.phone,
+});
 
 interface RestaurantType {
   id: string;
@@ -260,8 +261,10 @@ export function RestaurantsBarsSection() {
     },
   });
 
+  const { data: eateries = [] } = usePublicEateries();
   const restaurants = useMemo(() => {
-    const items = [...staticRestaurants];
+    const turso = eateries.filter((e) => !isBarKind(e.kind)).map(eateryToRestaurant);
+    const items = onePerProvince(turso.length ? turso : curatedRestaurants, 3).map(toCard);
     const ids = new Set(items.map(r => r.id));
     (dbRestaurants || []).forEach(r => {
       if (!ids.has(r.slug || r.id)) {
@@ -280,10 +283,11 @@ export function RestaurantsBarsSection() {
       }
     });
     return items;
-  }, [dbRestaurants]);
+  }, [dbRestaurants, eateries]);
 
   const bars = useMemo(() => {
-    const items = [...staticBars];
+    const turso = eateries.filter((e) => isBarKind(e.kind)).map(eateryToBar);
+    const items = (turso.length ? turso : curatedBars).slice(0, 3).map(toBarCard);
     const ids = new Set(items.map(b => b.id));
     (dbBars || []).forEach(b => {
       if (!ids.has(b.slug || b.id)) {
@@ -301,7 +305,7 @@ export function RestaurantsBarsSection() {
       }
     });
     return items;
-  }, [dbBars]);
+  }, [dbBars, eateries]);
 
   return (
     <>

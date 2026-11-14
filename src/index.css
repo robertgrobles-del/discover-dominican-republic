@@ -772,7 +772,7 @@ img[src=""] { display: none; }
 .staging-links-off a[href]:not([href="/"]):not([href^="/noticias"]):not([href^="/evento"]):not([href^="/requisitos-viaje"]):not([href^="/e-ticket"]):not([href="/privacidad"]):not([href="/terminos"]) { cursor: default; }
 .staging-links-off article a[href^="http"] { cursor: pointer; }
 /* Fichas de restaurantes y bares sin publicar: sus botones se ven deshabilitados. */
-.staging-links-off a[href^="/restaurante/"] button, .staging-links-off a[href^="/bar/"] button { opacity: .5; cursor: not-allowed; }
+.staging-links-off a[data-unpublished] button { opacity: .5; cursor: not-allowed; }
 
 /* Editor visual de noticias (TipTap): mismo aspecto que NewsBody en la noticia publicada */
 .wp-visual .ProseMirror { min-height: 22rem; padding: 1.25rem; outline: none; line-height: 1.7; }

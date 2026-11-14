@@ -11,9 +11,8 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PageTransition } from "@/components/PageTransition";
 import { SEOHead, generateRestaurantSchema } from "@/components/SEOHead";
-import { getBarBySlug, Bar } from "@/data/bars";
-import { CatalogService } from "@/services/catalogService";
-import { useQuery } from "@tanstack/react-query";
+import type { Bar } from "@/data/bars";
+import { eateryToBar, isBarKind, useCmsEatery } from "@/lib/eateries";
 import { toast } from "sonner";
 import { BarHeroSlider } from "@/components/bar/BarHeroSlider";
 import { BarCocktailsGrid } from "@/components/bar/BarCocktailsGrid";
@@ -60,54 +59,15 @@ export default function BarDetalle() {
   const barTypeLabels = pc.data("barTypeLabels", __pcData.barTypeLabels);
   const faqsNightlife = pc.data("faqsNightlife", __pcData.faqsNightlife);
   const { slug: id } = useParams<{ slug: string }>();
-  const staticBar = id ? getBarBySlug(id) : undefined;
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [id]);
 
-  // Fetch via CatalogService if not found in static data
-  const { data: dbBar, isLoading } = useQuery({
-    queryKey: ['bar-detail', id],
-    queryFn: async () => {
-      if (!id || staticBar) return null;
-      return CatalogService.getBarBySlug(id);
-    },
-    enabled: !!id && !staticBar,
-  });
-
-  // Merge: static takes priority, CatalogService as fallback
-  const rawBar: Bar | undefined = staticBar || (dbBar ? {
-    id: dbBar.id,
-    slug: dbBar.slug || dbBar.id,
-    name: dbBar.name,
-    destinationId: dbBar.destinationId || (dbBar as any).destination_id || '',
-    destinationName: dbBar.destinationName || '',
-    province: dbBar.province || '',
-    barType: (dbBar.barType || (dbBar as any).bar_type || 'cocktail-bar') as Bar['barType'],
-    musicStyle: dbBar.musicStyle || (dbBar as any).music_style || ['Latina', 'Internacional'],
-    priceRange: (dbBar.priceRange || (dbBar as any).price_range || '$$') as Bar['priceRange'],
-    rating: Number(dbBar.rating) || 4.5,
-    reviewCount: dbBar.reviewCount || (dbBar as any).review_count || 50,
-    shortDescription: dbBar.shortDescription || (dbBar as any).short_description || '',
-    description: dbBar.description || '',
-    address: dbBar.address || '',
-    openingHours: dbBar.openingHours || (dbBar as any).opening_hours || '',
-    phone: dbBar.phone,
-    instagram: dbBar.instagram,
-    website: dbBar.website,
-    minimumAge: dbBar.minimumAge || (dbBar as any).minimum_age || 18,
-    dressCode: dbBar.dressCode || (dbBar as any).dress_code || 'Smart Casual',
-    hasCover: dbBar.hasCover ?? (dbBar as any).has_cover ?? false,
-    coverPrice: dbBar.coverPrice || (dbBar as any).cover_price,
-    features: dbBar.features || [],
-    imageUrl: dbBar.imageUrl || (dbBar as any).image_url || '/placeholder.svg',
-    gallery: dbBar.gallery || [],
-    latitude: dbBar.latitude ? Number(dbBar.latitude) : undefined,
-    longitude: dbBar.longitude ? Number(dbBar.longitude) : undefined,
-    isFeatured: dbBar.isFeatured ?? (dbBar as any).is_featured ?? false,
-  } : undefined);
+  // Solo las fichas publicadas en el panel (Turso) tienen página; lo demás es 404.
+  const { data: row, isLoading } = useCmsEatery(id);
+  const rawBar: Bar | undefined = row && isBarKind(row.kind) ? eateryToBar(row) : undefined;
   // Una ficha que viene del backend puede no traer las listas opcionales: sin esto la página se caía.
   const bar = rawBar && { ...rawBar, features: rawBar.features ?? [], gallery: rawBar.gallery ?? [], musicStyle: rawBar.musicStyle ?? [] };
 

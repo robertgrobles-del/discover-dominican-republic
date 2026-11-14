@@ -4,7 +4,7 @@ Estas reglas valen desde ahora para todo el trabajo. Cada regla nueva que pida e
 
 ## Publicar y mostrar contenido
 - No publicar ni mostrar en la web nada nuevo sin que el dueño lo pida o lo apruebe antes: ni secciones, ni tarjetas, ni páginas. Los cambios dentro de `/admin` no cuentan.
-- Lo que se crea en Turso desde el panel sale en la web al publicarse (noticias, eventos, provincias…). Las provincias se publicaron el 2026-11-10 en `/provincias` y `/provincia/<slug>`: solo salen las que están «Publicadas» en el panel.
+- Lo que se crea en Turso desde el panel sale en la web al publicarse (noticias, eventos, provincias…). Restaurantes y bares (tabla `eateries`, panel → Restaurantes y bares): los listados `/restaurantes` y `/vida-nocturna` están publicados; cada ficha `/restaurante/<slug>` o `/bar/<slug>` solo existe si está «Publicada», y los enlaces a las demás se bloquean. Las provincias se publicaron el 2026-11-10 en `/provincias` y `/provincia/<slug>`: solo salen las que están «Publicadas» en el panel.
 - **Sitemap y `llms.txt` siempre al día.** Cada página que se publique, desde el código o como contenido del panel, entra en el sitemap y en `llms.txt` en el mismo cambio:
   - **Página del código:** se añade a `STATIC_PAGES` en `api/index.ts` y al arreglo `PUBLISHED` de `src/App.tsx`. Si es una sección, también lleva su línea en «Guías» de `llmsTxt`.
   - **Tipo de contenido nuevo del panel** (playas, hoteles, municipios…): sus fichas publicadas se añaden en `publicExtras()` (`api/index.ts`), con su URL en `sitemap()` y su sección en `llmsTxt()`. Se suma una prueba que compruebe que la publicada sale y el borrador no.

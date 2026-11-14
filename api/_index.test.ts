@@ -307,9 +307,9 @@ describe("SEO de noticias", () => {
     expect(map).not.toContain("evento-oculto");
     expect(map).toContain("<loc>https://descubrerepdom.com/provincia/santo-domingo</loc>"); // publicada en la prueba de territorio
     expect(map).not.toContain("/provincia/pedernales"); // borrador
-    // Listados de restaurantes y bares publicados; sus fichas de detalle todavía no.
+    // Listados de restaurantes y bares publicados; las fichas del RNT entran en borrador.
     expect(map).toContain("<loc>https://descubrerepdom.com/restaurantes</loc>");
-    expect(map).not.toContain("/restaurante/"); // fichas de detalle sin publicar
+    expect(map).not.toContain("/restaurante/jalao-restaurante-cultura"); // semilla del RNT en borrador
     expect(html(await render("/llms.txt"))).toContain("](https://descubrerepdom.com/restaurantes)");
     expect(html(await render("/llms.txt"))).toContain("[Festival del sitemap](https://descubrerepdom.com/evento/festival-sitemap)");
     for (const id of [fest, hidden]) await call("DELETE", `/admin/events/${id}`, undefined, auth); // la base es compartida
@@ -680,5 +680,40 @@ describe("playas", () => {
     expect(llmsAfter).toContain("/playa/playa-borrador):");
 
     expect((await call("DELETE", `/admin/beaches/${draftId}`, undefined, auth)).status).toBe(204);
+  });
+});
+
+describe("restaurantes y bares", () => {
+  it("siembra el RNT en borrador, valida tipo y ubicación, y solo publica lo publicado", async () => {
+    const auth = bearer(await login("admin@x.do", "clave-segura-123"));
+    const seeded = data<{ id: string; slug: string; status: string; kind: string; province_id: string | null }[]>(await call("GET", "/admin/eateries", undefined, auth));
+    expect(seeded.length).toBeGreaterThanOrEqual(258);
+    expect(seeded.every((e) => e.status === "draft")).toBe(true);
+    const jalao = seeded.find((e) => e.slug === "jalao-restaurante-cultura");
+    expect(jalao?.province_id).toBeTruthy();
+    expect(data<unknown[]>(await call("GET", "/public/eateries"))).toHaveLength(0);
+    expect((await call("GET", "/public/eateries/jalao-restaurante-cultura")).status).toBe(404);
+
+    expect((await call("POST", "/admin/eateries", { slug: "mal-tipo", name: "Malo", kind: "hotel" }, auth)).status).toBe(422);
+    expect((await call("POST", "/admin/eateries", { slug: "mal-precio", name: "Malo", price_range: "$$$$$" }, auth)).status).toBe(422);
+    expect((await call("POST", "/admin/eateries", { slug: "mal-lugar", name: "Malo", province_id: "samana", destination_id: "bavaro" }, auth)).status).toBe(422);
+
+    const bar = data(await call("POST", "/admin/eateries", { slug: "bar-de-prueba", name: "Bar de prueba", kind: "bar", province_id: "samana", phone: "+1 809 555 0101" }, auth)).id as string;
+    let sm = new TextDecoder().decode((await call("GET", "/sitemap.xml")).raw);
+    expect(sm).not.toContain("/bar/bar-de-prueba");
+
+    expect((await call("POST", "/admin/eateries/bulk", { ids: [bar, jalao!.id], patch: { status: "published" } }, auth)).status).toBe(200);
+    const pub = data<{ slug: string; province_name: string | null }[]>(await call("GET", "/public/eateries"));
+    expect(pub.map((e) => e.slug).sort()).toEqual(["bar-de-prueba", "jalao-restaurante-cultura"]);
+    expect(pub.find((e) => e.slug === "bar-de-prueba")?.province_name).toBe("Samaná");
+    sm = new TextDecoder().decode((await call("GET", "/sitemap.xml")).raw);
+    const llms = new TextDecoder().decode((await call("GET", "/llms.txt")).raw);
+    expect(sm).toContain("/bar/bar-de-prueba</loc>");
+    expect(sm).toContain("/restaurante/jalao-restaurante-cultura</loc>");
+    expect(llms).toContain("(https://descubrerepdom.com/bar/bar-de-prueba): Bar. Samaná");
+
+    // Se deja como estaba: la base es compartida entre pruebas.
+    await call("POST", "/admin/eateries/bulk", { ids: [jalao!.id], patch: { status: "draft" } }, auth);
+    expect((await call("DELETE", `/admin/eateries/${bar}`, undefined, auth)).status).toBe(204);
   });
 });

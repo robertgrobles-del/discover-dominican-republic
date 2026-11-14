@@ -19,6 +19,7 @@ import { queryClient } from "@/lib/fastifyClient";
 import { usePageTracking } from "@/hooks/useAnalytics";
 import { captureAndStoreUtmParams } from "@/utils/utm";
 import { useEffect } from "react";
+import { isPublishedEateryPath, usePublicEateries } from "@/lib/eateries";
 
 // Rama staging: solo la landing (sin enlaces activos), el acceso y el panel de administración.
 import Index from "./pages/Index"; // portada en el paquete inicial: sin esperar otro archivo ni el cargador
@@ -40,6 +41,8 @@ const Provincias = lazy(() => import("./pages/Provincias"));
 const ProvinciaDetalle = lazy(() => import("./pages/ProvinciaDetalle"));
 const Restaurantes = lazy(() => import("./pages/Restaurantes"));
 const VidaNocturna = lazy(() => import("./pages/VidaNocturna"));
+const RestauranteDetalle = lazy(() => import("./pages/RestauranteDetalle"));
+const BarDetalle = lazy(() => import("./pages/BarDetalle"));
 const Playas = lazy(() => import("./pages/Playas"));
 const PlayaDetalle = lazy(() => import("./pages/PlayaDetalle"));
 const EstadoPlayas = lazy(() => import("./pages/EstadoPlayas"));
@@ -64,7 +67,8 @@ const PUBLISHED = [
   "/privacidad", "/terminos", "/contacto", "/anunciate", "/registra-tu-negocio",
   "/aeropuerto", "/aeropuertos", "/puertos-marinas", "/puerto", "/marina", "/provincias", "/provincia", "/negocios", "/negocio", "/empresa", "/empresas", "/restaurantes", "/vida-nocturna", "/404"
 ];
-const isPublishedPath = (path: string) => path === "/" || PUBLISHED.some((p) => path === p || path.startsWith(`${p}/`));
+// Fichas de restaurantes y bares: solo las publicadas en el panel (lib/eateries).
+const isPublishedPath = (path: string) => path === "/" || isPublishedEateryPath(path) || PUBLISHED.some((p) => path === p || path.startsWith(`${p}/`));
 
 /**
  * Staging solo publica la landing y las noticias: los enlaces internos a otras secciones no navegan.
@@ -100,6 +104,7 @@ function StaffPreview({ children }: { children: React.ReactNode }) {
 
 function DisableUnpublishedLinks() {
   const { pathname } = useLocation();
+  const { data: eateries } = usePublicEateries(); // llena la lista de fichas publicadas
   useEffect(() => {
     if (!isPublishedPath(pathname)) return; // /login y /admin navegan con normalidad
     const blocked = (target: EventTarget | null) => {
@@ -114,12 +119,20 @@ function DisableUnpublishedLinks() {
     document.addEventListener("click", block, true);
     document.addEventListener("keydown", blockKey, true);
     document.documentElement.classList.add("staging-links-off");
+    // Enlaces a fichas de restaurante o bar sin publicar: se marcan para verse deshabilitados.
+    const mark = () => document.querySelectorAll<HTMLAnchorElement>('a[href^="/restaurante/"], a[href^="/bar/"]').forEach((a) => {
+      a.toggleAttribute("data-unpublished", !isPublishedPath(new URL(a.href).pathname));
+    });
+    mark();
+    const observer = new MutationObserver(mark);
+    observer.observe(document.body, { childList: true, subtree: true });
     return () => {
       document.removeEventListener("click", block, true);
       document.removeEventListener("keydown", blockKey, true);
       document.documentElement.classList.remove("staging-links-off");
+      observer.disconnect();
     };
-  }, [pathname]);
+  }, [pathname, eateries]);
   return null;
 }
 
@@ -193,6 +206,8 @@ function AnimatedRoutes() {
             <Route path="/restaurante" element={<Navigate to="/restaurantes" replace />} />
             <Route path="/vida-nocturna" element={<VidaNocturna />} />
             <Route path="/bar" element={<Navigate to="/vida-nocturna" replace />} />
+            <Route path="/restaurante/:slug" element={<RestauranteDetalle />} />
+            <Route path="/bar/:slug" element={<BarDetalle />} />
             <Route path="/playas" element={<Playas />} />
             <Route path="/playa" element={<Navigate to="/playas" replace />} />
             <Route path="/playa/:slug" element={<PlayaDetalle />} />

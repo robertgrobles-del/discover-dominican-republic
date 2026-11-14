@@ -6,13 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FavoriteButton } from "@/components/FavoriteButton";
-import { BetweenSectionsAd, CompactInlineAd, PanoramaAd, SuperLeaderboardAd, BillboardAd, MediumRectAd } from "@/components/promo";
+import { BetweenSectionsAd, CompactInlineAd, PanoramaAd, SuperLeaderboardAd, BillboardAd } from "@/components/promo";
 import { restaurants as staticRestaurants, type Restaurant } from "@/data/restaurants";
+import { eateryToRestaurant, isBarKind, usePublicEateries } from "@/lib/eateries";
 import { CatalogService } from "@/services/catalogService";
 import { useTranslation } from "@/hooks/useI18n";
 import { CTARegistroEstablecimiento } from "@/components/forms/CTARegistroEstablecimiento";
@@ -23,7 +23,6 @@ import { RestaurantListCard } from "@/components/restaurant/RestaurantListCard";
 import { usePageContent } from "@/lib/pageContent";
 
 
-const priceRanges = ["$", "$$", "$$$", "$$$$"];
 
 const cuisineCategories = [
   { id: "all", label: "Todos", icon: "🍽️" },
@@ -51,21 +50,12 @@ const destinations = [
 export default function Restaurantes() {
   const pc = usePageContent("restaurantes");
   const cuisineCategories = pc.data("cuisineCategories", __pcData.cuisineCategories);
-  const destinations = pc.data("destinations", __pcData.destinations);
   const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedPrice, setSelectedPrice] = useState<string | null>(null);
-  const [selectedDestination, setSelectedDestination] = useState("all");
-  const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState("recomendados");
   const [selectedCuisine, setSelectedCuisine] = useState("all");
   const [dbRestaurants, setDbRestaurants] = useState<Restaurant[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-
-  const popularTags = [
-    t("restaurantes.seaView"), t("restaurantes.romantic"), t("restaurantes.familyFriendly"),
-    t("restaurantes.terrace"), t("restaurantes.reservations"), t("restaurantes.liveMusic")
-  ];
 
   useEffect(() => {
     setIsLoading(true);
@@ -83,11 +73,14 @@ export default function Restaurantes() {
       });
   }, []);
 
+  // Lo publicado en el panel (Turso) manda; las fichas locales y del catálogo completan sin repetir.
+  const { data: eateries = [] } = usePublicEateries();
   const allRestaurants = useMemo(() => {
-    const staticSlugs = new Set(staticRestaurants.map(r => r.slug));
-    const uniqueDb = dbRestaurants.filter(r => !staticSlugs.has(r.slug));
-    return [...staticRestaurants, ...uniqueDb];
-  }, [dbRestaurants]);
+    const turso = eateries.filter((e) => !isBarKind(e.kind)).map(eateryToRestaurant);
+    const seen = new Set(turso.map((r) => r.slug));
+    const rest = [...staticRestaurants, ...dbRestaurants].filter((r) => !seen.has(r.slug) && seen.add(r.slug));
+    return [...turso, ...rest];
+  }, [dbRestaurants, eateries]);
 
   const filteredRestaurants = useMemo(() => {
     let results = [...allRestaurants];
@@ -100,14 +93,11 @@ export default function Restaurantes() {
       const q = searchQuery.toLowerCase();
       results = results.filter(r => r.name.toLowerCase().includes(q) || r.cuisineType.some(c => c.toLowerCase().includes(q)) || r.destinationName.toLowerCase().includes(q));
     }
-    if (selectedPrice) results = results.filter(r => r.priceRange === selectedPrice);
-    if (selectedDestination !== "all") results = results.filter(r => r.destinationId === selectedDestination);
-    if (selectedTag) results = results.filter(r => r.services.some(s => s.toLowerCase().includes(selectedTag.toLowerCase())));
     if (selectedCuisine !== "all") results = results.filter(r => r.cuisineType.some(c => c.toLowerCase().includes(selectedCuisine.toLowerCase())));
     if (sortBy === "rating") results.sort((a, b) => b.rating - a.rating);
     if (sortBy === "name") results.sort((a, b) => a.name.localeCompare(b.name));
     return results;
-  }, [searchQuery, selectedPrice, selectedDestination, selectedTag, selectedCuisine, sortBy]);
+  }, [allRestaurants, searchQuery, selectedCuisine, sortBy]);
 
   return (
     <div className="min-h-dvh bg-background">
@@ -169,57 +159,8 @@ export default function Restaurantes() {
       </div>
 
       <div className="container mx-auto px-4 pb-12">
-        <div className="grid lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-4 space-y-6">
-            <div className="bg-card rounded-xl border border-border p-6 sticky top-24">
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="h3 font-display font-bold text-foreground">{t("restaurantes.filters")}</h2>
-                <Button variant="link" className="text-primary text-sm p-0" onClick={() => { setSelectedPrice(null); setSelectedDestination("all"); setSelectedTag(null); setSelectedCuisine("all"); setSearchQuery(""); }}>
-                  {t("restaurantes.clearAll")}
-                </Button>
-              </div>
-              <Accordion type="multiple" defaultValue={["destino", "precio"]} className="space-y-4">
-                <AccordionItem value="destino" className="border-0">
-                  <AccordionTrigger className="bg-muted rounded-lg px-4 py-3 hover:no-underline">{t("restaurantes.destination")}</AccordionTrigger>
-                  <AccordionContent className="pt-4">
-                    <Select value={selectedDestination} onValueChange={setSelectedDestination}>
-                      <SelectTrigger className="bg-transparent"><SelectValue /></SelectTrigger>
-                      <SelectContent>
-                        {destinations.map(d => (
-                          <SelectItem key={d.id} value={d.id}>{d.labelKey ? t(d.labelKey) : d.label}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem value="precio" className="border-0">
-                  <AccordionTrigger className="bg-muted rounded-lg px-4 py-3 hover:no-underline">{t("restaurantes.price")}</AccordionTrigger>
-                  <AccordionContent className="pt-4">
-                    <div className="flex gap-2">
-                      {priceRanges.map((price) => (
-                        <Button key={price} variant={selectedPrice === price ? "default" : "outline"} size="sm" onClick={() => setSelectedPrice(selectedPrice === price ? null : price)}>{price}</Button>
-                      ))}
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-              <div className="mt-6">
-                <h3 className="h4 text-xs font-medium text-muted-foreground mb-3 uppercase">{t("restaurantes.tags")}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {popularTags.map((tag) => (
-                    <Button key={tag} variant={selectedTag === tag ? "default" : "outline"} size="sm" className="text-xs" onClick={() => setSelectedTag(selectedTag === tag ? null : tag)}>{tag}</Button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Standard IAB Medium Rectangle in Sidebar */}
-            <div className="hidden lg:block">
-              <MediumRectAd showDemo section="guia-gastronomica" />
-            </div>
-          </div>
-
-          <div className="lg:col-span-8">
+        <div>
+          <div>
             <div className="flex items-center justify-between mb-6">
               <div>
                 <span className="text-2xl font-bold text-foreground">{filteredRestaurants.length}</span>
@@ -238,7 +179,7 @@ export default function Restaurantes() {
               </div>
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filteredRestaurants.map((restaurant, index) => (
                 <motion.div key={restaurant.id} className="h-full" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(index, 6) * 0.05 }} viewport={{ once: true }}>
                   <RestaurantListCard restaurant={restaurant} labels={{ sponsored: t("restaurantes.sponsored"), featured: t("restaurantes.featured") }} priority={index < 2} />

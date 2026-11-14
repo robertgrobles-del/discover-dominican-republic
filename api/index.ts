@@ -4,7 +4,6 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 // Cliente web: habla con Turso por HTTP, sin el módulo nativo de SQLite que no hace falta en Vercel.
 import { createClient, type Client, type InValue } from "@libsql/client/web";
 import { createHmac, randomBytes, randomUUID, scryptSync, timingSafeEqual } from "node:crypto";
-import { RNT_GASTRONOMIA } from "./_rnt_gastronomia.js";
 import { dueDraws, isIsoDate, rdNow, scrapeAndSyncLotteries } from "./scraper/loterias.js";
 
 // Mini backend de staging (Turso/SQLite): acceso al panel, provincias y noticias.
@@ -162,7 +161,7 @@ const provinceSpec = (b: Fields) => ({
   color_accent: () => color(b, "color_accent"),
   municipalities: () => jsonList(b, "municipalities", 60),
   places: () => jsonList(b, "places", 80),
-  gallery: () => jsonList(b, "gallery", 60),
+  gallery: () => jsonList(b, "gallery", 60) ?? "[]",
   seo_title: () => str(b, "seo_title", 90),
   seo_description: () => str(b, "seo_description", 200),
   focus_keywords: () => str(b, "focus_keywords", 200),
@@ -210,7 +209,7 @@ const placeSpec = (b: Fields) => ({
   highlights: () => jsonList(b, "highlights", 20),
   image_url: () => url(b, "image_url"),
   image_alt: () => str(b, "image_alt", 300),
-  gallery: () => jsonList(b, "gallery", 60),
+  gallery: () => jsonList(b, "gallery", 60) ?? "[]",
   latitude: () => num(b, "latitude", -90, 90),
   longitude: () => num(b, "longitude", -180, 180),
   seo_title: () => str(b, "seo_title", 90),
@@ -351,7 +350,7 @@ const venueSpec = (b: Fields) => ({
   description: () => str(b, "description", 20000),
   image_url: () => url(b, "image_url"),
   image_alt: () => str(b, "image_alt", 300),
-  gallery: () => jsonList(b, "gallery", 60),
+  gallery: () => jsonList(b, "gallery", 60) ?? "[]",
   address: () => str(b, "address", 300),
   city: () => str(b, "city", 120),
   province: () => str(b, "province", 120),
@@ -387,7 +386,7 @@ const beachSpec = (b: Fields) => ({
   description: () => str(b, "description", 20000),
   image_url: () => url(b, "image_url"),
   image_alt: () => str(b, "image_alt", 300),
-  gallery: () => jsonList(b, "gallery", 60),
+  gallery: () => jsonList(b, "gallery", 60) ?? "[]",
   activities: () => jsonList(b, "activities", 30),
   amenities: () => jsonList(b, "amenities", 30),
   water_color: () => str(b, "water_color", 120),
@@ -403,6 +402,41 @@ const beachSpec = (b: Fields) => ({
   longitude: () => num(b, "longitude", -180, 180),
   rating: () => num(b, "rating", 0, 5) ?? 0, // 0 = sin valoración (la columna en Turso es NOT NULL); la web no la muestra
   is_popular: () => bool(b, "is_popular"),
+  is_featured: () => bool(b, "is_featured"),
+  seo_title: () => str(b, "seo_title", 90),
+  seo_description: () => str(b, "seo_description", 200),
+  status: () => oneOf(b, "status", STATUSES, "draft"),
+  ...locationSpec(b),
+});
+
+export const EATERY_KINDS = ["restaurante", "cafeteria", "bar", "discoteca"];
+export const PRICE_RANGES = ["", "$", "$$", "$$$", "$$$$"];
+// Restaurantes, cafeterías, bares y discotecas. La semilla viene del RNT en borrador (032_eateries.sql).
+const eaterySpec = (b: Fields) => ({
+  slug: slugOf(b, 120),
+  name: () => str(b, "name", 200, true),
+  kind: () => oneOf(b, "kind", EATERY_KINDS, "restaurante"),
+  short_description: () => str(b, "short_description", 300),
+  description: () => str(b, "description", 20000),
+  image_url: () => url(b, "image_url"),
+  image_alt: () => str(b, "image_alt", 300),
+  gallery: () => jsonList(b, "gallery", 60) ?? "[]",
+  cuisine: () => jsonList(b, "cuisine", 20) ?? "[]",
+  specialties: () => jsonList(b, "specialties", 30) ?? "[]",
+  services: () => jsonList(b, "services", 30) ?? "[]",
+  price_range: () => oneOf(b, "price_range", PRICE_RANGES, ""),
+  address: () => str(b, "address", 300),
+  phone: () => str(b, "phone", 40),
+  email: () => str(b, "email", 200),
+  website: () => url(b, "website"),
+  instagram: () => str(b, "instagram", 120),
+  menu_url: () => url(b, "menu_url"),
+  reservation_url: () => url(b, "reservation_url"),
+  opening_hours: () => str(b, "opening_hours", 500),
+  rnt_code: () => str(b, "rnt_code", 60),
+  latitude: () => num(b, "latitude", -90, 90),
+  longitude: () => num(b, "longitude", -180, 180),
+  rating: () => num(b, "rating", 0, 5) ?? 0, // 0 = sin valoración; la web no la muestra
   is_featured: () => bool(b, "is_featured"),
   seo_title: () => str(b, "seo_title", 90),
   seo_description: () => str(b, "seo_description", 200),
@@ -438,7 +472,7 @@ const LOCATION_REFS = {
   municipality_id: ["municipalities", "El municipio indicado no existe"],
   destination_id: ["destinations", "El destino indicado no existe"],
 } as const;
-const LOCATED = new Set<string>(["events", "venues", "destinations", "beaches"]);
+const LOCATED = new Set<string>(["events", "venues", "destinations", "beaches", "eateries"]);
 
 // refs: columnas que apuntan a otra tabla. Se comprueban aquí porque Turso, por HTTP, no garantiza las claves foráneas.
 const TABLES = {
@@ -450,6 +484,7 @@ const TABLES = {
   municipalities: { spec: municipalitySpec, order: "name COLLATE NOCASE", refs: { province_id: ["provinces", "La provincia indicada no existe"] } },
   destinations: { spec: destinationSpec, order: "name COLLATE NOCASE", refs: LOCATION_REFS },
   beaches: { spec: beachSpec, order: "name COLLATE NOCASE", refs: LOCATION_REFS },
+  eateries: { spec: eaterySpec, order: "name COLLATE NOCASE", refs: LOCATION_REFS },
 } as const satisfies Record<string, { spec: (b: Fields) => Record<string, () => unknown>; order: string; refs: Record<string, readonly [string, string]> }>;
 
 async function crud(db: Client, table: keyof typeof TABLES, method: string, id: string | undefined, body: Fields, userId: string): Promise<ApiResponse> {
@@ -468,13 +503,13 @@ async function crud(db: Client, table: keyof typeof TABLES, method: string, id: 
       const n = Number((await db.execute({ sql: "SELECT (SELECT COUNT(*) FROM municipalities WHERE province_id = ?) + (SELECT COUNT(*) FROM destinations WHERE province_id = ?) AS n", args: [id, id] })).rows[0]?.n ?? 0);
       if (n) return err(409, `No se puede eliminar: tiene ${n} municipios o destinos. Elimínalos o muévelos antes`);
       await db.execute({ sql: "UPDATE news SET province_id = NULL WHERE province_id = ?", args: [id] });
-      for (const t of ["events", "venues", "beaches"]) await db.execute({ sql: `UPDATE ${t} SET province_id = NULL WHERE province_id = ?`, args: [id] });
+      for (const t of ["events", "venues", "beaches", "eateries"]) await db.execute({ sql: `UPDATE ${t} SET province_id = NULL WHERE province_id = ?`, args: [id] });
     }
     if (table === "municipalities") {
-      for (const t of ["destinations", "events", "venues", "beaches"]) await db.execute({ sql: `UPDATE ${t} SET municipality_id = NULL WHERE municipality_id = ?`, args: [id] });
+      for (const t of ["destinations", "events", "venues", "beaches", "eateries"]) await db.execute({ sql: `UPDATE ${t} SET municipality_id = NULL WHERE municipality_id = ?`, args: [id] });
     }
     if (table === "destinations") {
-      for (const t of ["events", "venues", "beaches"]) await db.execute({ sql: `UPDATE ${t} SET destination_id = NULL WHERE destination_id = ?`, args: [id] });
+      for (const t of ["events", "venues", "beaches", "eateries"]) await db.execute({ sql: `UPDATE ${t} SET destination_id = NULL WHERE destination_id = ?`, args: [id] });
     }
     if (table === "venues") await db.execute({ sql: "UPDATE events SET venue_id = NULL WHERE venue_id = ?", args: [id] });
     await db.execute({ sql: "DELETE FROM content_translations WHERE entity = ? AND entity_id = ?", args: [table, id] });
@@ -551,6 +586,7 @@ const BULK_FIELDS = {
   municipalities: ["status", "province_id", "kind", "is_capital"],
   destinations: ["status", "province_id", "municipality_id", "kind", "is_popular"],
   beaches: ["status", "beach_type", "wave_intensity", "crowd_level", "access_type", "is_featured", "is_popular", "province_id", "municipality_id", "destination_id"],
+  eateries: ["status", "kind", "price_range", "is_featured", "province_id", "municipality_id", "destination_id"],
 } as const;
 type BulkTable = keyof typeof BULK_FIELDS;
 const MAX_BULK = 500;
@@ -680,6 +716,15 @@ const BEACH_FROM = `FROM beaches b
   LEFT JOIN provinces p ON p.id = b.province_id
   LEFT JOIN municipalities m ON m.id = b.municipality_id
   LEFT JOIN destinations d ON d.id = b.destination_id`;
+const EATERY_PUBLIC = `e.id, e.slug, e.name, e.kind, e.province_id, e.municipality_id, e.destination_id, e.short_description, e.description,
+  e.image_url, e.image_alt, e.gallery, e.cuisine, e.specialties, e.services, e.price_range, e.address, e.phone, e.email, e.website,
+  e.instagram, e.menu_url, e.reservation_url, e.opening_hours, e.rnt_code, e.latitude, e.longitude, e.rating, e.is_featured,
+  e.seo_title, e.seo_description, e.updated_at,
+  p.name AS province_name, p.slug AS province_slug, m.name AS municipality_name, d.name AS destination_name`;
+const EATERY_FROM = `FROM eateries e
+  LEFT JOIN provinces p ON p.id = e.province_id
+  LEFT JOIN municipalities m ON m.id = e.municipality_id
+  LEFT JOIN destinations d ON d.id = e.destination_id`;
 
 async function publicApi(db: Client, path: string, lang?: Lang): Promise<ApiResponse | null> {
   if (path === "/public/provinces") {
@@ -725,6 +770,15 @@ async function publicApi(db: Client, path: string, lang?: Lang): Promise<ApiResp
   if (beach) {
     const r = SLUG.test(beach[1]) ? await db.execute({ sql: `SELECT ${BEACH_PUBLIC} ${BEACH_FROM} WHERE b.status = 'published' AND b.slug = ?`, args: [beach[1]] }) : null;
     return r?.rows[0] ? { status: 200, body: { data: r.rows[0] }, headers: PUBLIC_CACHE } : err(404, "No encontrada");
+  }
+  if (path === "/public/eateries") {
+    const r = await db.execute(`SELECT ${EATERY_PUBLIC} ${EATERY_FROM} WHERE e.status = 'published' ORDER BY e.is_featured DESC, e.rating DESC, e.name COLLATE NOCASE`);
+    return { status: 200, body: { data: r.rows }, headers: PUBLIC_CACHE };
+  }
+  const eatery = path.match(/^\/public\/eateries\/([^/]+)$/);
+  if (eatery) {
+    const r = SLUG.test(eatery[1]) ? await db.execute({ sql: `SELECT ${EATERY_PUBLIC} ${EATERY_FROM} WHERE e.status = 'published' AND e.slug = ?`, args: [eatery[1]] }) : null;
+    return r?.rows[0] ? { status: 200, body: { data: r.rows[0] }, headers: PUBLIC_CACHE } : err(404, "No encontrado");
   }
   if (path === "/public/news") {
     return { status: 200, body: { data: await localizeNews(db, (await listNews(db)).slice(0, 50), lang) }, headers: PUBLIC_CACHE };
@@ -804,8 +858,9 @@ async function mediaAdmin(db: Client, method: string, id: string | undefined, bo
       sql: `SELECT (SELECT COUNT(*) FROM news WHERE cover_url = ? OR body LIKE ?)
                  + (SELECT COUNT(*) FROM provinces WHERE image_url = ? OR description LIKE ?)
                  + (SELECT COUNT(*) FROM beaches WHERE image_url = ? OR gallery LIKE ?)
+                 + (SELECT COUNT(*) FROM eateries WHERE image_url = ? OR gallery LIKE ?)
                  + (SELECT COUNT(*) FROM content_translations WHERE data LIKE ?) AS n`,
-      args: [url, like, url, like, url, like, like],
+      args: [url, like, url, like, url, like, url, like, like],
     });
     const n = Number(used.rows[0]?.n ?? 0);
     if (n) return err(409, `No se puede eliminar: la usa${n === 1 ? "" : "n"} ${n} publicaci${n === 1 ? "ón" : "ones"}`);
@@ -1007,16 +1062,18 @@ interface PublicExtras {
   businesses: { id: string; name: string; province: string | null; description: string | null; created_at: string | null }[];
   provinces: { slug: string; name: string; short_description: string | null; tagline: string | null; image_url: string | null; updated_at: string | null }[];
   beaches: { slug: string; name: string; short_description: string | null; province: string | null; image_url: string | null; updated_at: string | null }[];
+  eateries?: { slug: string; name: string; kind: string; province: string | null; short_description: string | null; image_url: string | null; updated_at: string | null }[];
   lotteries?: { slug: string; name: string; description: string | null; updated_at: string | null }[];
   draws?: { lottery_slug: string; slug: string; name: string; description: string | null; updated_at: string | null }[];
 }
 async function publicExtras(db: Client): Promise<PublicExtras> {
   const indicatorsDb = getIndicatorsDb(db);
-  const [ev, biz, prov, bch, lots, drws] = await Promise.all([
+  const [ev, biz, prov, bch, eat, lots, drws] = await Promise.all([
     db.execute(`SELECT slug, name, short_description, start_date, province, image_url, updated_at FROM events WHERE status = 'published' AND ${EVENT_LIVE} ORDER BY start_date`),
     db.execute("SELECT id, name, province, description, created_at FROM establishment_requests WHERE status = 'approved' ORDER BY name COLLATE NOCASE"),
     db.execute("SELECT slug, name, short_description, tagline, image_url, updated_at FROM provinces WHERE status = 'published' ORDER BY name COLLATE NOCASE"),
     db.execute("SELECT b.slug, b.name, b.short_description, p.name AS province, b.image_url, b.updated_at FROM beaches b LEFT JOIN provinces p ON p.id = b.province_id WHERE b.status = 'published' ORDER BY b.name COLLATE NOCASE"),
+    db.execute("SELECT e.slug, e.name, e.kind, p.name AS province, e.short_description, e.image_url, e.updated_at FROM eateries e LEFT JOIN provinces p ON p.id = e.province_id WHERE e.status = 'published' ORDER BY e.name COLLATE NOCASE"),
     indicatorsDb.execute("SELECT slug, name, description, updated_at FROM lotteries WHERE is_active = 1 ORDER BY name COLLATE NOCASE").catch(() => ({ rows: [] })),
     indicatorsDb.execute("SELECT d.slug, d.name, d.description, d.updated_at, l.slug AS lottery_slug FROM lottery_draws d INNER JOIN lotteries l ON l.id = d.lottery_id WHERE d.is_active = 1 ORDER BY d.draw_time").catch(() => ({ rows: [] })),
   ]);
@@ -1025,6 +1082,7 @@ async function publicExtras(db: Client): Promise<PublicExtras> {
     businesses: biz.rows as unknown as PublicExtras["businesses"],
     provinces: prov.rows as unknown as PublicExtras["provinces"],
     beaches: bch.rows as unknown as PublicExtras["beaches"],
+    eateries: eat.rows as unknown as PublicExtras["eateries"],
     lotteries: lots.rows as unknown as PublicExtras["lotteries"],
     draws: drws.rows as unknown as PublicExtras["draws"],
   };
@@ -1041,6 +1099,10 @@ export function w3cDate(v: string | null | undefined): string | null {
   return Number.isNaN(d.getTime()) ? null : d.toISOString();
 }
 
+const EATERY_LABEL: Record<string, string> = { restaurante: "Restaurante", cafeteria: "Cafetería", bar: "Bar", discoteca: "Discoteca" };
+/** Restaurantes y cafeterías en /restaurante/<slug>; bares y discotecas en /bar/<slug>. */
+const eateryPath = (e: { slug: string; kind: string }) => `${e.kind === "bar" || e.kind === "discoteca" ? "/bar" : "/restaurante"}/${e.slug}`;
+
 function sitemap(rows: NewsRow[], extras: PublicExtras = { events: [], businesses: [], provinces: [], beaches: [] }): string {
   const url = (loc: string, lastmod?: string | null, extra = "") =>
     `<url><loc>${xmlEsc(`${siteUrl()}${loc}`)}</loc>${w3cDate(lastmod) ? `<lastmod>${w3cDate(lastmod)}</lastmod>` : ""}${extra}</url>`;
@@ -1056,6 +1118,8 @@ function sitemap(rows: NewsRow[], extras: PublicExtras = { events: [], businesse
       p.image_url ? `<image:image><image:loc>${xmlEsc(absolute(p.image_url))}</image:loc></image:image>` : "")).join("")
     + extras.beaches.map((b) => url(`/playa/${b.slug}`, b.updated_at,
       b.image_url ? `<image:image><image:loc>${xmlEsc(absolute(b.image_url))}</image:loc></image:image>` : "")).join("")
+    + (extras.eateries || []).map((e) => url(eateryPath(e), e.updated_at,
+      e.image_url ? `<image:image><image:loc>${xmlEsc(absolute(e.image_url))}</image:loc></image:image>` : "")).join("")
     + (extras.lotteries || []).map((l) => url(`/loteria/${l.slug}`, l.updated_at)).join("")
     + (extras.draws || []).map((d) => url(`/loteria/${d.lottery_slug}/${d.slug}`, d.updated_at)).join("")
     + "</urlset>";
@@ -1175,6 +1239,7 @@ function llmsTxt(rows: NewsRow[], extras: PublicExtras = { events: [], businesse
     + `## Noticias\n\n${items || "- Todavía no hay noticias publicadas."}\n\n`
     + (extras.provinces.length ? `## Provincias\n\n${extras.provinces.map((p) => `- [${p.name}](${siteUrl()}/provincia/${p.slug}): ${[p.tagline, p.short_description].filter(Boolean).join(". ")}`).join("\n")}\n\n` : "")
     + (extras.beaches.length ? `## Playas\n\n${extras.beaches.map((b) => `- [${b.name}](${siteUrl()}/playa/${b.slug}): ${[b.province, b.short_description].filter(Boolean).join(". ")}`).join("\n")}\n\n` : "")
+    + ((extras.eateries && extras.eateries.length) ? `## Restaurantes y bares\n\n${extras.eateries.map((e) => `- [${e.name}](${siteUrl()}${eateryPath(e)}): ${[EATERY_LABEL[e.kind], e.province, e.short_description].filter(Boolean).join(". ")}`).join("\n")}\n\n` : "")
     + (extras.events.length ? `## Próximos eventos\n\n${extras.events.map((e) => `- [${e.name}](${siteUrl()}/evento/${e.slug}): ${[e.start_date, e.province, e.short_description].filter(Boolean).join(". ")}`).join("\n")}\n\n` : "")
     + (extras.businesses.length ? `## Negocios del directorio\n\n${extras.businesses.map((b) => `- [${b.name}](${siteUrl()}/negocios/${b.id})${b.province ? `: ${b.province}` : ""}`).join("\n")}\n\n` : "")
     + ((extras.lotteries && extras.lotteries.length) ? `## Loterías Dominicanas\n\n- [Loterías Dominicanas: Resultados en Vivo y Comprobador](${siteUrl()}/loterias): números ganadores de hoy, horarios y estadísticas.\n`
@@ -1191,7 +1256,7 @@ function llmsTxt(rows: NewsRow[], extras: PublicExtras = { events: [], businesse
     + `- [Juego responsable](${siteUrl()}/loterias/juego-responsable): consejos, señales de alerta y dónde pedir ayuda en RD.\n`
     + `- [Eventos en República Dominicana](${siteUrl()}/eventos): conciertos, festivales y deportes con fecha, lugar y provincia.\n`
     + `- [Directorio de negocios turísticos](${siteUrl()}/negocios): negocios y servicios turísticos por provincia.\n`
-    + `- [Restaurantes de República Dominicana](${siteUrl()}/restaurantes): restaurantes y cafeterías, con ${RNT_GASTRONOMIA.length} fichas con licencia turística activa en el RNT del MITUR.\n`
+    + `- [Restaurantes de República Dominicana](${siteUrl()}/restaurantes): restaurantes y cafeterías por provincia.\n`
     + `- [Bares y vida nocturna](${siteUrl()}/vida-nocturna): bares, lounges y discotecas por provincia.\n\n`
     + `## Opcional\n\n- [Todas las noticias en un solo archivo](${siteUrl()}/llms-full.txt)\n`
     + `- [Listado de noticias](${siteUrl()}/noticias)\n- [Feed RSS](${siteUrl()}/noticias/rss.xml)\n- [Sitemap](${siteUrl()}/sitemap.xml)\n`;
@@ -2385,16 +2450,16 @@ export async function handle(req: ApiRequest, db: Client, secret: string, secure
     return formsAdmin(db, forms[1] as FormResource, m, forms[2], body);
   }
 
-  const bulk = path.match(/^\/admin\/(provinces|news|events|venues|municipalities|destinations|beaches)\/bulk$/);
+  const bulk = path.match(/^\/admin\/(provinces|news|events|venues|municipalities|destinations|beaches|eateries)\/bulk$/);
   if (bulk) {
     if (m !== "POST") return err(405, "Método no permitido");
     if (!manager) return err(403, "Solo un editor o administrador edita en lote");
     return bulkEdit(db, bulk[1] as BulkTable, body, user.id);
   }
 
-  const match = path.match(/^\/admin\/(provinces|news|news-categories|events|venues|municipalities|destinations|beaches)(?:\/([A-Za-z0-9-]+))?$/);
+  const match = path.match(/^\/admin\/(provinces|news|news-categories|events|venues|municipalities|destinations|beaches|eateries)(?:\/([A-Za-z0-9-]+))?$/);
   if (match && m !== "GET" && !manager) {
-    if (match[1] !== "news") return err(403, "Solo un editor o administrador modifica provincias, municipios, destinos, playas, categorías, eventos y recintos");
+    if (match[1] !== "news") return err(403, "Solo un editor o administrador modifica provincias, municipios, destinos, playas, restaurantes, categorías, eventos y recintos");
     const denied = await ownNewsGuard(db, m, match[2], body, user.id, roles.includes("autor"));
     if (denied) return denied;
   }

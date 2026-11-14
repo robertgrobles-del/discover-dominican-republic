@@ -14,6 +14,7 @@ import { BetweenSectionsAd, CompactInlineAd } from "@/components/promo";
 import { CatalogService } from "@/services/catalogService";
 import { useQuery } from "@tanstack/react-query";
 import { bars as staticBarsData } from "@/data/bars";
+import { eateryToBar, isBarKind, usePublicEateries } from "@/lib/eateries";
 import { useTranslation } from "@/hooks/useI18n";
 import { CTARegistroEstablecimiento } from "@/components/forms/CTARegistroEstablecimiento";
 import { SorteoLectorBanner } from "@/components/forms/SorteoLectorBanner";
@@ -62,13 +63,17 @@ export default function VidaNocturna() {
     queryFn: () => CatalogService.getBars(),
   });
 
+  // Lo publicado en el panel (Turso) va primero; las fichas locales completan sin repetir.
+  const { data: eateries = [] } = usePublicEateries();
   const allVenues = useMemo(() => {
-    const staticMapped = staticBarsData.map(b => ({
+    const turso = eateries.filter((e) => isBarKind(e.kind)).map(eateryToBar);
+    const tursoSlugs = new Set(turso.map((b) => b.slug));
+    const staticMapped = [...turso, ...staticBarsData.filter((b) => !tursoSlugs.has(b.slug))].map(b => ({
       name: b.name,
       slug: b.slug,
       location: b.destinationName,
       rating: b.rating,
-      description: b.shortDescription,
+      description: b.shortDescription || [b.address, b.phone && `Tel. ${b.phone}`].filter(Boolean).join(" · "),
       tags: [b.dressCode || '', b.musicStyle[0] || ''].filter(Boolean),
       image: b.imageUrl !== '/placeholder.svg' ? b.imageUrl : `https://images.unsplash.com/photo-1572116469696-31de0f17cc34?w=500&h=350&fit=crop`,
       badge: b.barType === 'nightclub' ? '#FiestaExtrema' : b.barType === 'beach-bar' ? '#PlayaVibes' : b.barType === 'rooftop' ? '#RooftopView' : '#ChillZone',
@@ -95,7 +100,7 @@ export default function VidaNocturna() {
       }
     });
     return staticMapped;
-  }, [dbBars]);
+  }, [dbBars, eateries]);
 
   const filteredVenues = useMemo(() => {
     let results = allVenues;

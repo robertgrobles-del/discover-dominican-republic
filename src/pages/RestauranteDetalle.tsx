@@ -9,9 +9,7 @@ import { SEOHead, generateRestaurantSchema } from "@/components/SEOHead";
 import { Skeleton } from "@/components/ui/skeleton";
 import { RestaurantHeroSlider } from "@/components/restaurant/RestaurantHeroSlider";
 import { RestaurantDishesGrid, SignatureDishDetail } from "@/components/restaurant/RestaurantDishesGrid";
-import { RestaurantInteractiveMenuPos } from "@/components/restaurant/RestaurantInteractiveMenuPos";
 import { RestaurantReservationCard } from "@/components/restaurant/RestaurantReservationCard";
-import { RestaurantAmbienceCard } from "@/components/restaurant/RestaurantAmbienceCard";
 import { DetailFloatingBar } from "@/components/detail/DetailFloatingBar";
 import { CommentSection } from "@/components/comments/CommentSection";
 import { TipCalculatorModal } from "@/components/tools/TipCalculatorModal";
@@ -75,48 +73,10 @@ export default function RestauranteDetalle() {
 
   const allImages = [restaurant.imageUrl, ...restaurant.gallery].filter(Boolean);
 
-  const signatureDishesDetailed: SignatureDishDetail[] = (
-    restaurant.signatureDishes.length > 0
-      ? restaurant.signatureDishes
-      : [
-          "Chillo Boca Chica al Coco",
-          "Filete Mignon Criollo",
-          "Risotto de Yautía con Mariscos",
-          "Cacao Bombón Dominicano",
-        ]
-  ).map((dish, i) => {
-    const descriptions = [
-      "Preparado con pesca artesanal fresca, reducción de coco criollo y toques cítricos de naranja agria de monte.",
-      "Corte premium a la parrilla de leña con chimichurri dominicano de hierbas silvestres y puré rústico de yautía.",
-      "Elaboración de autor que fusiona técnicas de alta cocina europea con ingredientes autóctonos de la cordillera central.",
-      "Postre emblemático reinventado con chocolate orgánico de San Francisco de Macorís y frutos del bosque caribeño.",
-    ];
-    const tagsList = [
-      ["Pesca del Día", "Sin Gluten", "Recomendación del Chef"],
-      ["A las Brasas", "Corte Angus", "Firma de la Casa"],
-      ["Orgánico Local", "Plato Estrella"],
-      ["Repostería de Autor", "Cacao Dominicano"],
-    ];
-    const pairings = [
-      "Maridaje sugerido: Vino blanco Albariño o Sauvignon Blanc fresco",
-      "Maridaje sugerido: Cabernet Sauvignon Reserva o Ron Dominicano Imperial",
-      "Maridaje sugerido: Chardonnay con paso por barrica o Cóctel Cítrico",
-      "Maridaje sugerido: Ron Añejo Dominicano Gran Reserva o Café de Altura",
-    ];
-
-    return {
-      title: dish,
-      desc: descriptions[i % descriptions.length],
-      tags: tagsList[i % tagsList.length],
-      pairing: pairings[i % pairings.length],
-      priceEst:
-        restaurant.priceRange === "$$$$"
-          ? `$${32 + i * 8} USD`
-          : restaurant.priceRange === "$$$"
-          ? `$${22 + i * 5} USD`
-          : `$${14 + i * 3} USD`,
-    };
-  });
+  // Solo las especialidades cargadas en el panel, sin descripciones, maridajes ni precios inventados.
+  const signatureDishesDetailed: SignatureDishDetail[] = restaurant.signatureDishes.map((dish) => ({
+    title: dish, desc: "", tags: [], pairing: "", priceEst: "",
+  }));
 
   return (
     <PageTransition>
@@ -167,17 +127,11 @@ export default function RestauranteDetalle() {
               <RestaurantOverviewSection restaurant={restaurant} />
 
               {/* Signature Dishes Grid & Menu */}
-              <div id="restaurant-menu-section">
-                <RestaurantDishesGrid dishes={signatureDishesDetailed} />
-              </div>
-
-              {/* Carta Interactiva & Pre-orden Estilo POS Moderno */}
-              <RestaurantInteractiveMenuPos 
-                restaurantName={restaurant.name}
-              />
-
-              {/* Ambience, Wine & Cocktails */}
-              <RestaurantAmbienceCard />
+              {signatureDishesDetailed.length > 0 && (
+                <div id="restaurant-menu-section">
+                  <RestaurantDishesGrid dishes={signatureDishesDetailed} />
+                </div>
+              )}
 
               {/* FAQs Accordion */}
               <RestaurantFaqAccordion category={restaurant.category} />

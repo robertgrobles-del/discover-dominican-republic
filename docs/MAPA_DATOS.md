@@ -9,7 +9,7 @@ Fuentes revisadas (10-11-2026):
 
 **Regla para agrupar:** lo que se consulta junto (JOIN), se guarda en la misma operación, o depende de provincias y fichas, va en la misma base. Solo se separa lo que crece mucho, se escribe a cada clic, o debe estar aislado por seguridad o por dinero.
 
-Hoy en Turso: `news`, `news_categories`, `provinces` (con todos los componentes de su página), `municipalities`, `destinations`, `beaches`, `media`, `content_translations`, `events`, `venues`, `leads`, `contact_messages`, `establishment_requests`, `establishment_files` y usuarios. Todo lo demás está en Postgres (`backend/`), en Supabase o en `src/data`.
+Hoy en Turso: `news`, `news_categories`, `provinces` (con todos los componentes de su página), `municipalities`, `destinations`, `beaches`, `eateries`, `media`, `content_translations`, `events`, `venues`, `leads`, `contact_messages`, `establishment_requests`, `establishment_files` y usuarios. Todo lo demás está en Postgres (`backend/`), en Supabase o en `src/data`.
 
 ---
 
@@ -22,7 +22,7 @@ Todo lo que se publica y se cruza con provincias. Va junto para poder filtrar po
 | Territorio | `provinces`, `municipalities`, `destinations`; `src/data`: dominicanTerritory, provinceIdentity, provinceEnrichment, destinosData |
 | Naturaleza | `beaches` (Turso), `parks`, `protected_areas`, `rivers`, `caves`, `mountains`, `hot_springs`, `bird_species`, `marine_reports`; `src/data`: beaches, parquesNacionalesData, riosData, nauticaData |
 | Alojamiento | `hotels`, `airbnb_listings`, `operator_rooms`; `src/data`: hotels, hotelDetailData, fallbackAccommodations |
-| Comer y salir | `restaurants`, `bars`, `coffee_experiences`, `recipes`, `shopping_centers`, `souvenirs`, `spas_wellness`; `src/data`: restaurants, bars, recipesData, criolloRecipesData, rutasSaborData, shopping-malls |
+| Comer y salir | `eateries` (Turso: restaurantes, cafeterías, bares y discotecas; semilla del RNT en borrador), `restaurants`, `bars`, `coffee_experiences`, `recipes`, `shopping_centers`, `souvenirs`, `spas_wellness`; `src/data`: restaurants, bars, recipesData, criolloRecipesData, rutasSaborData, shopping-malls |
 | Cultura e historia | `monuments`, `historical_events`, `historical_figures`, `artisanal_workshops`, `audio_guides`, `travel_phrases`, `dictionary_terms`; `src/data`: historyArticles |
 | Ocio y deporte | `stadiums`, `golf_courses`, `theme_parks`, `venues` (Turso), `events` (Turso), `experiences`, `tour_packages`, `dynamic_packages`; `src/data`: venuesData, eventosData, experiences, lidomData |
 | Llegar y moverse | `airports`, `ports_marinas`, `flight_routes`, `toll_routes`, `fuel_prices`, `exchange_rates`, `entry_requirements`, `emergency_contacts`, `clinics`, `webcams`; `src/data`: airports, airlinesData, portsData, puertosDetalleData, marinasDetalleData, transporteData, comoLlegarData, healthCenters, monedaData |

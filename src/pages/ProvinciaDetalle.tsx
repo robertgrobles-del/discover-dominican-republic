@@ -37,6 +37,7 @@ import { getProvinceEnrichedData } from "@/data/provinceEnrichment";
 import { hotels } from "@/data/hotels";
 import { restaurants } from "@/data/restaurants";
 import { bars } from "@/data/bars";
+import { eateryToBar, eateryToRestaurant, isBarKind, usePublicEateries } from "@/lib/eateries";
 import { CatalogService } from "@/services/catalogService";
 import { useQuery } from "@tanstack/react-query";
 import { usePageContent } from "@/lib/pageContent";
@@ -132,10 +133,15 @@ export default function ProvinciaDetalle() {
     return staticItems;
   }, [province, dbHotels, enrichedData]);
 
+  // Restaurantes y bares publicados en el panel (Turso) de esta provincia: van primero.
+  const { data: eateries = [] } = usePublicEateries();
+  const provinceEateries = useMemo(() => (province ? eateries.filter((e) => e.province_slug === province.slug) : []), [eateries, province]);
+
   const provinceRestaurants = useMemo(() => {
     if (!province || province.type !== "provincia") return [];
-    const staticItems = restaurants.filter(
-      r => r.province?.toLowerCase() === province.name.toLowerCase() || r.provinceId === province.id
+    const turso = provinceEateries.filter((e) => !isBarKind(e.kind)).map(eateryToRestaurant);
+    const staticItems = [...turso, ...restaurants.filter((r) => !turso.some((x) => x.slug === r.slug))].filter(
+      r => r.province?.toLowerCase() === province.name.toLowerCase() || r.provinceId === province.id || r.provinceId === province.slug
     ).map(r => ({
       id: r.id, slug: r.slug, name: r.name, imageUrl: getSafeCoverImage(r.imageUrl, "restaurant", r.slug),
       shortDescription: r.shortDescription, rating: r.rating,
@@ -176,12 +182,13 @@ export default function ProvinciaDetalle() {
     }
 
     return staticItems;
-  }, [province, dbRestaurants, enrichedData]);
+  }, [province, dbRestaurants, enrichedData, provinceEateries]);
 
   const provinceBars = useMemo(() => {
     if (!province || province.type !== "provincia") return [];
-    const staticItems = bars.filter(
-      b => b.province?.toLowerCase() === province.name.toLowerCase() || b.provinceId === province.id
+    const turso = provinceEateries.filter((e) => isBarKind(e.kind)).map(eateryToBar);
+    const staticItems = [...turso, ...bars.filter((b) => !turso.some((x) => x.slug === b.slug))].filter(
+      b => b.province?.toLowerCase() === province.name.toLowerCase() || b.provinceId === province.id || b.provinceId === province.slug
     ).map(b => ({
       id: b.id, slug: b.slug, name: b.name, imageUrl: getSafeCoverImage(b.imageUrl, "bar", b.slug),
       barType: b.barType, musicStyle: Array.isArray(b.musicStyle) ? b.musicStyle.join(", ") : b.musicStyle,
@@ -222,7 +229,7 @@ export default function ProvinciaDetalle() {
     }
 
     return staticItems;
-  }, [province, dbBars, enrichedData]);
+  }, [province, dbBars, enrichedData, provinceEateries]);
 
   const provinceDestinations = useMemo(() => {
     if (!province) return [];

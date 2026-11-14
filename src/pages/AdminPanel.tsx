@@ -16,7 +16,7 @@ import { MockDataNotice } from "@/components/MockDataNotice";
 import { Navigate, Link, useSearchParams, useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { adminDashboardApi } from "@/lib/adminDashboardApi";
-import { StagingEventsManager, StagingVenuesManager, StagingPlacesManager, StagingNewsCategoriesManager, StagingNewsManager, StagingProvincesManager, StagingBeachesManager } from "@/components/admin/staging/StagingCrudManager";
+import { StagingEventsManager, StagingVenuesManager, StagingPlacesManager, StagingNewsCategoriesManager, StagingNewsManager, StagingProvincesManager, StagingBeachesManager, StagingEateriesManager } from "@/components/admin/staging/StagingCrudManager";
 import { StagingContactMessagesManager, StagingEstablishmentRequestsManager, StagingLeadsManager } from "@/components/admin/staging/StagingFormsManagers";
 import { MediaLibrary } from "@/components/admin/staging/MediaLibrary";
 import { StagingUsersManager } from "@/components/admin/staging/StagingUsersManager";
@@ -24,7 +24,7 @@ import { StagingLotteriesManager } from "@/components/admin/staging/LotteriesAdm
 import { StagingDashboard } from "@/components/admin/staging/StagingDashboard";
 import { AUTOSAVE_EVENT, RESOURCE_TO_TAB, listLocalDrafts } from "@/components/admin/staging/useDraftAutosave";
 import { ConfirmHost } from "@/components/admin/staging/confirmAction";
-import { Shield, Loader2, Menu, X, ChevronRight, ExternalLink, LogOut, MapPin, Newspaper, Users, Tags, Gift, Building2, Moon, Sun, Image as ImageIcon, LayoutDashboard, Mail, CalendarDays, Landmark, Map as MapIcon, Signpost, Waves, WifiOff, History, Ticket } from "lucide-react";
+import { Shield, Loader2, Menu, X, ChevronRight, ExternalLink, LogOut, MapPin, Newspaper, Users, Tags, Gift, Building2, Moon, Sun, Image as ImageIcon, LayoutDashboard, Mail, CalendarDays, Landmark, Map as MapIcon, Signpost, Waves, Utensils, WifiOff, History, Ticket } from "lucide-react";
 
 type TabCategory = "home" | "editorial" | "catalog" | "data" | "crm" | "system";
 
@@ -53,6 +53,7 @@ const TAB_DESCRIPTIONS: Record<string, string> = {
   eventos: "Cartelera cultural, ferias y propuestas enviadas desde la web",
   recintos: "Teatros, museos, estadios y espacios culturales",
   playas: "Fichas completas de playas: características, seguridad, mapa y galería",
+  restaurantes: "Restaurantes, cafeterías, bares y discotecas: contacto, horario, menú y fotos",
   medios: "Imágenes subidas y biblioteca multimedia reutilizable",
   sorteo: "Participantes registrados desde los formularios del sitio",
   "solicitudes-negocios": "Negocios propuestos para revisar y publicar en el directorio",
@@ -63,7 +64,7 @@ const TAB_DESCRIPTIONS: Record<string, string> = {
 const CATEGORY_CONFIG: Record<TabCategory, { label: string; description: string; order: number }> = {
   home: { label: "Resumen", description: "Visión general del portal", order: 0 },
   editorial: { label: "Editorial", description: "Noticias, eventos, recintos, categorías y biblioteca de medios", order: 1 },
-  catalog: { label: "Guía y lugares", description: "Provincias, municipios, destinos y playas", order: 2 },
+  catalog: { label: "Guía y lugares", description: "Provincias, municipios, destinos, playas, restaurantes y bares", order: 2 },
   data: { label: "Indicadores", description: "Loterías y sus resultados", order: 3 },
   crm: { label: "Comunidad", description: "Solicitudes, mensajes y participantes", order: 3.5 },
   system: { label: "Equipo", description: "Usuarios y permisos", order: 4 },
@@ -82,6 +83,7 @@ const ADMIN_TABS: AdminTab[] = [
   { value: "municipios", label: "Municipios", category: "catalog", capability: "staging.panel", allowRoles: ["admin", "editor"], icon: MapIcon, iconClass: "text-emerald-600", render: () => <StagingPlacesManager kind="municipalities" /> },
   { value: "destinos", label: "Destinos", category: "catalog", capability: "staging.panel", allowRoles: ["admin", "editor"], icon: Signpost, iconClass: "text-teal-500", render: () => <StagingPlacesManager kind="destinations" /> },
   { value: "playas", label: "Playas", category: "catalog", capability: "staging.panel", allowRoles: ["admin", "editor"], icon: Waves, iconClass: "text-cyan-600", render: () => <StagingBeachesManager /> },
+  { value: "restaurantes", label: "Restaurantes y bares", category: "catalog", capability: "staging.panel", allowRoles: ["admin", "editor"], icon: Utensils, iconClass: "text-orange-600", render: () => <StagingEateriesManager /> },
   { value: "eventos", label: "Eventos", category: "editorial", capability: "staging.panel", allowRoles: ["admin", "editor"], icon: CalendarDays, iconClass: "text-rose-500", render: () => <StagingEventsManager /> },
   { value: "recintos", label: "Recintos", category: "editorial", capability: "staging.panel", allowRoles: ["admin", "editor"], icon: Landmark, iconClass: "text-indigo-500", render: () => <StagingVenuesManager /> },
   { value: "loterias", label: "Loterías", category: "data", capability: "staging.panel", allowRoles: ["admin", "editor"], icon: Ticket, iconClass: "text-amber-500", render: () => <StagingLotteriesManager /> },
