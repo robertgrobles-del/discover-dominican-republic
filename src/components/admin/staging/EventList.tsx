@@ -1,6 +1,7 @@
 // Lista de eventos con el aspecto de la de entradas: filtro por estado (incluidos los enviados por el público
 // y los ya terminados), búsqueda y acciones por fila.
 import { useMemo, useState } from "react";
+import { ListPager, usePaged } from "./Pagination";
 import { BulkBar, STATUS_ACTIONS, useChecked } from "./BulkBar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -39,6 +40,7 @@ export function EventList({ rows, onNew, onEdit, onDelete, busy }: {
   [rows, q, view]);
 
   const sel = useChecked(list);
+  const paged = usePaged(list);
   return (
     <section className="space-y-4">
       <div className="flex items-center gap-3">
@@ -69,7 +71,7 @@ export function EventList({ rows, onNew, onEdit, onDelete, busy }: {
             </tr>
           </thead>
           <tbody>
-            {list.length === 0 ? <tr><td colSpan={6} className="p-6 text-muted-foreground">No hay eventos que coincidan.</td></tr> : list.map((r, i) => (
+            {list.length === 0 ? <tr><td colSpan={6} className="p-6 text-muted-foreground">No hay eventos que coincidan.</td></tr> : paged.items.map((r, i) => (
               <tr key={r.id} className={`group align-top ${i % 2 ? "" : "bg-muted/40"}`}>
                 <td className="p-3"><input type="checkbox" aria-label={`Seleccionar ${String(r.name ?? "")}`} className="h-4 w-4" checked={sel.checked.has(r.id)} onChange={() => sel.toggle(r.id)} /></td>
                 <td className="p-3">
@@ -96,6 +98,7 @@ export function EventList({ rows, onNew, onEdit, onDelete, busy }: {
           </tbody>
         </table>
       </div>
+      <ListPager paged={paged} noun="eventos" />
     </section>
   );
 }

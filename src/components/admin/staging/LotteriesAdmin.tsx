@@ -1,6 +1,7 @@
 // Panel de loterías: sorteos y loterías (lista + editor de dos columnas, como Noticias) y sincronización de resultados
 // por fecha o rango de fechas (histórico). Los datos viven en la base de indicadores (api/index.ts → lotteryAdmin).
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { ListPager, usePaged } from "./Pagination";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { ArrowLeft, Loader2, RefreshCw } from "lucide-react";
@@ -132,6 +133,7 @@ function ListView({ kind, onEdit }: { kind: Kind; onEdit: (row: Row | "new") => 
   const lotteryNames = useMemo(() => [...new Set(rows.map((r) => s(r.lottery_name)).filter(Boolean))].sort(), [rows]);
   const list = useMemo(() => rows.filter((r) => (view === "all" || (view === "on") === (Number(r.is_active) === 1)) && (!lot || s(r.lottery_name) === lot)
     && `${s(r.name)} ${s(r.title)} ${s(r.lottery_name)} ${s(r.source_name)}`.toLowerCase().includes(q.trim().toLowerCase())), [rows, q, view, lot]);
+  const paged = usePaged(list);
   const n = { all: rows.length, on: rows.filter((r) => Number(r.is_active) === 1).length, off: rows.filter((r) => Number(r.is_active) !== 1).length };
   const del = useMutation({
     mutationFn: (id: string) => fetchApi(`/admin/${kind}/${id}`, { method: "DELETE" }),
@@ -177,7 +179,7 @@ function ListView({ kind, onEdit }: { kind: Kind; onEdit: (row: Row | "new") => 
             </tr>
           </thead>
           <tbody>
-            {list.length === 0 ? <tr><td colSpan={6} className="p-6 text-muted-foreground">No hay registros que coincidan.</td></tr> : list.map((r, i) => (
+            {list.length === 0 ? <tr><td colSpan={6} className="p-6 text-muted-foreground">No hay registros que coincidan.</td></tr> : paged.items.map((r, i) => (
               <tr key={r.id} className={`group align-top ${i % 2 ? "" : "bg-muted/40"}`}>
                 <td className="p-3">
                   <span className="flex items-center gap-2">
@@ -210,6 +212,7 @@ function ListView({ kind, onEdit }: { kind: Kind; onEdit: (row: Row | "new") => 
           </tbody>
         </table>
       </div>
+      <ListPager paged={paged} noun="registros" />
     </div>
   );
 }

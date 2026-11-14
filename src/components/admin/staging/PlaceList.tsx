@@ -1,5 +1,6 @@
 // Lista de municipios o destinos con el aspecto de la de entradas: estado, provincia, búsqueda y acciones por fila.
 import { useState } from "react";
+import { ListPager, usePaged } from "./Pagination";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useTerritory } from "./LocationPicker";
@@ -38,6 +39,7 @@ export function PlaceList({ kind, rows, onNew, onEdit, onDelete, busy }: {
   const n = { all: rows.length, published: rows.filter((r) => r.status === "published").length, draft: rows.filter((r) => r.status !== "published").length };
   const noun = PLACE_NOUN[kind];
 
+  const paged = usePaged(list);
   return (
     <section className="space-y-4">
       <div className="flex items-center gap-3">
@@ -76,7 +78,7 @@ export function PlaceList({ kind, rows, onNew, onEdit, onDelete, busy }: {
             </tr>
           </thead>
           <tbody>
-            {list.length === 0 ? <tr><td colSpan={5} className="p-6 text-muted-foreground">No hay {noun.many.toLowerCase()} que coincidan.</td></tr> : list.map((r, i) => (
+            {list.length === 0 ? <tr><td colSpan={5} className="p-6 text-muted-foreground">No hay {noun.many.toLowerCase()} que coincidan.</td></tr> : paged.items.map((r, i) => (
               <tr key={r.id} className={`group align-top ${i % 2 ? "" : "bg-muted/40"}`}>
                 <td className="p-3"><input type="checkbox" aria-label={`Seleccionar ${s(r.name)}`} className="h-4 w-4" checked={sel.checked.has(r.id)} onChange={() => sel.toggle(r.id)} /></td>
                 <td className="p-3">
@@ -97,6 +99,7 @@ export function PlaceList({ kind, rows, onNew, onEdit, onDelete, busy }: {
           </tbody>
         </table>
       </div>
+      <ListPager paged={paged} noun="registros" />
     </section>
   );
 }

@@ -1,5 +1,6 @@
 // Datos de los formularios de la landing (solo administradores): participantes del sorteo y solicitudes de negocios.
 import { useMemo, useState } from "react";
+import { ListPager, usePaged } from "./Pagination";
 import { Link } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -60,6 +61,7 @@ export function StagingLeadsManager() {
     URL.revokeObjectURL(url);
   };
 
+  const paged = usePaged(shown);
   return (
     <section className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -76,13 +78,14 @@ export function StagingLeadsManager() {
       ) : !shown.length ? (
         <p className="rounded-lg border border-dashed border-border bg-card/50 p-10 text-center text-sm text-muted-foreground">Todavía no hay participantes.</p>
       ) : (
+        <>
         <div className="overflow-x-auto rounded-lg border border-border bg-card shadow-xs">
           <table className="admin-table w-full text-sm">
             <thead className="border-b border-border bg-muted/40 text-left text-xs text-muted-foreground">
               <tr><th className="px-4 py-2.5 font-medium">Nombre</th><th className="px-3 py-2.5 font-medium">Correo</th><th className="px-3 py-2.5 font-medium">Origen</th><th className="px-3 py-2.5 font-medium">Fecha</th><th className="px-4 py-2.5 text-right font-medium"><span className="sr-only">Acciones</span></th></tr>
             </thead>
             <tbody className="divide-y divide-border">
-              {shown.map((r) => (
+              {paged.items.map((r) => (
                 <tr key={r.id} className="hover:bg-muted/20">
                   <td className="px-4 py-2.5 font-medium">{r.name}</td>
                   <td className="px-3 py-2.5"><a href={`mailto:${r.email}`} className="text-primary hover:underline">{r.email}</a></td>
@@ -99,6 +102,8 @@ export function StagingLeadsManager() {
             </tbody>
           </table>
         </div>
+        <ListPager paged={paged} noun="registros" />
+        </>
       )}
     </section>
   );
@@ -144,6 +149,7 @@ export function StagingEstablishmentRequestsManager() {
   const shown = filter === "all" ? rows : rows.filter((r) => r.status === filter);
   const count = (s: Request["status"]) => rows.filter((r) => r.status === s).length;
 
+  const paged = usePaged(shown);
   return (
     <section className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -164,8 +170,9 @@ export function StagingEstablishmentRequestsManager() {
       ) : !shown.length ? (
         <p className="rounded-lg border border-dashed border-border bg-card/50 p-10 text-center text-sm text-muted-foreground">No hay solicitudes en este estado.</p>
       ) : (
+        <>
         <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card shadow-xs">
-          {shown.map((r) => (
+          {paged.items.map((r) => (
             <li key={r.id}>
               <details className="group">
                 <summary className="flex cursor-pointer list-none flex-wrap items-center gap-3 px-4 py-3.5 transition-colors hover:bg-muted/20">
@@ -247,6 +254,8 @@ export function StagingEstablishmentRequestsManager() {
             </li>
           ))}
         </ul>
+        <ListPager paged={paged} noun="registros" />
+        </>
       )}
 
       {/* Registro directo por administrador */}
@@ -308,6 +317,7 @@ export function StagingContactMessagesManager() {
     return t ? rows.filter((r) => `${r.name} ${r.email} ${r.subject ?? ""} ${r.message}`.toLowerCase().includes(t)) : rows;
   }, [rows, q]);
 
+  const paged = usePaged(shown);
   return (
     <section className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -321,8 +331,9 @@ export function StagingContactMessagesManager() {
       ) : !shown.length ? (
         <p className="rounded-lg border border-dashed border-border bg-card/50 p-10 text-center text-sm text-muted-foreground">Todavía no hay mensajes.</p>
       ) : (
+        <>
         <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card shadow-xs">
-          {shown.map((r) => (
+          {paged.items.map((r) => (
             <li key={r.id} className="p-4 transition-colors hover:bg-muted/20">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="font-medium">{r.subject ?? "Sin asunto"} <span className="font-normal text-muted-foreground">· {r.name}</span></p>
@@ -337,6 +348,8 @@ export function StagingContactMessagesManager() {
             </li>
           ))}
         </ul>
+        <ListPager paged={paged} noun="registros" />
+        </>
       )}
     </section>
   );

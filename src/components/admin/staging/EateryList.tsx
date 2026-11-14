@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { BulkBar, type BulkAction } from "./BulkBar";
 import { useTerritory } from "./LocationPicker";
+import { ListPager, usePaged } from "./Pagination";
 
 type Row = Record<string, unknown> & { id: string };
 const s = (v: unknown) => (v == null ? "" : String(v));
@@ -25,7 +26,6 @@ export const PRICE_LABELS: Record<string, string> = {
 export const eateryPublicPath = (kind: string, slug: string) => `${kind === "bar" || kind === "discoteca" ? "/bar" : "/restaurante"}/${slug}`;
 
 const selectCls = "h-9 rounded-md border border-input bg-background px-2 text-sm";
-const PAGE = 100;
 
 export function EateryList({ rows, onNew, onEdit, onDelete, busy }: {
   rows: Row[]; onNew: () => void; onEdit: (r: Row) => void; onDelete: (ids: string[]) => void; busy: boolean;
@@ -36,7 +36,6 @@ export function EateryList({ rows, onNew, onEdit, onDelete, busy }: {
   const [provinceFilter, setProvinceFilter] = useState("");
   const [view, setView] = useState<"all" | "published" | "draft">("all");
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [limit, setLimit] = useState(PAGE);
 
   const provById = useMemo(() => new Map(provinces.map((p) => [s(p.id), s(p.name)])), [provinces]);
 
@@ -46,7 +45,8 @@ export function EateryList({ rows, onNew, onEdit, onDelete, busy }: {
     .filter((r) => (!provinceFilter ? true : s(r.province_id) === provinceFilter))
     .filter((r) => !q.trim() || `${s(r.name)} ${s(r.slug)} ${s(r.address)} ${s(r.phone)} ${s(r.rnt_code)} ${provById.get(s(r.province_id)) ?? ""}`.toLowerCase().includes(q.toLowerCase())),
   [rows, view, kind, provinceFilter, q, provById]);
-  const shown = list.slice(0, limit);
+  const paged = usePaged(list);
+  const shown = paged.items;
 
   const pub = rows.filter((r) => r.status === "published").length;
   const drf = rows.length - pub;
@@ -78,7 +78,7 @@ export function EateryList({ rows, onNew, onEdit, onDelete, busy }: {
             <button
               key={k}
               type="button"
-              onClick={() => { setView(k); setSelected(new Set()); setLimit(PAGE); }}
+              onClick={() => { setView(k); setSelected(new Set()); }}
               className={`rounded-md px-3 py-1 font-medium transition-colors ${view === k ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"}`}
             >
               {l} <span className="opacity-75">({n})</span>
@@ -87,17 +87,17 @@ export function EateryList({ rows, onNew, onEdit, onDelete, busy }: {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <select aria-label="Filtrar por tipo" value={kind} onChange={(e) => { setKind(e.target.value); setLimit(PAGE); }} className={selectCls}>
+          <select aria-label="Filtrar por tipo" value={kind} onChange={(e) => { setKind(e.target.value); }} className={selectCls}>
             <option value="">Todos los tipos</option>
             {Object.entries(EATERY_KIND_LABELS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
           </select>
-          <select aria-label="Filtrar por provincia" value={provinceFilter} onChange={(e) => { setProvinceFilter(e.target.value); setLimit(PAGE); }} className={selectCls}>
+          <select aria-label="Filtrar por provincia" value={provinceFilter} onChange={(e) => { setProvinceFilter(e.target.value); }} className={selectCls}>
             <option value="">Todas las provincias</option>
             {provinces.map((p) => <option key={s(p.id)} value={s(p.id)}>{s(p.name)}</option>)}
           </select>
           <div className="relative w-full sm:w-56">
             <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-            <Input value={q} onChange={(e) => { setQ(e.target.value); setLimit(PAGE); }} placeholder="Buscar nombre, teléfono o RNT…" className="h-9 pl-8" />
+            <Input value={q} onChange={(e) => { setQ(e.target.value); }} placeholder="Buscar nombre, teléfono o RNT…" className="h-9 pl-8" />
           </div>
         </div>
       </div>
@@ -185,13 +185,7 @@ export function EateryList({ rows, onNew, onEdit, onDelete, busy }: {
           </tbody>
         </table>
       </div>
-      {list.length > shown.length && (
-        <div className="text-center">
-          <Button variant="outline" size="sm" onClick={() => setLimit((n) => n + PAGE)}>
-            Ver más ({list.length - shown.length} restantes)
-          </Button>
-        </div>
-      )}
+      <ListPager paged={paged} noun="fichas" />
     </div>
   );
 }

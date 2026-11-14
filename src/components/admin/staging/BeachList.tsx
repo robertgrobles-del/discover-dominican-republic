@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { ListPager, usePaged } from "./Pagination";
 import { Eye, Plus, Search, Star, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -75,6 +76,7 @@ export function BeachList({ rows, onNew, onEdit, onDelete, busy }: {
     { key: "province", label: "Mover a provincia…", field: "province_id", options: provinces.map((p): [string, string] => [s(p.id), s(p.name)]) },
   ], [provinces]);
 
+  const paged = usePaged(list);
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -134,7 +136,7 @@ export function BeachList({ rows, onNew, onEdit, onDelete, busy }: {
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
-            {list.map((r) => {
+            {paged.items.map((r) => {
               const provName = provById.get(s(r.province_id));
               const destName = destById.get(s(r.destination_id));
               return (
@@ -209,6 +211,7 @@ export function BeachList({ rows, onNew, onEdit, onDelete, busy }: {
           </tbody>
         </table>
       </div>
+      <ListPager paged={paged} noun="playas" />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 // Lista de recintos con el aspecto de la de entradas: filtro por estado y tipo, búsqueda y acciones por fila.
 import { useMemo, useState } from "react";
+import { ListPager, usePaged } from "./Pagination";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { BulkBar, STATUS_ACTIONS, useChecked } from "./BulkBar";
@@ -29,6 +30,7 @@ export function VenueList({ rows, onNew, onEdit, onDelete, busy }: {
   const t = useTerritory();
   const n = { all: rows.length, published: rows.filter((r) => r.status === "published").length, draft: rows.filter((r) => r.status !== "published").length };
 
+  const paged = usePaged(list);
   return (
     <section className="space-y-4">
       <div className="flex items-center gap-3">
@@ -67,7 +69,7 @@ export function VenueList({ rows, onNew, onEdit, onDelete, busy }: {
             </tr>
           </thead>
           <tbody>
-            {list.length === 0 ? <tr><td colSpan={6} className="p-6 text-muted-foreground">No hay recintos que coincidan.</td></tr> : list.map((r, i) => (
+            {list.length === 0 ? <tr><td colSpan={6} className="p-6 text-muted-foreground">No hay recintos que coincidan.</td></tr> : paged.items.map((r, i) => (
               <tr key={r.id} className={`group align-top ${i % 2 ? "" : "bg-muted/40"}`}>
                 <td className="p-3"><input type="checkbox" aria-label={`Seleccionar ${s(r.name)}`} className="h-4 w-4" checked={sel.checked.has(r.id)} onChange={() => sel.toggle(r.id)} /></td>
                 <td className="p-3">
@@ -94,6 +96,7 @@ export function VenueList({ rows, onNew, onEdit, onDelete, busy }: {
           </tbody>
         </table>
       </div>
+      <ListPager paged={paged} noun="recintos" />
     </section>
   );
 }

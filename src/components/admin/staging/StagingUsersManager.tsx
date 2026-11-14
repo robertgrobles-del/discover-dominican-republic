@@ -1,5 +1,6 @@
 // Usuarios del panel de staging (solo administradores): crear, cambiar rol o contraseña y eliminar.
 import { useState, type FormEvent } from "react";
+import { ListPager, usePaged } from "./Pagination";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { KeyRound, Loader2, Plus, Trash2 } from "lucide-react";
@@ -52,6 +53,7 @@ export function StagingUsersManager() {
     if (password) update.mutate({ id: u.id, password });
   };
 
+  const paged = usePaged(users);
   return (
     <section className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -89,6 +91,7 @@ export function StagingUsersManager() {
       ) : error ? (
         <p role="alert" className="text-sm text-destructive">No se pudo cargar: {apiMessage(error)}</p>
       ) : (
+        <>
         <div className="overflow-x-auto rounded-lg border border-border bg-card shadow-xs">
           <table className="admin-table w-full text-sm">
             <thead className="border-b border-border bg-muted/40 text-left text-xs text-muted-foreground">
@@ -100,7 +103,7 @@ export function StagingUsersManager() {
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
-              {users.map((u) => {
+              {paged.items.map((u) => {
                 const isMe = u.id === me?.id;
                 return (
                   <tr key={u.id} className="hover:bg-muted/20">
@@ -140,6 +143,8 @@ export function StagingUsersManager() {
             </tbody>
           </table>
         </div>
+        <ListPager paged={paged} noun="usuarios" />
+        </>
       )}
     </section>
   );

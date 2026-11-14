@@ -1,6 +1,7 @@
 // Biblioteca de medios del panel (como la de WordPress): todas las imágenes subidas, en cuadrícula, para elegir una
 // al publicar o para gestionarlas (texto alternativo, borrar las que no se usan). Subir aquí también las convierte a WebP.
 import { useEffect, useMemo, useRef, useState } from "react";
+import { ListPager, usePaged } from "./Pagination";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Check, ImagePlus, Loader2, Search, Trash2, X } from "lucide-react";
@@ -32,6 +33,7 @@ export function MediaLibrary({ onSelect }: { onSelect?: (item: MediaItem) => voi
     const t = q.trim().toLowerCase();
     return t ? items.filter((m) => (m.alt ?? "").toLowerCase().includes(t)) : items;
   }, [items, q]);
+  const paged = usePaged(shown, 50);
 
   const upload = async (files: FileList | null) => {
     if (!files?.length) return;
@@ -79,8 +81,9 @@ export function MediaLibrary({ onSelect }: { onSelect?: (item: MediaItem) => voi
             {items.length ? "Ninguna imagen coincide con la búsqueda." : "Todavía no hay imágenes. Sube la primera."}
           </p>
         ) : (
+          <>
           <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5" aria-label="Imágenes">
-            {shown.map((m) => {
+            {paged.items.map((m) => {
               const isSel = selected?.id === m.id;
               return (
                 <li key={m.id}>
@@ -93,6 +96,8 @@ export function MediaLibrary({ onSelect }: { onSelect?: (item: MediaItem) => voi
               );
             })}
           </ul>
+          <ListPager paged={paged} noun="imágenes" />
+          </>
         )}
       </div>
 

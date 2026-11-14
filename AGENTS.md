@@ -24,7 +24,8 @@ Estas reglas valen desde ahora para todo el trabajo. Cada regla nueva que pida e
 
 ## Panel de administración
 - En el panel se navega por URL, no con `?seccion=`: `/admin/<seccion>`, y dentro `/admin/<seccion>/<pestaña>/<id|nuevo>` (p. ej. `/admin/loterias/sorteos/draw-lei-quiniela`). El antiguo `?seccion=` redirige solo.
-- Todo contenido nuevo del panel usa el diseño tipo WordPress, como Noticias: una lista (Todos | Publicados | Borradores, búsqueda, acciones al pasar el ratón) y un editor de dos columnas. Plantillas: `ProvinceList`/`ProvinceEditor`, `EventList`/`EventEditor`, pasadas a `StagingCrudManager` con `renderList` y `renderEditor`.
+- Todo contenido nuevo del panel usa el diseño tipo WordPress, como Noticias: una lista (Todos | Publicados | Borradores, búsqueda, acciones al pasar el ratón) y un editor de dos columnas.
+- **Toda lista del panel va paginada**, la de hoy y las futuras: `usePaged(lista)` y `<ListPager>` de `src/components/admin/staging/Pagination.tsx` (25, 50 o 100 por página). Plantillas: `ProvinceList`/`ProvinceEditor`, `EventList`/`EventEditor`, pasadas a `StagingCrudManager` con `renderList` y `renderEditor`.
 - **Todo lo que se crea, cambia o borra desde el panel tiene las mismas opciones que el editor de Noticias:** idiomas (traducciones en `content_translations`), SEO con palabra clave y análisis (`SeoAnalysisBox`), vista previa, programar publicación, borrador con guardado automático, imagen destacada y edición en lote. Las traducciones con IA se guardan como borrador para revisar; nada se publica traducido sin revisión.
 - Eventos y Recintos (los lugares de los eventos) van en el grupo **Editorial** del panel, junto a Noticias. Programar la publicación solo aplica a Editorial; el contenido de «Guía y lugares» (provincias, municipios, destinos, playas) no la lleva.
 - Diseño general: seguir `DESIGN.md`.
