@@ -222,6 +222,23 @@ export default function PlayaDetalle() {
           <div className="grid lg:grid-cols-12 gap-8">
             {/* Left Column: 8 cols */}
             <div className="lg:col-span-8 space-y-8">
+              {/* Bloque de respuesta directa (AEO / GEO) */}
+              <section
+                aria-label={`Resumen rápido de ${beach.name}`}
+                className="rounded-2xl border border-primary/20 bg-primary/5 p-5 sm:p-6"
+              >
+                <p className="text-xs font-bold uppercase tracking-wider text-primary mb-2">
+                  Respuesta rápida
+                </p>
+                <p className="text-sm sm:text-base text-foreground leading-relaxed">
+                  <strong>{beach.name}</strong> está ubicada en <strong>{beach.province}</strong>, República Dominicana.{" "}
+                  Tiene acceso {beach.accessType === "publico" ? "público" : "controlado"} y oleaje {beach.waveIntensity}
+                  {beach.sandType ? `, con arena ${beach.sandType.toLowerCase()}` : ""}
+                  {beach.waterColor ? ` y agua ${beach.waterColor.toLowerCase()}` : ""}.
+                  {beach.bestTimeToVisit ? ` Mejor época para visitarla: ${beach.bestTimeToVisit}.` : ""}
+                </p>
+              </section>
+
               {/* Description Card */}
               <div className="p-6 md:p-8 rounded-3xl bg-card border border-border shadow-sm space-y-4">
                 <h2 className="font-display font-bold text-xl text-foreground">{pc.tx("h2.1", "Sobre")}{" "}{beach.name}

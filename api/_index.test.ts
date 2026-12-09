@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createClient, type Client } from "@libsql/client";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { eticketPage, handle, hashPassword, w3cDate, type ApiRequest } from "./index";
+import { eticketPage, handle, hashPassword, renderShell, w3cDate, type ApiRequest } from "./index";
 
 const SECRET = "x".repeat(40);
 const dir = mkdtempSync(join(tmpdir(), "staging-api-"));
@@ -715,5 +715,33 @@ describe("restaurantes y bares", () => {
     // Se deja como estaba: la base es compartida entre pruebas.
     await call("POST", "/admin/eateries/bulk", { ids: [jalao!.id], patch: { status: "draft" } }, auth);
     expect((await call("DELETE", `/admin/eateries/${bar}`, undefined, auth)).status).toBe(204);
+  });
+});
+
+describe("SEO multimodal, llms-full y SSR ligero", () => {
+  it("inyecta #root con #boot, emite image:title en sitemap, incluye fichas en llms-full y renderiza rutas clave", async () => {
+    const bootShell = '<!doctype html><html lang="es"><head><title>Base</title></head><body><div id="root"><div id="boot"><i></i></div></div></body></html>';
+    const rendered = renderShell(bootShell, { title: "Prueba", description: "Desc", path: "/playas", body: "<main><h1>Playas</h1></main>" });
+    expect(rendered).toContain('<div id="root"><main><h1>Playas</h1></main></div>');
+    expect(rendered).not.toContain('id="boot"');
+
+    const sm = new TextDecoder().decode((await call("GET", "/sitemap.xml")).raw);
+    expect(sm).toContain("<image:title>");
+
+    const llmsFull = new TextDecoder().decode((await call("GET", "/llms-full.txt")).raw);
+    expect(llmsFull).toContain("## Playas de República Dominicana");
+
+    for (const [route, expectedSchema] of [
+      ["/render/provincias", '"@type":"ItemList"'],
+      ["/render/playas", '"@type":"ItemList"'],
+      ["/render/loterias", '"@type":"WebApplication"'],
+      ["/render/requisitos-viaje", '"@type":"WebPage"'],
+    ] as const) {
+      const res = await handle({ method: "GET", path: route, headers: {} } as ApiRequest, db, SECRET, false, async () => bootShell);
+      expect(res.status).toBe(200);
+      const html = new TextDecoder().decode(res.raw);
+      expect(html).toContain(expectedSchema);
+      expect(html).toContain("<main>");
+    }
   });
 });
