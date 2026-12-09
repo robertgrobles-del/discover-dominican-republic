@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PageTransition } from "@/components/PageTransition";
-import { SEOHead, generateBeachSchema } from "@/components/SEOHead";
+import { SEOHead, generateBeachSchema, generateFAQSchema } from "@/components/SEOHead";
 import { getBeachBySlug } from "@/data/beaches";
 import { useCmsBeach, usePublicBeaches, type PublicBeach } from "@/lib/stagingContent";
 import { NewsBody } from "@/components/admin/staging/NewsBody";
@@ -154,6 +154,29 @@ export default function PlayaDetalle() {
     .filter((b) => b.slug !== beach.slug && (b.province === beach.province || b.provinceSlug === beach.provinceSlug))
     .slice(0, 3);
 
+  const beachFaqs = [
+    beach.howToGetThere ? { question: `¿Cómo llegar a ${beach.name}?`, answer: beach.howToGetThere } : null,
+    beach.bestTimeToVisit ? { question: `¿Cuál es la mejor época para visitar ${beach.name}?`, answer: beach.bestTimeToVisit } : null,
+    {
+      question: `¿Cómo es el acceso y el oleaje en ${beach.name}?`,
+      answer: `${beach.name} en ${beach.province} tiene acceso ${beach.accessType === "publico" ? "público" : "controlado"}, oleaje ${beach.waveIntensity}${beach.sandType ? ` y arena ${beach.sandType.toLowerCase()}` : ""}.${beach.parkingAvailable ? " Cuenta con área de parqueo cercana." : ""}`,
+    },
+  ].filter((x): x is { question: string; answer: string } => Boolean(x));
+
+  const beachJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      generateBeachSchema({
+        name: beach.name,
+        description: beach.shortDescription || beach.description,
+        image: beach.imageUrl,
+        latitude: beach.latitude,
+        longitude: beach.longitude,
+      }),
+      generateFAQSchema(beachFaqs),
+    ],
+  };
+
   return (
     <PageTransition>
       <SEOHead
@@ -161,13 +184,8 @@ export default function PlayaDetalle() {
         description={beach.seoDescription || beach.shortDescription || beach.description?.slice(0, 160)}
         keywords={`playa ${beach.name}, ${beach.province}, turismo costa republica dominicana, como llegar ${beach.name}, oleaje, arena blanca`}
         image={beach.imageUrl}
-        jsonLd={generateBeachSchema({
-          name: beach.name,
-          description: beach.shortDescription || beach.description,
-          image: beach.imageUrl,
-          latitude: beach.latitude,
-          longitude: beach.longitude,
-        })}
+        geo={{ latitude: beach.latitude, longitude: beach.longitude, placename: `${beach.name}, ${beach.province}` }}
+        jsonLd={beachJsonLd}
       />
 
       <div className="min-h-dvh bg-background pb-16 md:pb-0">
@@ -315,7 +333,7 @@ export default function PlayaDetalle() {
                   >
                     <img
                       src={img}
-                      alt={`${beach.name} ${i + 1}`}
+                      alt={`${beach.name} en ${beach.province}, República Dominicana — foto ${i + 1}`}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
                     />

@@ -14,8 +14,8 @@ export interface SEOHeadProps {
 const DEFAULT_TITLE = "Descubre República Dominicana - Tu Portal de Turismo del Caribe";
 const DEFAULT_DESCRIPTION =
   "Explora las mejores playas, destinos, hoteles, restaurantes y experiencias de República Dominicana. Planifica tu viaje perfecto al Caribe con 300+ días de sol al año.";
-const DEFAULT_IMAGE = "https://descubrerd.com/og-image.jpg";
-const BASE_URL = "https://descubrerd.com";
+const DEFAULT_IMAGE = "https://descubrerepdom.com/og-default.jpg";
+const BASE_URL = "https://descubrerepdom.com";
 
 export function SEOHead({
   title,

@@ -41,6 +41,66 @@
       "destination": "/api?route=render/noticias/:slug"
     },
     {
+      "source": "/provincias",
+      "destination": "/api?route=render/provincias"
+    },
+    {
+      "source": "/provincia/:slug",
+      "destination": "/api?route=render/provincia/:slug"
+    },
+    {
+      "source": "/playas",
+      "destination": "/api?route=render/playas"
+    },
+    {
+      "source": "/playa/:slug",
+      "destination": "/api?route=render/playa/:slug"
+    },
+    {
+      "source": "/eventos",
+      "destination": "/api?route=render/eventos"
+    },
+    {
+      "source": "/evento/:slug",
+      "destination": "/api?route=render/evento/:slug"
+    },
+    {
+      "source": "/restaurantes",
+      "destination": "/api?route=render/restaurantes"
+    },
+    {
+      "source": "/vida-nocturna",
+      "destination": "/api?route=render/vida-nocturna"
+    },
+    {
+      "source": "/restaurante/:slug",
+      "destination": "/api?route=render/restaurante/:slug"
+    },
+    {
+      "source": "/bar/:slug",
+      "destination": "/api?route=render/bar/:slug"
+    },
+    {
+      "source": "/requisitos-viaje",
+      "destination": "/api?route=render/requisitos-viaje"
+    },
+    {
+      "source": "/aeropuerto",
+      "destination": "/api?route=render/aeropuerto"
+    },
+    {
+      "source": "/puertos-marinas",
+      "destination": "/api?route=render/puertos-marinas"
+    },
+    {
+      "source": "/negocios",
+      "destination": "/api?route=render/negocios"
+    },
+    {
+      "source": "/loterias",
+      "destination": "/api?route=render/loterias"
+    },
+    {
       "source": "/((?!api/)(?!.*\\.(?:json|txt|xml)$).*)",
       "destination": "/index.html"
     }

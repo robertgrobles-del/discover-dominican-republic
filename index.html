@@ -6,7 +6,7 @@
     <title>Descubre República Dominicana - Tu Portal de Turismo del Caribe</title>
     <meta name="description" content="Explora las mejores playas, destinos, hoteles, restaurantes y experiencias de República Dominicana. Planifica tu viaje perfecto al Caribe con 300+ días de sol al año." />
     <meta name="author" content="Descubre República Dominicana" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#0b7290" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -45,10 +45,6 @@
     <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <!-- Preload LCP hero image: sólo AVIF (soporte amplio en navegadores modernos) para no precargar dos formatos a
-         la vez; el <picture> de Hero.tsx sigue sirviendo WebP/JPEG como respaldo para el resto (Fase 10.17). -->
-    <link rel="preload" as="image" href="/src/assets/whale-samana.avif" type="image/avif" fetchpriority="high" />
 
     <!-- Google Fonts: se inyectan desde src/main.tsx para no bloquear el primer pintado (display=swap). -->
     <!-- Fondo y cargador antes de que llegue el JS: sin destello blanco. Mismo aspecto que PageLoader (App.tsx). -->

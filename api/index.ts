@@ -373,6 +373,30 @@ const venueSpec = (b: Fields) => ({
   ...locationSpec(b),
 });
 
+const VACANCY_CONTRACT_TYPES = ["tiempo completo", "medio tiempo", "por horas", "proyecto", "freelance", "pasantía"];
+const VACANCY_MODALITIES = ["presencial", "remoto", "híbrido"];
+const APPLY_METHODS = ["email", "url"] as const;
+
+const vacancySpec = (b: Fields) => ({
+  slug: slugOf(b, 120),
+  title: () => str(b, "title", 200, true),
+  company: () => str(b, "company", 200, true),
+  description: () => str(b, "description", 20000),
+  requirements: () => str(b, "requirements", 5000),
+  contract_type: () => oneOf(b, "contract_type", VACANCY_CONTRACT_TYPES, null),
+  modality: () => oneOf(b, "modality", VACANCY_MODALITIES, null),
+  application_deadline: () => fmt(b, "application_deadline", DATE, "una fecha AAAA-MM-DD")(),
+  status: () => oneOf(b, "status", STATUSES, "draft"),
+  apply_method: () => oneOf(b, "apply_method", APPLY_METHODS, "email"),
+  apply_email: () => str(b, "apply_email", 254),
+  apply_url: () => url(b, "apply_url"),
+  image_url: () => url(b, "image_url"),
+  image_alt: () => str(b, "image_alt", 300),
+  seo_title: () => str(b, "seo_title", 90),
+  seo_description: () => str(b, "seo_description", 200),
+  ...locationSpec(b),
+});
+
 export const BEACH_TYPES = ["arena-blanca", "arena-dorada", "virgen", "bahia", "deportiva", "urbana"];
 export const WAVE_INTENSITIES = ["calma", "moderada", "fuerte"];
 export const CROWD_LEVELS = ["baja", "media", "alta"];
@@ -472,7 +496,7 @@ const LOCATION_REFS = {
   municipality_id: ["municipalities", "El municipio indicado no existe"],
   destination_id: ["destinations", "El destino indicado no existe"],
 } as const;
-const LOCATED = new Set<string>(["events", "venues", "destinations", "beaches", "eateries"]);
+const LOCATED = new Set<string>(["events", "venues", "destinations", "beaches", "eateries", "vacancies"]);
 
 // refs: columnas que apuntan a otra tabla. Se comprueban aquí porque Turso, por HTTP, no garantiza las claves foráneas.
 const TABLES = {
@@ -485,6 +509,7 @@ const TABLES = {
   destinations: { spec: destinationSpec, order: "name COLLATE NOCASE", refs: LOCATION_REFS },
   beaches: { spec: beachSpec, order: "name COLLATE NOCASE", refs: LOCATION_REFS },
   eateries: { spec: eaterySpec, order: "name COLLATE NOCASE", refs: LOCATION_REFS },
+  vacancies: { spec: vacancySpec, order: "title COLLATE NOCASE", refs: LOCATION_REFS },
 } as const satisfies Record<string, { spec: (b: Fields) => Record<string, () => unknown>; order: string; refs: Record<string, readonly [string, string]> }>;
 
 async function crud(db: Client, table: keyof typeof TABLES, method: string, id: string | undefined, body: Fields, userId: string): Promise<ApiResponse> {
@@ -506,10 +531,10 @@ async function crud(db: Client, table: keyof typeof TABLES, method: string, id: 
       for (const t of ["events", "venues", "beaches", "eateries"]) await db.execute({ sql: `UPDATE ${t} SET province_id = NULL WHERE province_id = ?`, args: [id] });
     }
     if (table === "municipalities") {
-      for (const t of ["destinations", "events", "venues", "beaches", "eateries"]) await db.execute({ sql: `UPDATE ${t} SET municipality_id = NULL WHERE municipality_id = ?`, args: [id] });
+      for (const t of ["destinations", "events", "venues", "beaches", "eateries", "vacancies"]) await db.execute({ sql: `UPDATE ${t} SET municipality_id = NULL WHERE municipality_id = ?`, args: [id] });
     }
     if (table === "destinations") {
-      for (const t of ["events", "venues", "beaches", "eateries"]) await db.execute({ sql: `UPDATE ${t} SET destination_id = NULL WHERE destination_id = ?`, args: [id] });
+      for (const t of ["events", "venues", "beaches", "eateries", "vacancies"]) await db.execute({ sql: `UPDATE ${t} SET destination_id = NULL WHERE destination_id = ?`, args: [id] });
     }
     if (table === "venues") await db.execute({ sql: "UPDATE events SET venue_id = NULL WHERE venue_id = ?", args: [id] });
     await db.execute({ sql: "DELETE FROM content_translations WHERE entity = ? AND entity_id = ?", args: [table, id] });
@@ -535,6 +560,10 @@ async function crud(db: Client, table: keyof typeof TABLES, method: string, id: 
     const bad = await checkLocation(db, values);
     if (bad) return err(422, bad);
     if (table === "destinations" && values.province_id == null) return err(422, "province_id es obligatorio: indica la provincia o el municipio");
+    if (table === "vacancies") {
+      if (values.apply_method === "email" && !values.apply_email) return err(422, "apply_email es obligatorio cuando el método de solicitud es correo");
+      if (values.apply_method === "url" && !values.apply_url) return err(422, "apply_url es obligatorio cuando el método de solicitud es un enlace");
+    }
   }
   if (table === "news") {
     // Fecha de publicación: la que se indique (puede ser pasada; si es futura, la noticia queda programada y no
@@ -587,6 +616,7 @@ const BULK_FIELDS = {
   destinations: ["status", "province_id", "municipality_id", "kind", "is_popular"],
   beaches: ["status", "beach_type", "wave_intensity", "crowd_level", "access_type", "is_featured", "is_popular", "province_id", "municipality_id", "destination_id"],
   eateries: ["status", "kind", "price_range", "is_featured", "province_id", "municipality_id", "destination_id"],
+  vacancies: ["status", "contract_type", "modality", "apply_method", "province_id", "municipality_id", "destination_id"],
 } as const;
 type BulkTable = keyof typeof BULK_FIELDS;
 const MAX_BULK = 500;
@@ -725,6 +755,14 @@ const EATERY_FROM = `FROM eateries e
   LEFT JOIN provinces p ON p.id = e.province_id
   LEFT JOIN municipalities m ON m.id = e.municipality_id
   LEFT JOIN destinations d ON d.id = e.destination_id`;
+const VACANCY_PUBLIC = `v.id, v.slug, v.title, v.company, v.description, v.requirements, v.contract_type, v.modality,
+  v.province_id, v.municipality_id, v.destination_id, v.application_deadline, v.apply_method, v.apply_email, v.apply_url,
+  v.image_url, v.image_alt, v.seo_title, v.seo_description, v.updated_at,
+  p.name AS province_name, p.slug AS province_slug, m.name AS municipality_name, d.name AS destination_name`;
+const VACANCY_FROM = `FROM vacancies v
+  LEFT JOIN provinces p ON p.id = v.province_id
+  LEFT JOIN municipalities m ON m.id = v.municipality_id
+  LEFT JOIN destinations d ON d.id = v.destination_id`;
 
 async function publicApi(db: Client, path: string, lang?: Lang): Promise<ApiResponse | null> {
   if (path === "/public/provinces") {
@@ -775,10 +813,18 @@ async function publicApi(db: Client, path: string, lang?: Lang): Promise<ApiResp
     const r = await db.execute(`SELECT ${EATERY_PUBLIC} ${EATERY_FROM} WHERE e.status = 'published' ORDER BY e.is_featured DESC, e.rating DESC, e.name COLLATE NOCASE`);
     return { status: 200, body: { data: r.rows }, headers: PUBLIC_CACHE };
   }
-  const eatery = path.match(/^\/public\/eateries\/([^/]+)$/);
   if (eatery) {
     const r = SLUG.test(eatery[1]) ? await db.execute({ sql: `SELECT ${EATERY_PUBLIC} ${EATERY_FROM} WHERE e.status = 'published' AND e.slug = ?`, args: [eatery[1]] }) : null;
     return r?.rows[0] ? { status: 200, body: { data: r.rows[0] }, headers: PUBLIC_CACHE } : err(404, "No encontrado");
+  }
+  if (path === "/public/vacancies") {
+    const r = await db.execute(`SELECT ${VACANCY_PUBLIC} ${VACANCY_FROM} WHERE v.status = 'published' AND (v.application_deadline IS NULL OR v.application_deadline >= strftime('%Y-%m-%d','now')) ORDER BY v.is_featured DESC, v.created_at DESC`);
+    return { status: 200, body: { data: r.rows }, headers: PUBLIC_CACHE };
+  }
+  const vacancy = path.match(/^\/public\/vacancies\/([^/]+)$/);
+  if (vacancy) {
+    const r = SLUG.test(vacancy[1]) ? await db.execute({ sql: `SELECT ${VACANCY_PUBLIC} ${VACANCY_FROM} WHERE v.status = 'published' AND (v.application_deadline IS NULL OR v.application_deadline >= strftime('%Y-%m-%d','now')) AND v.slug = ?`, args: [vacancy[1]] }) : null;
+    return r?.rows[0] ? { status: 200, body: { data: r.rows[0] }, headers: PUBLIC_CACHE } : err(404, "No encontrada");
   }
   if (path === "/public/news") {
     return { status: 200, body: { data: await localizeNews(db, (await listNews(db)).slice(0, 50), lang) }, headers: PUBLIC_CACHE };
@@ -990,7 +1036,7 @@ export function renderShell(shell: string, m: PageMeta): string {
     .replace(/<link\s+rel="canonical"[^>]*>\s*/gi, "")
     .replace(/<html lang="[^"]*"/, `<html lang="${m.lang ?? "es"}"`)
     .replace("</head>", `    ${tags}\n  </head>`)
-    .replace(/<div id="root"><\/div>/, `<div id="root">${m.body}</div>`);
+    .replace(/<div id="root">(?:<div id="boot"[\s\S]*?<\/div>)?<\/div>/, `<div id="root">${m.body}</div>`);
 }
 
 const publisher = () => ({ "@type": "Organization", name: SITE_NAME, url: siteUrl(), logo: { "@type": "ImageObject", url: `${siteUrl()}/icon-512.png`, width: 512, height: 512 } });
@@ -1106,20 +1152,22 @@ const eateryPath = (e: { slug: string; kind: string }) => `${e.kind === "bar" ||
 function sitemap(rows: NewsRow[], extras: PublicExtras = { events: [], businesses: [], provinces: [], beaches: [] }): string {
   const url = (loc: string, lastmod?: string | null, extra = "") =>
     `<url><loc>${xmlEsc(`${siteUrl()}${loc}`)}</loc>${w3cDate(lastmod) ? `<lastmod>${w3cDate(lastmod)}</lastmod>` : ""}${extra}</url>`;
+  const imgTag = (src: string | null | undefined, title?: string | null, caption?: string | null) =>
+    src ? `<image:image><image:loc>${xmlEsc(absolute(src))}</image:loc>${title ? `<image:title>${xmlEsc(clip(title, 120))}</image:title>` : ""}${caption ? `<image:caption>${xmlEsc(clip(caption, 200))}</image:caption>` : ""}</image:image>` : "";
   const newest = rows.map((r) => r.updated_at).sort().at(-1);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">`
     + url("/") + url("/noticias", newest) + STATIC_PAGES.map((p) => url(p)).join("")
     + rows.map((n) => url(`/noticias/${n.slug}`, n.updated_at || n.published_at,
-      n.cover_url ? `<image:image><image:loc>${xmlEsc(absolute(n.cover_url))}</image:loc></image:image>` : "")).join("")
+      imgTag(n.cover_url, n.title, n.image_alt || n.image_credit || n.excerpt))).join("")
     + extras.events.map((e) => url(`/evento/${e.slug}`, e.updated_at,
-      e.image_url ? `<image:image><image:loc>${xmlEsc(absolute(e.image_url))}</image:loc></image:image>` : "")).join("")
+      imgTag(e.image_url, e.name, [e.province, e.short_description].filter(Boolean).join(" — ")))).join("")
     + extras.businesses.map((b) => url(`/negocios/${b.id}`, b.created_at)).join("")
     + extras.provinces.map((p) => url(`/provincia/${p.slug}`, p.updated_at,
-      p.image_url ? `<image:image><image:loc>${xmlEsc(absolute(p.image_url))}</image:loc></image:image>` : "")).join("")
+      imgTag(p.image_url, `${p.name}, República Dominicana`, p.tagline || p.short_description))).join("")
     + extras.beaches.map((b) => url(`/playa/${b.slug}`, b.updated_at,
-      b.image_url ? `<image:image><image:loc>${xmlEsc(absolute(b.image_url))}</image:loc></image:image>` : "")).join("")
+      imgTag(b.image_url, b.name, [b.province, b.short_description].filter(Boolean).join(" — ")))).join("")
     + (extras.eateries || []).map((e) => url(eateryPath(e), e.updated_at,
-      e.image_url ? `<image:image><image:loc>${xmlEsc(absolute(e.image_url))}</image:loc></image:image>` : "")).join("")
+      imgTag(e.image_url, e.name, [EATERY_LABEL[e.kind], e.province, e.short_description].filter(Boolean).join(" — ")))).join("")
     + (extras.lotteries || []).map((l) => url(`/loteria/${l.slug}`, l.updated_at)).join("")
     + (extras.draws || []).map((d) => url(`/loteria/${d.lottery_slug}/${d.slug}`, d.updated_at)).join("")
     + "</urlset>";
@@ -1189,6 +1237,200 @@ async function seoRoute(db: Client, path: string, host: string | undefined, load
   }
   if (path === "/render/e-ticket") return { status: 200, raw: enc(renderShell(await loadShell(host), eticketPage(await fetchEticketMd(host)))), headers: HTML_CACHE };
   if (path === "/render/noticias") return { status: 200, raw: enc(renderShell(await loadShell(host), newsListPage(await listNews(db)))), headers: HTML_CACHE };
+  if (path === "/render/provincias") {
+    const extras = await publicExtras(db);
+    const description = "Guía de las provincias de República Dominicana: destinos, playas, cultura, gastronomía y datos clave por provincia.";
+    const page: PageMeta = {
+      title: `Provincias de República Dominicana | ${SITE_NAME}`, description, path: "/provincias", image: extras.provinces[0]?.image_url,
+      jsonLd: [
+        { "@context": "https://schema.org", "@type": "CollectionPage", name: "Provincias de República Dominicana", description, url: `${siteUrl()}/provincias`,
+          mainEntity: { "@type": "ItemList", itemListElement: extras.provinces.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${siteUrl()}/provincia/${p.slug}` })) } },
+        breadcrumb([["Inicio", "/"], ["Provincias", "/provincias"]]),
+      ],
+      body: `<main><h1>Provincias de República Dominicana</h1><p>${esc(description)}</p><ul>${extras.provinces.map((p) => `<li><a href="/provincia/${esc(p.slug)}">${esc(p.name)}</a>${p.tagline ? ` — ${esc(p.tagline)}` : ""}</li>`).join("")}</ul></main>`,
+    };
+    return { status: 200, raw: enc(renderShell(await loadShell(host), page)), headers: HTML_CACHE };
+  }
+  const provMatch = path.match(/^\/render\/provincia\/([^/]+)$/);
+  if (provMatch && SLUG.test(provMatch[1])) {
+    const row = (await db.execute({ sql: "SELECT slug, name, tagline, short_description, image_url, updated_at FROM provinces WHERE status = 'published' AND slug = ?", args: [provMatch[1]] })).rows[0] as unknown as
+      { slug: string; name: string; tagline: string | null; short_description: string | null; image_url: string | null; updated_at: string | null } | undefined;
+    if (row) {
+      const description = clip(row.short_description || row.tagline || `Guía turística de ${row.name}, República Dominicana.`, 160);
+      const pUrl = `/provincia/${row.slug}`;
+      const page: PageMeta = {
+        title: `${row.name}, República Dominicana: guía turística | ${SITE_NAME}`, description, path: pUrl, image: row.image_url, imageAlt: `${row.name}, República Dominicana`, modified: row.updated_at,
+        jsonLd: [
+          { "@context": "https://schema.org", "@type": "TouristDestination", name: row.name, description, url: `${siteUrl()}${pUrl}`, image: absolute(row.image_url), containedInPlace: { "@type": "Country", name: "República Dominicana" } },
+          breadcrumb([["Inicio", "/"], ["Provincias", "/provincias"], [row.name, pUrl]]),
+        ],
+        body: `<main><h1>${esc(row.name)}</h1>${row.tagline ? `<p>${esc(row.tagline)}</p>` : ""}<p>${esc(description)}</p><p><a href="/provincias">Ver todas las provincias</a></p></main>`,
+      };
+      return { status: 200, raw: enc(renderShell(await loadShell(host), page)), headers: HTML_CACHE };
+    }
+  }
+  if (path === "/render/playas") {
+    const extras = await publicExtras(db);
+    const description = "Directorio de playas de República Dominicana por provincia: tipo de arena, oleaje, actividades y servicios.";
+    const page: PageMeta = {
+      title: `Playas de República Dominicana | ${SITE_NAME}`, description, path: "/playas", image: extras.beaches[0]?.image_url,
+      jsonLd: [
+        { "@context": "https://schema.org", "@type": "CollectionPage", name: "Playas de República Dominicana", description, url: `${siteUrl()}/playas`,
+          mainEntity: { "@type": "ItemList", itemListElement: extras.beaches.map((b, i) => ({ "@type": "ListItem", position: i + 1, name: b.name, url: `${siteUrl()}/playa/${b.slug}` })) } },
+        breadcrumb([["Inicio", "/"], ["Playas", "/playas"]]),
+      ],
+      body: `<main><h1>Playas de República Dominicana</h1><p>${esc(description)}</p><ul>${extras.beaches.map((b) => `<li><a href="/playa/${esc(b.slug)}">${esc(b.name)}</a>${b.province ? ` (${esc(b.province)})` : ""}</li>`).join("")}</ul></main>`,
+    };
+    return { status: 200, raw: enc(renderShell(await loadShell(host), page)), headers: HTML_CACHE };
+  }
+  const beachMatch = path.match(/^\/render\/playa\/([^/]+)$/);
+  if (beachMatch && SLUG.test(beachMatch[1])) {
+    const row = (await db.execute({ sql: "SELECT b.slug, b.name, b.short_description, b.image_url, b.updated_at, p.name AS province FROM beaches b LEFT JOIN provinces p ON p.id = b.province_id WHERE b.status = 'published' AND b.slug = ?", args: [beachMatch[1]] })).rows[0] as unknown as
+      { slug: string; name: string; short_description: string | null; image_url: string | null; updated_at: string | null; province: string | null } | undefined;
+    if (row) {
+      const description = clip(row.short_description || `${row.name}${row.province ? ` en ${row.province}` : ""}, República Dominicana: cómo llegar, arena, oleaje y servicios.`, 160);
+      const bUrl = `/playa/${row.slug}`;
+      const page: PageMeta = {
+        title: `${row.name}${row.province ? ` (${row.province})` : ""} | ${SITE_NAME}`, description, path: bUrl, image: row.image_url, imageAlt: row.name, modified: row.updated_at,
+        jsonLd: [
+          { "@context": "https://schema.org", "@type": "Beach", name: row.name, description, url: `${siteUrl()}${bUrl}`, image: absolute(row.image_url), containedInPlace: { "@type": "Place", name: row.province ? `${row.province}, República Dominicana` : "República Dominicana" } },
+          breadcrumb([["Inicio", "/"], ["Playas", "/playas"], [row.name, bUrl]]),
+        ],
+        body: `<main><h1>${esc(row.name)}</h1>${row.province ? `<p>${esc(row.province)}, República Dominicana</p>` : ""}<p>${esc(description)}</p><p><a href="/playas">Ver todas las playas</a></p></main>`,
+      };
+      return { status: 200, raw: enc(renderShell(await loadShell(host), page)), headers: HTML_CACHE };
+    }
+  }
+  if (path === "/render/eventos") {
+    const extras = await publicExtras(db);
+    const description = "Calendario de eventos en República Dominicana: conciertos, festivales, cultura y deportes por fecha y provincia.";
+    const page: PageMeta = {
+      title: `Eventos en República Dominicana | ${SITE_NAME}`, description, path: "/eventos", image: extras.events[0]?.image_url,
+      jsonLd: [
+        { "@context": "https://schema.org", "@type": "CollectionPage", name: "Eventos en República Dominicana", description, url: `${siteUrl()}/eventos`,
+          mainEntity: { "@type": "ItemList", itemListElement: extras.events.map((e, i) => ({ "@type": "ListItem", position: i + 1, name: e.name, url: `${siteUrl()}/evento/${e.slug}` })) } },
+        breadcrumb([["Inicio", "/"], ["Eventos", "/eventos"]]),
+      ],
+      body: `<main><h1>Eventos en República Dominicana</h1><p>${esc(description)}</p><ul>${extras.events.map((e) => `<li><a href="/evento/${esc(e.slug)}">${esc(e.name)}</a>${e.start_date ? ` — ${esc(e.start_date)}` : ""}</li>`).join("")}</ul></main>`,
+    };
+    return { status: 200, raw: enc(renderShell(await loadShell(host), page)), headers: HTML_CACHE };
+  }
+  if (path === "/render/loterias") {
+    const description = "Resultados oficiales en vivo de las loterías dominicanas (LEIDSA, Lotería Nacional, LOTEKA, Real, La Primera, New York y Florida), horarios y comprobador gratuito.";
+    const page: PageMeta = {
+      title: `Loterías Dominicanas: resultados de hoy y comprobador | ${SITE_NAME}`, description, path: "/loterias",
+      jsonLd: [
+        { "@context": "https://schema.org", "@type": "WebApplication", name: "Comprobador de Loterías Dominicanas", applicationCategory: "UtilitiesApplication", operatingSystem: "Web", url: `${siteUrl()}/loterias`, description, offers: { "@type": "Offer", price: "0", priceCurrency: "DOP" } },
+        breadcrumb([["Inicio", "/"], ["Loterías Dominicanas", "/loterias"]]),
+      ],
+      body: `<main><h1>Loterías Dominicanas: resultados de hoy</h1><p>${esc(description)}</p></main>`,
+    };
+    return { status: 200, raw: enc(renderShell(await loadShell(host), page)), headers: HTML_CACHE };
+  }
+  const eventMatch = path.match(/^\/render\/evento\/([^/]+)$/);
+  if (eventMatch && SLUG.test(eventMatch[1])) {
+    const row = (await db.execute({ sql: `SELECT slug, name, short_description, start_date, end_date, location_name, province, image_url, updated_at FROM events WHERE status = 'published' AND slug = ?`, args: [eventMatch[1]] })).rows[0] as unknown as
+      { slug: string; name: string; short_description: string | null; start_date: string | null; end_date: string | null; location_name: string | null; province: string | null; image_url: string | null; updated_at: string | null } | undefined;
+    if (row) {
+      const description = clip(row.short_description || `${row.name}${row.province ? ` en ${row.province}` : ""}, República Dominicana.`, 160);
+      const eUrl = `/evento/${row.slug}`;
+      const page: PageMeta = {
+        title: `${row.name} | Eventos en ${SITE_NAME}`, description, path: eUrl, image: row.image_url, imageAlt: row.name, modified: row.updated_at,
+        jsonLd: [
+          {
+            "@context": "https://schema.org", "@type": "Event", name: row.name, description, url: `${siteUrl()}${eUrl}`, image: absolute(row.image_url),
+            ...(row.start_date ? { startDate: row.start_date } : {}),
+            ...(row.end_date ? { endDate: row.end_date } : {}),
+            location: { "@type": "Place", name: row.location_name || row.province || "República Dominicana", address: { "@type": "PostalAddress", addressRegion: row.province || undefined, addressCountry: "DO" } },
+          },
+          breadcrumb([["Inicio", "/"], ["Eventos", "/eventos"], [row.name, eUrl]]),
+        ],
+        body: `<main><h1>${esc(row.name)}</h1>${row.start_date ? `<p>Fecha: ${esc(row.start_date)}</p>` : ""}<p>${esc(description)}</p><p><a href="/eventos">Ver todos los eventos</a></p></main>`,
+      };
+      return { status: 200, raw: enc(renderShell(await loadShell(host), page)), headers: HTML_CACHE };
+    }
+  }
+  if (path === "/render/restaurantes" || path === "/render/vida-nocturna") {
+    const isNight = path === "/render/vida-nocturna";
+    const extras = await publicExtras(db);
+    const list = (extras.eateries || []).filter((e) => isNight ? (e.kind === "bar" || e.kind === "discoteca") : (e.kind !== "bar" && e.kind !== "discoteca"));
+    const pUrl = isNight ? "/vida-nocturna" : "/restaurantes";
+    const heading = isNight ? "Bares y vida nocturna en República Dominicana" : "Restaurantes en República Dominicana";
+    const description = isNight
+      ? "Directorio de bares, lounges y discotecas en República Dominicana por provincia."
+      : "Directorio de restaurantes y cafeterías en República Dominicana por provincia y cocina.";
+    const page: PageMeta = {
+      title: `${heading} | ${SITE_NAME}`, description, path: pUrl, image: list[0]?.image_url,
+      jsonLd: [
+        { "@context": "https://schema.org", "@type": "CollectionPage", name: heading, description, url: `${siteUrl()}${pUrl}`,
+          mainEntity: { "@type": "ItemList", itemListElement: list.slice(0, 50).map((e, i) => ({ "@type": "ListItem", position: i + 1, name: e.name, url: `${siteUrl()}${eateryPath(e)}` })) } },
+        breadcrumb([["Inicio", "/"], [isNight ? "Vida nocturna" : "Restaurantes", pUrl]]),
+      ],
+      body: `<main><h1>${esc(heading)}</h1><p>${esc(description)}</p><ul>${list.slice(0, 50).map((e) => `<li><a href="${esc(eateryPath(e))}">${esc(e.name)}</a>${e.province ? ` (${esc(e.province)})` : ""}</li>`).join("")}</ul></main>`,
+    };
+    return { status: 200, raw: enc(renderShell(await loadShell(host), page)), headers: HTML_CACHE };
+  }
+  const eateryMatch = path.match(/^\/render\/(restaurante|bar)\/([^/]+)$/);
+  if (eateryMatch && SLUG.test(eateryMatch[2])) {
+    const row = (await db.execute({ sql: "SELECT e.slug, e.name, e.kind, e.short_description, e.image_url, e.updated_at, p.name AS province FROM eateries e LEFT JOIN provinces p ON p.id = e.province_id WHERE e.status = 'published' AND e.slug = ?", args: [eateryMatch[2]] })).rows[0] as unknown as
+      { slug: string; name: string; kind: string; short_description: string | null; image_url: string | null; updated_at: string | null; province: string | null } | undefined;
+    if (row) {
+      const eUrl = eateryPath(row);
+      const isBar = row.kind === "bar" || row.kind === "discoteca";
+      const description = clip(row.short_description || `${row.name}${row.province ? ` en ${row.province}` : ""}, República Dominicana.`, 160);
+      const page: PageMeta = {
+        title: `${row.name}${row.province ? ` (${row.province})` : ""} | ${SITE_NAME}`, description, path: eUrl, image: row.image_url, imageAlt: row.name, modified: row.updated_at,
+        jsonLd: [
+          { "@context": "https://schema.org", "@type": isBar ? "BarOrPub" : "Restaurant", name: row.name, description, url: `${siteUrl()}${eUrl}`, image: absolute(row.image_url), address: { "@type": "PostalAddress", addressRegion: row.province || undefined, addressCountry: "DO" } },
+          breadcrumb([["Inicio", "/"], [isBar ? "Vida nocturna" : "Restaurantes", isBar ? "/vida-nocturna" : "/restaurantes"], [row.name, eUrl]]),
+        ],
+        body: `<main><h1>${esc(row.name)}</h1>${row.province ? `<p>${esc(row.province)}, República Dominicana</p>` : ""}<p>${esc(description)}</p></main>`,
+      };
+      return { status: 200, raw: enc(renderShell(await loadShell(host), page)), headers: HTML_CACHE };
+    }
+  }
+  if (path === "/render/requisitos-viaje") {
+    const description = "Guía actualizada de requisitos para viajar a República Dominicana: pasaporte, visas por nacionalidad, e-Ticket obligatorio, aduanas y consejos de entrada.";
+    const page: PageMeta = {
+      title: `Requisitos de viaje a República Dominicana | ${SITE_NAME}`, description, path: "/requisitos-viaje",
+      jsonLd: [
+        { "@context": "https://schema.org", "@type": "WebPage", name: "Requisitos de viaje a República Dominicana", description, url: `${siteUrl()}/requisitos-viaje`, inLanguage: "es-DO" },
+        breadcrumb([["Inicio", "/"], ["Requisitos de viaje", "/requisitos-viaje"]]),
+      ],
+      body: `<main><h1>Requisitos de viaje a República Dominicana</h1><p>${esc(description)}</p><p><a href="/e-ticket">Guía del e-Ticket oficial</a></p></main>`,
+    };
+    return { status: 200, raw: enc(renderShell(await loadShell(host), page)), headers: HTML_CACHE };
+  }
+  if (path === "/render/aeropuerto" || path === "/render/puertos-marinas" || path === "/render/negocios") {
+    const metaMap = {
+      "/render/aeropuerto": {
+        path: "/aeropuerto", title: `Aeropuertos internacionales de República Dominicana | ${SITE_NAME}`, heading: "Aeropuertos internacionales de República Dominicana",
+        description: `Guía de los ${AIRPORTS.length} aeropuertos internacionales de República Dominicana: terminales, códigos IATA, transporte y destinos cercanos.`,
+        items: AIRPORTS.map((slug) => ({ name: slug.replace(/-/g, " "), url: `/aeropuerto/${slug}` })),
+      },
+      "/render/puertos-marinas": {
+        path: "/puertos-marinas", title: `Puertos de cruceros y marinas de República Dominicana | ${SITE_NAME}`, heading: "Puertos de cruceros y marinas de República Dominicana",
+        description: `Guía de ${PORTS.length} puertos de cruceros (Amber Cove, Taíno Bay, Sans Souci, Cabo Rojo) y ${MARINAS.length} marinas deportivas en República Dominicana.`,
+        items: [...PORTS.map((slug) => ({ name: slug.replace(/-/g, " "), url: `/puerto/${slug}` })), ...MARINAS.map((slug) => ({ name: slug.replace(/-/g, " "), url: `/marina/${slug}` }))],
+      },
+      "/render/negocios": {
+        path: "/negocios", title: `Directorio de negocios turísticos en República Dominicana | ${SITE_NAME}`, heading: "Directorio de negocios turísticos",
+        description: "Empresas, servicios y operadores turísticos verificados por provincia en República Dominicana.",
+        items: (await publicExtras(db)).businesses.slice(0, 50).map((b) => ({ name: b.name, url: `/negocios/${b.id}` })),
+      },
+    } as const;
+    const cfg = metaMap[path];
+    const page: PageMeta = {
+      title: cfg.title, description: cfg.description, path: cfg.path,
+      jsonLd: [
+        { "@context": "https://schema.org", "@type": "CollectionPage", name: cfg.heading, description: cfg.description, url: `${siteUrl()}${cfg.path}`,
+          mainEntity: { "@type": "ItemList", itemListElement: cfg.items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, url: `${siteUrl()}${it.url}` })) } },
+        breadcrumb([["Inicio", "/"], [cfg.heading, cfg.path]]),
+      ],
+      body: `<main><h1>${esc(cfg.heading)}</h1><p>${esc(cfg.description)}</p><ul>${cfg.items.map((it) => `<li><a href="${esc(it.url)}">${esc(it.name)}</a></li>`).join("")}</ul></main>`,
+    };
+    return { status: 200, raw: enc(renderShell(await loadShell(host), page)), headers: HTML_CACHE };
+  }
   const one = path.match(/^\/render\/noticias\/([^/]+)$/);
   if (one) {
     const n = SLUG.test(one[1]) ? await findNews(db, one[1]) : null;
@@ -1270,13 +1512,27 @@ async function llmRoute(db: Client, path: string): Promise<ApiResponse | null> {
   if (path === "/llms-full.txt") {
     const rows = (await listNews(db)).slice(0, 100);
     const extras = await publicExtras(db);
-    const lotterySection = extras.draws && extras.draws.length > 0
-      ? `\n\n## Loterías Dominicanas e Históricos Oficiales\n\n`
-        + (extras.lotteries || []).map((l) => `### ${l.name}\n- URL: ${siteUrl()}/loteria/${l.slug}\n- Descripción: ${l.description || "Lotería oficial en República Dominicana"}\n`).join("\n")
-        + `\n### Sorteos Activos:\n`
-        + (extras.draws || []).map((d) => `- **${d.name}** (${d.lottery_slug}): ${siteUrl()}/loteria/${d.lottery_slug}/${d.slug}\n  ${d.description || "Histórico de bolos premiados y estadísticas."}`).join("\n")
-      : "";
-    const text = `# ${SITE_NAME}: índice completo para agentes de IA\n\n> ${SITE_SUMMARY}\n\n${rows.map(newsMarkdown).join("\n---\n\n")}${lotterySection}`;
+    const extraSections = [
+      extras.provinces.length
+        ? `\n\n## Provincias de República Dominicana\n\n` + extras.provinces.map((p) => `- **${p.name}**: ${siteUrl()}/provincia/${p.slug}${p.tagline || p.short_description ? ` — ${[p.tagline, p.short_description].filter(Boolean).join(". ")}` : ""}`).join("\n")
+        : "",
+      extras.beaches.length
+        ? `\n\n## Playas de República Dominicana\n\n` + extras.beaches.map((b) => `- **${b.name}**${b.province ? ` (${b.province})` : ""}: ${siteUrl()}/playa/${b.slug}${b.short_description ? ` — ${b.short_description}` : ""}`).join("\n")
+        : "",
+      extras.eateries && extras.eateries.length
+        ? `\n\n## Restaurantes y Bares\n\n` + extras.eateries.map((e) => `- **${e.name}** (${[EATERY_LABEL[e.kind], e.province].filter(Boolean).join(", ")}): ${siteUrl()}${eateryPath(e)}${e.short_description ? ` — ${e.short_description}` : ""}`).join("\n")
+        : "",
+      extras.events.length
+        ? `\n\n## Próximos Eventos\n\n` + extras.events.map((e) => `- **${e.name}**${e.start_date ? ` (${e.start_date})` : ""}: ${siteUrl()}/evento/${e.slug}${e.short_description ? ` — ${e.short_description}` : ""}`).join("\n")
+        : "",
+      extras.draws && extras.draws.length > 0
+        ? `\n\n## Loterías Dominicanas e Históricos Oficiales\n\n`
+          + (extras.lotteries || []).map((l) => `### ${l.name}\n- URL: ${siteUrl()}/loteria/${l.slug}\n- Descripción: ${l.description || "Lotería oficial en República Dominicana"}\n`).join("\n")
+          + `\n### Sorteos Activos:\n`
+          + (extras.draws || []).map((d) => `- **${d.name}** (${d.lottery_slug}): ${siteUrl()}/loteria/${d.lottery_slug}/${d.slug}\n  ${d.description || "Histórico de bolos premiados y estadísticas."}`).join("\n")
+        : "",
+    ].join("");
+    const text = `# ${SITE_NAME}: índice completo para agentes de IA\n\n> ${SITE_SUMMARY}\n\n${rows.map(newsMarkdown).join("\n---\n\n")}${extraSections}`;
     return { status: 200, raw: enc(text), headers: TEXT_HEADERS("text/plain") };
   }
   const md = path.match(/^\/md\/noticias\/([^/]+)$/);
@@ -2450,14 +2706,14 @@ export async function handle(req: ApiRequest, db: Client, secret: string, secure
     return formsAdmin(db, forms[1] as FormResource, m, forms[2], body);
   }
 
-  const bulk = path.match(/^\/admin\/(provinces|news|events|venues|municipalities|destinations|beaches|eateries)\/bulk$/);
+  const bulk = path.match(/^\/admin\/(provinces|news|events|venues|municipalities|destinations|beaches|eateries|vacancies)\/bulk$/);
   if (bulk) {
     if (m !== "POST") return err(405, "Método no permitido");
     if (!manager) return err(403, "Solo un editor o administrador edita en lote");
     return bulkEdit(db, bulk[1] as BulkTable, body, user.id);
   }
 
-  const match = path.match(/^\/admin\/(provinces|news|news-categories|events|venues|municipalities|destinations|beaches|eateries)(?:\/([A-Za-z0-9-]+))?$/);
+  const match = path.match(/^\/admin\/(provinces|news|news-categories|events|venues|municipalities|destinations|beaches|eateries|vacancies)(?:\/([A-Za-z0-9-]+))?$/);
   if (match && m !== "GET" && !manager) {
     if (match[1] !== "news") return err(403, "Solo un editor o administrador modifica provincias, municipios, destinos, playas, restaurantes, categorías, eventos y recintos");
     const denied = await ownNewsGuard(db, m, match[2], body, user.id, roles.includes("autor"));

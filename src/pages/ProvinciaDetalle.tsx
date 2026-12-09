@@ -7,7 +7,7 @@ import { getSafeCoverImage } from "@/lib/imageCovers";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PageTransition } from "@/components/PageTransition";
-import { SEOHead, generateDestinationSchema } from "@/components/SEOHead";
+import { SEOHead, generateDestinationSchema, generateFAQSchema } from "@/components/SEOHead";
 import { Fragment, useMemo, useState, useEffect } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -570,6 +570,31 @@ export default function ProvinciaDetalle() {
     }),
   };
 
+  const provinceFaqs = [
+    province.description || province.shortDescription
+      ? { question: `¿Qué destaca de ${province.name} en República Dominicana?`, answer: province.shortDescription || province.description }
+      : null,
+    province.region
+      ? {
+          question: `¿En qué región de República Dominicana está ubicada ${province.name}?`,
+          answer: `${province.name} pertenece a la región ${province.region} de República Dominicana.`,
+        }
+      : null,
+  ].filter((x): x is { question: string; answer: string } => Boolean(x));
+
+  const provinceJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      generateDestinationSchema({
+        name: province.name,
+        description: province.description || province.shortDescription,
+        image: heroImages[0] || "https://descubrerepdom.com/og-default.jpg",
+        url: `https://descubrerepdom.com/provincia/${province.slug}`,
+      }),
+      ...(provinceFaqs.length > 0 ? [generateFAQSchema(provinceFaqs)] : []),
+    ],
+  };
+
   return (
     <PageTransition>
       <SEOHead
@@ -579,12 +604,8 @@ export default function ProvinciaDetalle() {
         noindex={cms?.status !== undefined && cms.status !== "published"}
         keywords={`${province.name}, turismo, República Dominicana, qué hacer en ${province.name}, hoteles, restaurantes, monumentos, parques`}
         image={heroImages[0]}
-        jsonLd={generateDestinationSchema({
-          name: province.name,
-          description: province.description || province.shortDescription,
-          image: heroImages[0] || "https://descubrerepdom.com/og-default.jpg",
-          url: `https://descubrerepdom.com/provincia/${province.slug}`,
-        })}
+        geo={{ placename: `${province.name}, República Dominicana` }}
+        jsonLd={provinceJsonLd}
       />
 
       <Header />

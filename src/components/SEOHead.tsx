@@ -30,7 +30,7 @@ export function SEOHead({
   title,
   description,
   keywords,
-  image = "https://descubrerd.com/og-image.jpg",
+  image = "https://descubrerepdom.com/og-default.jpg",
   url,
   type = "website",
   jsonLd,
@@ -41,7 +41,7 @@ export function SEOHead({
   const fullTitle = title.includes("Descubre RD") ? title : `${title} | Descubre República Dominicana`;
   // Canonical URLs must not inherit tracking, filter, or fragment parameters.
   const currentUrl = (() => {
-    const origin = typeof window !== "undefined" ? window.location.origin : "https://descubrerd.com";
+    const origin = typeof window !== "undefined" ? window.location.origin : "https://descubrerepdom.com";
     try {
       const fallback = typeof window !== "undefined" ? window.location.href : "/";
       const candidate = new URL(url || fallback, origin);
@@ -75,14 +75,14 @@ export function SEOHead({
     // Open Graph
     updateMeta("og:title", fullTitle, true);
     updateMeta("og:description", description, true);
-    let imageUrl = "https://descubrerd.com/og-image.jpg";
+    let imageUrl = "https://descubrerepdom.com/og-default.jpg";
     try { imageUrl = new URL(image, window.location.origin).href; } catch { /* Keep the known-good default image. */ }
     updateMeta("og:image", imageUrl, true);
     updateMeta("og:image:secure_url", imageUrl, true);
     const imageType = /\.png(?:\?|$)/i.test(imageUrl) ? "image/png" : /\.webp(?:\?|$)/i.test(imageUrl) ? "image/webp" : /\.avif(?:\?|$)/i.test(imageUrl) ? "image/avif" : "image/jpeg";
     updateMeta("og:image:type", imageType, true);
     const removeMeta = (property: string) => document.querySelector(`meta[property="${property}"]`)?.remove();
-    if (new URL(imageUrl).pathname === "/og-image.jpg") {
+    if (new URL(imageUrl).pathname === "/og-default.jpg") {
       updateMeta("og:image:width", "1200", true);
       updateMeta("og:image:height", "630", true);
     } else {
@@ -106,7 +106,7 @@ export function SEOHead({
     updateMeta("twitter:image", imageUrl);
     updateMeta("twitter:image:alt", description.slice(0, 100));
 
-    updateMeta("robots", noindex ? "noindex, follow" : "index, follow");
+    updateMeta("robots", noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1");
 
     // SEO Local (Geotags & ICBM para posicionamiento geográfico)
     const geoRegion = geo?.region || "DO";
@@ -191,15 +191,16 @@ export function generateOrganizationSchema() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Descubre República Dominicana",
-    description: "Portal oficial de turismo de República Dominicana",
-    url: "https://descubrerd.com",
+    alternateName: "Descubre RD",
+    description: "Portal de turismo de República Dominicana: guías de destinos, playas, provincias, gastronomía, eventos, aeropuertos, e-Ticket y actualidad turística.",
+    url: "https://descubrerepdom.com",
     logo: {
       "@type": "ImageObject",
-      url: "https://descubrerd.com/logo.png",
-      width: 200,
-      height: 60,
+      url: "https://descubrerepdom.com/icon-512.png",
+      width: 512,
+      height: 512,
     },
-    image: "https://descubrerd.com/og-image.jpg",
+    image: "https://descubrerepdom.com/og-default.jpg",
     areaServed: {
       "@type": "Country",
       name: "República Dominicana",

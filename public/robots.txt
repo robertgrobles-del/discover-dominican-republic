@@ -1,7 +1,7 @@
 # Descubre RD: portal de turismo de República Dominicana.
 # Buscadores y agentes de IA son bienvenidos. Índice en texto para IA: /llms.txt (todo junto: /llms-full.txt).
 # Páginas públicas: noticias, eventos, e-Ticket, requisitos de viaje, aeropuertos, puertos de cruceros y marinas,
-# directorio de negocios. Al publicar una página nueva se añade al sitemap (api/index.ts, STATIC_PAGES).
+# provincias, playas, restaurantes, vida nocturna, loterías y directorio de negocios.
 
 User-agent: *
 Allow: /
@@ -36,18 +36,6 @@ Disallow: /admin
 Disallow: /login
 Disallow: /api/
 Allow: /api/v1/media/
-
-
-# Publicaciones editoriales y noticias indexadas
-# Sincronizado automáticamente al agregar un post o noticia
-Allow: /articulo/ruta-secreta-playas-virgenes-samana
-Allow: /articulo/guia-gastronomica-santo-domingo-alta-cocina
-Allow: /noticias/record-historico-llegada-turistas-2026
-Allow: /noticias/inauguracion-nueva-terminal-aeropuerto-punta-cana
-Allow: /noticias/alianza-cadena-hotelera-pop-turismo-sostenible
-Allow: /noticias/lanzamiento-ruta-vuelos-directos-madrid-samana
-Allow: /articulo/mi-primera-vez-haciendo-senderismo-pico-duarte
-Allow: /articulo/fotografiando-cascadas-ocultas-montegordito
 
 Sitemap: https://descubrerepdom.com/sitemap.xml
 Sitemap: https://descubrerepdom.com/noticias/rss.xml
