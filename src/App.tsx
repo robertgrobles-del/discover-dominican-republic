@@ -45,6 +45,8 @@ const RestauranteDetalle = lazy(() => import("./pages/RestauranteDetalle"));
 const BarDetalle = lazy(() => import("./pages/BarDetalle"));
 const Playas = lazy(() => import("./pages/Playas"));
 const PlayaDetalle = lazy(() => import("./pages/PlayaDetalle"));
+const Vacantes = lazy(() => import("./pages/staging/VacantesLista"));
+const VacanteDetalle = lazy(() => import("./pages/staging/VacanteDetalle"));
 const EstadoPlayas = lazy(() => import("./pages/EstadoPlayas"));
 const Contacto = lazy(() => import("./pages/staging/Contacto"));
 const Privacidad = lazy(() => import("./pages/staging/Privacidad"));
@@ -65,7 +67,7 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const PUBLISHED = [
   "/noticias", "/eventos", "/evento", "/playas", "/playa", "/loterias", "/loteria", "/requisitos-viaje", "/e-ticket",
   "/privacidad", "/terminos", "/contacto", "/anunciate", "/registra-tu-negocio",
-  "/aeropuerto", "/aeropuertos", "/puertos-marinas", "/puerto", "/marina", "/provincias", "/provincia", "/negocios", "/negocio", "/empresa", "/empresas", "/restaurantes", "/vida-nocturna", "/404"
+  "/aeropuerto", "/aeropuertos", "/puertos-marinas", "/puerto", "/marina", "/provincias", "/provincia", "/negocios", "/negocio", "/empresa", "/empresas", "/restaurantes", "/vida-nocturna", "/vacantes", "/vacante", "/404"
 ];
 // Fichas de restaurantes y bares: solo las publicadas en el panel (lib/eateries).
 const isPublishedPath = (path: string) => path === "/" || isPublishedEateryPath(path) || PUBLISHED.some((p) => path === p || path.startsWith(`${p}/`));
@@ -211,6 +213,10 @@ function AnimatedRoutes() {
             <Route path="/playas" element={<Playas />} />
             <Route path="/playa" element={<Navigate to="/playas" replace />} />
             <Route path="/playa/:slug" element={<PlayaDetalle />} />
+            <Route path="/vacantes" element={<Vacantes />} />
+            <Route path="/vacantes/:filtro/:valor" element={<Vacantes />} />
+            <Route path="/vacante" element={<Navigate to="/vacantes" replace />} />
+            <Route path="/vacante/:slug" element={<VacanteDetalle />} />
             <Route path="/loterias" element={<Loterias />} />
             <Route path="/loterias/como-se-gana" element={<LoteriasComoSeGana />} />
             <Route path="/loterias/estadisticas" element={<LoteriasEstadisticas />} />

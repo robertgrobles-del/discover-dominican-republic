@@ -375,7 +375,7 @@ const venueSpec = (b: Fields) => ({
 
 const VACANCY_CONTRACT_TYPES = ["tiempo completo", "medio tiempo", "por horas", "proyecto", "freelance", "pasantía"];
 const VACANCY_MODALITIES = ["presencial", "remoto", "híbrido"];
-const APPLY_METHODS = ["email", "url"] as const;
+const APPLY_METHODS: string[] = ["email", "url"];
 
 const vacancySpec = (b: Fields) => ({
   slug: slugOf(b, 120),
@@ -757,7 +757,7 @@ const EATERY_FROM = `FROM eateries e
   LEFT JOIN destinations d ON d.id = e.destination_id`;
 const VACANCY_PUBLIC = `v.id, v.slug, v.title, v.company, v.description, v.requirements, v.contract_type, v.modality,
   v.province_id, v.municipality_id, v.destination_id, v.application_deadline, v.apply_method, v.apply_email, v.apply_url,
-  v.image_url, v.image_alt, v.seo_title, v.seo_description, v.updated_at,
+  v.image_url, v.image_alt, v.seo_title, v.seo_description, v.created_at, v.updated_at,
   p.name AS province_name, p.slug AS province_slug, m.name AS municipality_name, d.name AS destination_name`;
 const VACANCY_FROM = `FROM vacancies v
   LEFT JOIN provinces p ON p.id = v.province_id
@@ -813,6 +813,7 @@ async function publicApi(db: Client, path: string, lang?: Lang): Promise<ApiResp
     const r = await db.execute(`SELECT ${EATERY_PUBLIC} ${EATERY_FROM} WHERE e.status = 'published' ORDER BY e.is_featured DESC, e.rating DESC, e.name COLLATE NOCASE`);
     return { status: 200, body: { data: r.rows }, headers: PUBLIC_CACHE };
   }
+  const eatery = path.match(/^\/public\/eateries\/([^/]+)$/);
   if (eatery) {
     const r = SLUG.test(eatery[1]) ? await db.execute({ sql: `SELECT ${EATERY_PUBLIC} ${EATERY_FROM} WHERE e.status = 'published' AND e.slug = ?`, args: [eatery[1]] }) : null;
     return r?.rows[0] ? { status: 200, body: { data: r.rows[0] }, headers: PUBLIC_CACHE } : err(404, "No encontrado");
@@ -1099,7 +1100,7 @@ const MARINAS = ["casa-de-campo", "cap-cana", "ocean-world", "marina-zar-par", "
 export const STATIC_PAGES = [
   "/eventos", "/playas", "/loterias", "/loterias/como-se-gana", "/loterias/juego-responsable", "/loterias/estadisticas", "/requisitos-viaje", "/e-ticket", "/aeropuerto", ...AIRPORTS.map((x) => `/aeropuerto/${x}`),
   "/puertos-marinas", ...PORTS.map((x) => `/puerto/${x}`), ...MARINAS.map((x) => `/marina/${x}`),
-  "/provincias", "/restaurantes", "/vida-nocturna", "/negocios", "/anunciate", "/registra-tu-negocio", "/contacto", "/privacidad", "/terminos",
+  "/provincias", "/restaurantes", "/vida-nocturna", "/negocios", "/anunciate", "/registra-tu-negocio", "/contacto", "/privacidad", "/terminos", "/vacantes",
 ];
 
 /** Fichas públicas que salen de Turso además de las noticias: eventos vigentes, playas, provincias, negocios y loterías. */
@@ -1109,17 +1110,19 @@ interface PublicExtras {
   provinces: { slug: string; name: string; short_description: string | null; tagline: string | null; image_url: string | null; updated_at: string | null }[];
   beaches: { slug: string; name: string; short_description: string | null; province: string | null; image_url: string | null; updated_at: string | null }[];
   eateries?: { slug: string; name: string; kind: string; province: string | null; short_description: string | null; image_url: string | null; updated_at: string | null }[];
+  vacancies?: { slug: string; title: string; company: string; contract_type: string | null; modality: string | null; province: string | null; short_description: string | null; image_url: string | null; updated_at: string | null }[];
   lotteries?: { slug: string; name: string; description: string | null; updated_at: string | null }[];
   draws?: { lottery_slug: string; slug: string; name: string; description: string | null; updated_at: string | null }[];
 }
 async function publicExtras(db: Client): Promise<PublicExtras> {
   const indicatorsDb = getIndicatorsDb(db);
-  const [ev, biz, prov, bch, eat, lots, drws] = await Promise.all([
+  const [ev, biz, prov, bch, eat, vac, lots, drws] = await Promise.all([
     db.execute(`SELECT slug, name, short_description, start_date, province, image_url, updated_at FROM events WHERE status = 'published' AND ${EVENT_LIVE} ORDER BY start_date`),
     db.execute("SELECT id, name, province, description, created_at FROM establishment_requests WHERE status = 'approved' ORDER BY name COLLATE NOCASE"),
     db.execute("SELECT slug, name, short_description, tagline, image_url, updated_at FROM provinces WHERE status = 'published' ORDER BY name COLLATE NOCASE"),
     db.execute("SELECT b.slug, b.name, b.short_description, p.name AS province, b.image_url, b.updated_at FROM beaches b LEFT JOIN provinces p ON p.id = b.province_id WHERE b.status = 'published' ORDER BY b.name COLLATE NOCASE"),
     db.execute("SELECT e.slug, e.name, e.kind, p.name AS province, e.short_description, e.image_url, e.updated_at FROM eateries e LEFT JOIN provinces p ON p.id = e.province_id WHERE e.status = 'published' ORDER BY e.name COLLATE NOCASE"),
+    db.execute(`SELECT ${VACANCY_PUBLIC.replace("v.id, ", "")} ${VACANCY_FROM} WHERE v.status = 'published' AND (v.application_deadline IS NULL OR v.application_deadline >= strftime('%Y-%m-%d','now')) ORDER BY v.created_at DESC`),
     indicatorsDb.execute("SELECT slug, name, description, updated_at FROM lotteries WHERE is_active = 1 ORDER BY name COLLATE NOCASE").catch(() => ({ rows: [] })),
     indicatorsDb.execute("SELECT d.slug, d.name, d.description, d.updated_at, l.slug AS lottery_slug FROM lottery_draws d INNER JOIN lotteries l ON l.id = d.lottery_id WHERE d.is_active = 1 ORDER BY d.draw_time").catch(() => ({ rows: [] })),
   ]);
@@ -1129,6 +1132,7 @@ async function publicExtras(db: Client): Promise<PublicExtras> {
     provinces: prov.rows as unknown as PublicExtras["provinces"],
     beaches: bch.rows as unknown as PublicExtras["beaches"],
     eateries: eat.rows as unknown as PublicExtras["eateries"],
+    vacancies: vac.rows as unknown as PublicExtras["vacancies"],
     lotteries: lots.rows as unknown as PublicExtras["lotteries"],
     draws: drws.rows as unknown as PublicExtras["draws"],
   };
@@ -1168,6 +1172,8 @@ function sitemap(rows: NewsRow[], extras: PublicExtras = { events: [], businesse
       imgTag(b.image_url, b.name, [b.province, b.short_description].filter(Boolean).join(" — ")))).join("")
     + (extras.eateries || []).map((e) => url(eateryPath(e), e.updated_at,
       imgTag(e.image_url, e.name, [EATERY_LABEL[e.kind], e.province, e.short_description].filter(Boolean).join(" — ")))).join("")
+    + (extras.vacancies || []).map((v) => url(`/vacante/${v.slug}`, v.updated_at,
+      imgTag(v.image_url, `${v.title} — ${v.company}`, [v.contract_type, v.modality, v.province].filter(Boolean).join(" — ")))).join("")
     + (extras.lotteries || []).map((l) => url(`/loteria/${l.slug}`, l.updated_at)).join("")
     + (extras.draws || []).map((d) => url(`/loteria/${d.lottery_slug}/${d.slug}`, d.updated_at)).join("")
     + "</urlset>";
@@ -1251,9 +1257,9 @@ async function seoRoute(db: Client, path: string, host: string | undefined, load
     };
     return { status: 200, raw: enc(renderShell(await loadShell(host), page)), headers: HTML_CACHE };
   }
-  const provMatch = path.match(/^\/render\/provincia\/([^/]+)$/);
-  if (provMatch && SLUG.test(provMatch[1])) {
-    const row = (await db.execute({ sql: "SELECT slug, name, tagline, short_description, image_url, updated_at FROM provinces WHERE status = 'published' AND slug = ?", args: [provMatch[1]] })).rows[0] as unknown as
+  const provinceRenderMatch = path.match(/^\/render\/provincia\/([^/]+)$/);
+  if (provinceRenderMatch && SLUG.test(provinceRenderMatch[1])) {
+    const row = (await db.execute({ sql: "SELECT slug, name, tagline, short_description, image_url, updated_at FROM provinces WHERE status = 'published' AND slug = ?", args: [provinceRenderMatch[1]] })).rows[0] as unknown as
       { slug: string; name: string; tagline: string | null; short_description: string | null; image_url: string | null; updated_at: string | null } | undefined;
     if (row) {
       const description = clip(row.short_description || row.tagline || `Guía turística de ${row.name}, República Dominicana.`, 160);
@@ -1446,6 +1452,111 @@ async function seoRoute(db: Client, path: string, host: string | undefined, load
     };
     return { status: 404, raw: enc(renderShell(await loadShell(host), notFound)), headers: { ...HTML_CACHE, "Cache-Control": "public, max-age=0, s-maxage=30" } };
   }
+  if (path === "/render/vacantes") {
+    const rows = (await db.execute(`SELECT ${VACANCY_PUBLIC} ${VACANCY_FROM} WHERE v.status = 'published' AND (v.application_deadline IS NULL OR v.application_deadline >= strftime('%Y-%m-%d','now')) ORDER BY v.created_at DESC`)).rows as unknown as Record<string, unknown>[];
+    if (!rows.length) {
+      const empty: PageMeta = { title: `Vacantes de empleo | ${SITE_NAME}`, description: "No hay vacantes publicadas en este momento.", path: "/vacantes", noindex: true, body: `<main><h1>Vacantes de empleo</h1><p>No hay vacantes publicadas en este momento.</p><p><a href="/">Inicio</a></p></main>` };
+      return { status: 200, raw: enc(renderShell(await loadShell(host), empty)), headers: HTML_CACHE };
+    }
+    const description = "Vacantes de empleo en República Dominicana publicadas por empresas: tipo de contrato, modalidad, ubicación y cómo solicitar.";
+    const page: PageMeta = {
+      title: `Vacantes de empleo en República Dominicana | ${SITE_NAME}`, description, path: "/vacantes", image: rows[0].image_url as string | null,
+      jsonLd: [
+        { "@context": "https://schema.org", "@type": "CollectionPage", name: "Vacantes de empleo", description, url: `${siteUrl()}/vacantes`,
+          mainEntity: { "@type": "ItemList", itemListElement: rows.slice(0, 50).map((r, i) => ({ "@type": "ListItem", position: i + 1, name: String(r.title), url: `${siteUrl()}/vacante/${r.slug}` })) } },
+        breadcrumb([["Inicio", "/"], ["Vacantes", "/vacantes"]]),
+      ],
+      body: `<main><h1>Vacantes de empleo</h1><p>${esc(description)}</p><ul>${rows.map((r) => `<li><a href="/vacante/${esc(String(r.slug))}">${esc(String(r.title))}</a>${r.company ? ` — ${esc(String(r.company))}` : ""}${r.province_name ? ` (${esc(String(r.province_name))})` : ""}</li>`).join("")}</ul></main>`,
+    };
+    return { status: 200, raw: enc(renderShell(await loadShell(host), page)), headers: HTML_CACHE };
+  }
+  const provMatch = path.match(/^\/render\/vacantes\/provincia\/([^/]+)$/);
+  if (provMatch && SLUG.test(provMatch[1])) {
+    const rows = (await db.execute({ sql: `SELECT ${VACANCY_PUBLIC} ${VACANCY_FROM} WHERE v.status = 'published' AND (v.application_deadline IS NULL OR v.application_deadline >= strftime('%Y-%m-%d','now')) AND (p.slug = ? OR v.province_id = ?) ORDER BY v.created_at DESC`, args: [provMatch[1], provMatch[1]] })).rows as unknown as Record<string, unknown>[];
+    if (!rows.length) {
+      const empty: PageMeta = { title: `Vacantes en ${provMatch[1]} | ${SITE_NAME}`, description: "No hay vacantes publicadas en esta provincia.", path: `/vacantes/provincia/${provMatch[1]}`, noindex: true, body: `<main><h1>Vacantes en ${esc(provMatch[1])}</h1><p>No hay vacantes publicadas en esta provincia.</p><p><a href="/vacantes">Ver todas las vacantes</a></p></main>` };
+      return { status: 200, raw: enc(renderShell(await loadShell(host), empty)), headers: HTML_CACHE };
+    }
+    const provinceName = String(rows[0].province_name);
+    const description = `Vacantes de empleo en ${provinceName}, República Dominicana: empleos publicados por empresas con tipo de contrato, modalidad y forma de solicitud.`;
+    const pUrl = `/vacantes/provincia/${provMatch[1]}`;
+    const page: PageMeta = {
+      title: `Vacantes en ${provinceName} | ${SITE_NAME}`, description, path: pUrl, image: rows[0].image_url as string | null,
+      jsonLd: [
+        { "@context": "https://schema.org", "@type": "CollectionPage", name: `Vacantes en ${provinceName}`, description, url: `${siteUrl()}${pUrl}`,
+          mainEntity: { "@type": "ItemList", itemListElement: rows.slice(0, 50).map((r, i) => ({ "@type": "ListItem", position: i + 1, name: String(r.title), url: `${siteUrl()}/vacante/${r.slug}` })) } },
+        breadcrumb([["Inicio", "/"], ["Vacantes", "/vacantes"], [provinceName, pUrl]]),
+      ],
+      body: `<main><h1>Vacantes en ${esc(provinceName)}</h1><p>${esc(description)}</p><ul>${rows.map((r) => `<li><a href="/vacante/${esc(String(r.slug))}">${esc(String(r.title))}</a>${r.company ? ` — ${esc(String(r.company))}` : ""}</li>`).join("")}</ul><p><a href="/vacantes">Ver todas las vacantes</a></p></main>`,
+    };
+    return { status: 200, raw: enc(renderShell(await loadShell(host), page)), headers: HTML_CACHE };
+  }
+  const contMatch = path.match(/^\/render\/vacantes\/contrato\/([^/]+)$/);
+  if (contMatch && SLUG.test(contMatch[1])) {
+    const rows = (await db.execute({ sql: `SELECT ${VACANCY_PUBLIC} ${VACANCY_FROM} WHERE v.status = 'published' AND (v.application_deadline IS NULL OR v.application_deadline >= strftime('%Y-%m-%d','now')) AND replace(replace(v.contract_type, ' ', '-'), 'í', 'i') = ? ORDER BY v.created_at DESC`, args: [contMatch[1]] })).rows as unknown as Record<string, unknown>[];
+    if (!rows.length) {
+      const empty: PageMeta = { title: `Vacantes ${contMatch[1]} | ${SITE_NAME}`, description: "No hay vacantes con este tipo de contrato.", path: `/vacantes/contrato/${contMatch[1]}`, noindex: true, body: `<main><h1>Vacantes ${esc(contMatch[1])}</h1><p>No hay vacantes con este tipo de contrato.</p><p><a href="/vacantes">Ver todas las vacantes</a></p></main>` };
+      return { status: 200, raw: enc(renderShell(await loadShell(host), empty)), headers: HTML_CACHE };
+    }
+    const description = `Vacantes de empleo con contrato ${contMatch[1]} en República Dominicana.`;
+    const pUrl = `/vacantes/contrato/${contMatch[1]}`;
+    const page: PageMeta = {
+      title: `Vacantes ${contMatch[1]} | ${SITE_NAME}`, description, path: pUrl, image: rows[0].image_url as string | null,
+      jsonLd: [
+        { "@context": "https://schema.org", "@type": "CollectionPage", name: `Vacantes ${contMatch[1]}`, description, url: `${siteUrl()}${pUrl}`,
+          mainEntity: { "@type": "ItemList", itemListElement: rows.slice(0, 50).map((r, i) => ({ "@type": "ListItem", position: i + 1, name: String(r.title), url: `${siteUrl()}/vacante/${r.slug}` })) } },
+        breadcrumb([["Inicio", "/"], ["Vacantes", "/vacantes"], [contMatch[1], pUrl]]),
+      ],
+      body: `<main><h1>Vacantes ${esc(contMatch[1])}</h1><p>${esc(description)}</p><ul>${rows.map((r) => `<li><a href="/vacante/${esc(String(r.slug))}">${esc(String(r.title))}</a>${r.company ? ` — ${esc(String(r.company))}` : ""}</li>`).join("")}</ul><p><a href="/vacantes">Ver todas las vacantes</a></p></main>`,
+    };
+    return { status: 200, raw: enc(renderShell(await loadShell(host), page)), headers: HTML_CACHE };
+  }
+  const modMatch = path.match(/^\/render\/vacantes\/modalidad\/([^/]+)$/);
+  if (modMatch && SLUG.test(modMatch[1])) {
+    const rows = (await db.execute({ sql: `SELECT ${VACANCY_PUBLIC} ${VACANCY_FROM} WHERE v.status = 'published' AND (v.application_deadline IS NULL OR v.application_deadline >= strftime('%Y-%m-%d','now')) AND replace(replace(v.modality, ' ', '-'), 'í', 'i') = ? ORDER BY v.created_at DESC`, args: [modMatch[1]] })).rows as unknown as Record<string, unknown>[];
+    if (!rows.length) {
+      const empty: PageMeta = { title: `Vacantes ${modMatch[1]} | ${SITE_NAME}`, description: "No hay vacantes con esta modalidad.", path: `/vacantes/modalidad/${modMatch[1]}`, noindex: true, body: `<main><h1>Vacantes ${esc(modMatch[1])}</h1><p>No hay vacantes con esta modalidad.</p><p><a href="/vacantes">Ver todas las vacantes</a></p></main>` };
+      return { status: 200, raw: enc(renderShell(await loadShell(host), empty)), headers: HTML_CACHE };
+    }
+    const description = `Vacantes de empleo con modalidad ${modMatch[1]} en República Dominicana.`;
+    const pUrl = `/vacantes/modalidad/${modMatch[1]}`;
+    const page: PageMeta = {
+      title: `Vacantes ${modMatch[1]} | ${SITE_NAME}`, description, path: pUrl, image: rows[0].image_url as string | null,
+      jsonLd: [
+        { "@context": "https://schema.org", "@type": "CollectionPage", name: `Vacantes ${modMatch[1]}`, description, url: `${siteUrl()}${pUrl}`,
+          mainEntity: { "@type": "ItemList", itemListElement: rows.slice(0, 50).map((r, i) => ({ "@type": "ListItem", position: i + 1, name: String(r.title), url: `${siteUrl()}/vacante/${r.slug}` })) } },
+        breadcrumb([["Inicio", "/"], ["Vacantes", "/vacantes"], [modMatch[1], pUrl]]),
+      ],
+      body: `<main><h1>Vacantes ${esc(modMatch[1])}</h1><p>${esc(description)}</p><ul>${rows.map((r) => `<li><a href="/vacante/${esc(String(r.slug))}">${esc(String(r.title))}</a>${r.company ? ` — ${esc(String(r.company))}` : ""}</li>`).join("")}</ul><p><a href="/vacantes">Ver todas las vacantes</a></p></main>`,
+    };
+    return { status: 200, raw: enc(renderShell(await loadShell(host), page)), headers: HTML_CACHE };
+  }
+  const vacMatch = path.match(/^\/render\/vacante\/([^/]+)$/);
+  if (vacMatch && SLUG.test(vacMatch[1])) {
+    const row = (await db.execute({ sql: `SELECT ${VACANCY_PUBLIC} ${VACANCY_FROM} WHERE v.status = 'published' AND (v.application_deadline IS NULL OR v.application_deadline >= strftime('%Y-%m-%d','now')) AND v.slug = ?`, args: [vacMatch[1]] })).rows[0] as unknown as
+      { slug: string; title: string; company: string; description: string | null; image_url: string | null; image_alt: string | null; seo_title: string | null; seo_description: string | null; updated_at: string | null; created_at: string; province_name: string | null; contract_type: string | null; modality: string | null; application_deadline: string | null } | undefined;
+    if (row) {
+      const vUrl = `/vacante/${row.slug}`;
+      const description = clip(row.seo_description || row.description || `${row.title} en ${row.company}.`, 160);
+      const page: PageMeta = {
+        title: `${row.seo_title || row.title} | Empleo en ${row.company}`, description, path: vUrl, image: row.image_url, imageAlt: row.image_alt || row.title, modified: row.updated_at,
+        jsonLd: [
+          {
+            "@context": "https://schema.org", "@type": "JobPosting",
+            title: row.title, description: row.description || "", datePosted: String(row.created_at).slice(0, 10), validThrough: row.application_deadline ?? undefined,
+            employmentType: row.contract_type, directApply: false,
+            identifier: { "@type": "PropertyValue", name: "Descubre RD", value: row.slug },
+            url: `${siteUrl()}${vUrl}`,
+            hiringOrganization: { "@type": "Organization", name: row.company },
+            jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: row.province_name || "República Dominicana", addressCountry: "DO" } },
+          },
+          breadcrumb([["Inicio", "/"], ["Vacantes", "/vacantes"], [row.title, vUrl]]),
+        ],
+        body: `<main><h1>${esc(row.title)}</h1><p>${esc(row.company)}</p>${row.province_name ? `<p>${esc(row.province_name)}, República Dominicana</p>` : ""}<p>${esc(description)}</p><p><a href="/vacantes">Ver todas las vacantes</a></p></main>`,
+      };
+      return { status: 200, raw: enc(renderShell(await loadShell(host), page)), headers: HTML_CACHE };
+    }
+  }
   return null;
 }
 
@@ -1482,6 +1593,7 @@ function llmsTxt(rows: NewsRow[], extras: PublicExtras = { events: [], businesse
     + (extras.provinces.length ? `## Provincias\n\n${extras.provinces.map((p) => `- [${p.name}](${siteUrl()}/provincia/${p.slug}): ${[p.tagline, p.short_description].filter(Boolean).join(". ")}`).join("\n")}\n\n` : "")
     + (extras.beaches.length ? `## Playas\n\n${extras.beaches.map((b) => `- [${b.name}](${siteUrl()}/playa/${b.slug}): ${[b.province, b.short_description].filter(Boolean).join(". ")}`).join("\n")}\n\n` : "")
     + ((extras.eateries && extras.eateries.length) ? `## Restaurantes y bares\n\n${extras.eateries.map((e) => `- [${e.name}](${siteUrl()}${eateryPath(e)}): ${[EATERY_LABEL[e.kind], e.province, e.short_description].filter(Boolean).join(". ")}`).join("\n")}\n\n` : "")
+    + (extras.vacancies && extras.vacancies.length ? `## Vacantes de empleo\n\n${extras.vacancies.map((v) => `- [${v.title}](${siteUrl()}/vacante/${v.slug}) (${v.company}): ${[v.contract_type, v.modality, v.province].filter(Boolean).join(". ")} ${v.short_description ? `- ${v.short_description}` : ""}`).join("\n")}\n\n` : "")
     + (extras.events.length ? `## Próximos eventos\n\n${extras.events.map((e) => `- [${e.name}](${siteUrl()}/evento/${e.slug}): ${[e.start_date, e.province, e.short_description].filter(Boolean).join(". ")}`).join("\n")}\n\n` : "")
     + (extras.businesses.length ? `## Negocios del directorio\n\n${extras.businesses.map((b) => `- [${b.name}](${siteUrl()}/negocios/${b.id})${b.province ? `: ${b.province}` : ""}`).join("\n")}\n\n` : "")
     + ((extras.lotteries && extras.lotteries.length) ? `## Loterías Dominicanas\n\n- [Loterías Dominicanas: Resultados en Vivo y Comprobador](${siteUrl()}/loterias): números ganadores de hoy, horarios y estadísticas.\n`
@@ -1521,6 +1633,9 @@ async function llmRoute(db: Client, path: string): Promise<ApiResponse | null> {
         : "",
       extras.eateries && extras.eateries.length
         ? `\n\n## Restaurantes y Bares\n\n` + extras.eateries.map((e) => `- **${e.name}** (${[EATERY_LABEL[e.kind], e.province].filter(Boolean).join(", ")}): ${siteUrl()}${eateryPath(e)}${e.short_description ? ` — ${e.short_description}` : ""}`).join("\n")
+        : "",
+      extras.vacancies && extras.vacancies.length
+        ? `\n\n## Vacantes de empleo\n\n` + extras.vacancies.map((v) => `- **${v.title}** (${v.company}) — ${[v.contract_type, v.modality, v.province].filter(Boolean).join(", ")}: ${siteUrl()}/vacante/${v.slug}${v.short_description ? ` — ${v.short_description}` : ""}`).join("\n")
         : "",
       extras.events.length
         ? `\n\n## Próximos Eventos\n\n` + extras.events.map((e) => `- **${e.name}**${e.start_date ? ` (${e.start_date})` : ""}: ${siteUrl()}/evento/${e.slug}${e.short_description ? ` — ${e.short_description}` : ""}`).join("\n")

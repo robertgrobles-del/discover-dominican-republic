@@ -27,6 +27,8 @@ import { BeachEditor } from "./BeachEditor";
 import { BeachList } from "./BeachList";
 import { EateryEditor } from "./EateryEditor";
 import { EateryList } from "./EateryList";
+import { VacancyEditor } from "./VacancyEditor";
+import { VacancyList } from "./VacancyList";
 import { MediaPicker } from "./MediaLibrary";
 import { confirmAction } from "./confirmAction";
 
@@ -48,7 +50,7 @@ const toSlug = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLower
 const apiMessage = (e: unknown) => (e instanceof HttpError ? (e.details as { error?: { message?: string } } | null)?.error?.message : null) ?? (e instanceof Error ? e.message : "Error");
 
 export function StagingCrudManager({ resource, title, titleKey, fields, noun, renderEditor, renderList }: {
-  resource: "provinces" | "news" | "news-categories" | "events" | "venues" | "municipalities" | "destinations" | "beaches" | "eateries";
+  resource: "provinces" | "news" | "news-categories" | "events" | "venues" | "municipalities" | "destinations" | "beaches" | "eateries" | "vacancies";
   title: string;
   titleKey: string;           // campo que se muestra en la lista y del que sale el slug
   fields: FieldDef[];
@@ -415,6 +417,20 @@ export function StagingEateriesManager() {
       fields={[]}
       renderEditor={(row, close, openNew) => <EateryEditor row={row} onClose={close} onNew={openNew} />}
       renderList={(p) => <EateryList {...p} />}
+    />
+  );
+}
+
+export function StagingVacanciesManager() {
+  return (
+    <StagingCrudManager
+      resource="vacancies"
+      title="Vacantes"
+      titleKey="title"
+      noun="vacante"
+      fields={[]}
+      renderEditor={(row, close, openNew) => <VacancyEditor row={row} onClose={close} onNew={openNew} />}
+      renderList={(p) => <VacancyList {...p} />}
     />
   );
 }

@@ -155,6 +155,64 @@ export function usePublicEstablishment(id: string | undefined) {
   });
 }
 
+export interface CmsVacancyRow {
+  id: string;
+  slug: string;
+  title: string;
+  company: string;
+  description: string | null;
+  requirements: string | null;
+  contract_type: string | null;
+  modality: string | null;
+  province_id: string | null;
+  municipality_id: string | null;
+  destination_id: string | null;
+  application_deadline: string | null;
+  status: string | null;
+  apply_method: string | null;
+  apply_email: string | null;
+  apply_url: string | null;
+  image_url: string | null;
+  image_alt: string | null;
+  seo_title: string | null;
+  seo_description: string | null;
+  created_at: string;
+  updated_at: string | null;
+  province_name: string | null;
+  province_slug: string | null;
+  municipality_name: string | null;
+  destination_name: string | null;
+}
+
+export function vacancyApplyLink(row: CmsVacancyRow): { label: string; href: string; external: boolean } | null {
+  if (row.apply_method === "url" && row.apply_url) return { label: "Solicitar en la web de la empresa", href: row.apply_url, external: true };
+  if (row.apply_method === "email" && row.apply_email) return { label: `Enviar solicitud a ${row.apply_email}`, href: `mailto:${row.apply_email}`, external: false };
+  return null;
+}
+
+export function usePublicVacancies() {
+  return useQuery<CmsVacancyRow[]>({
+    queryKey: ["staging-public", "vacancies"],
+    staleTime: 60_000,
+    queryFn: async () => {
+      try { return (await fetchApi<{ data: CmsVacancyRow[] }>("/public/vacancies")).data ?? []; }
+      catch { return []; }
+    },
+  });
+}
+
+export function usePublicVacancy(slug: string | undefined) {
+  return useQuery<CmsVacancyRow | null>({
+    queryKey: ["staging-public", "vacancy", slug],
+    enabled: Boolean(slug),
+    staleTime: 60_000,
+    queryFn: async () => {
+      try { return (await fetchApi<{ data: CmsVacancyRow }>(`/public/vacancies/${encodeURIComponent(slug!)}`)).data; }
+      catch { return null; }
+    },
+  });
+}
+
 export interface CmsBeachRow {
   id: string;
   slug: string;

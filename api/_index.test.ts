@@ -160,6 +160,23 @@ describe("territorio: provincias, municipios y destinos", () => {
   });
 });
 
+describe("vacantes", () => {
+  it("la publicada sale en el sitemap y llms.txt, el borrador no, y datePosted no es la fecha límite", async () => {
+    const auth = bearer(await login("admin@x.do", "clave-segura-123"));
+    const base = { company: "Empresa", apply_method: "email", apply_email: "rrhh@x.do", contract_type: "tiempo completo", application_deadline: "2099-12-31" };
+    expect((await call("POST", "/admin/vacancies", { ...base, slug: "vacante-publica", title: "Pública", status: "published" }, auth)).status).toBe(201);
+    expect((await call("POST", "/admin/vacancies", { ...base, slug: "vacante-borrador", title: "Borrador" }, auth)).status).toBe(201);
+    const page = async (path: string) => Buffer.from((await handle({ method: "GET", path: `/api/v1${path}`, headers: { host: "x.test" } } as ApiRequest, db, SECRET, false, async () => "<html><head></head><body><div id=\"root\"></div></body></html>")).raw ?? "").toString();
+    for (const route of ["/sitemap.xml", "/llms.txt"]) {
+      const out = await page(route);
+      expect(out).toContain("/vacante/vacante-publica");
+      expect(out).not.toContain("vacante-borrador");
+    }
+    expect(await page("/render/vacante/vacante-publica")).not.toContain('"datePosted":"2099-12-31"');
+    expect(await page("/render/vacantes/contrato/tiempo-completo")).toContain("/vacante/vacante-publica");
+  });
+});
+
 describe("fechas del sitemap", () => {
   it("pasa las fechas de SQLite a W3C y descarta las no válidas", () => {
     expect(w3cDate("2026-11-11 22:48:38")).toBe("2026-11-11T22:48:38.000Z");

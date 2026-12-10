@@ -97,6 +97,26 @@
       "destination": "/api?route=render/negocios"
     },
     {
+      "source": "/vacantes",
+      "destination": "/api?route=render/vacantes"
+    },
+    {
+      "source": "/vacantes/provincia/:slug",
+      "destination": "/api?route=render/vacantes/provincia/:slug"
+    },
+    {
+      "source": "/vacantes/contrato/:slug",
+      "destination": "/api?route=render/vacantes/contrato/:slug"
+    },
+    {
+      "source": "/vacantes/modalidad/:slug",
+      "destination": "/api?route=render/vacantes/modalidad/:slug"
+    },
+    {
+      "source": "/vacante/:slug",
+      "destination": "/api?route=render/vacante/:slug"
+    },
+    {
       "source": "/loterias",
       "destination": "/api?route=render/loterias"
     },

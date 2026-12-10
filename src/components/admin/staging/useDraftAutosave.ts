@@ -21,6 +21,7 @@ export const RESOURCE_TO_TAB: Record<string, string> = {
   events: "eventos",
   venues: "recintos",
   beaches: "playas",
+  vacancies: "vacantes",
 };
 
 export const RESOURCE_LABELS: Record<string, string> = {
@@ -31,6 +32,7 @@ export const RESOURCE_LABELS: Record<string, string> = {
   events: "Evento",
   venues: "Recinto",
   beaches: "Playa",
+  vacancies: "Vacante",
 };
 
 export interface LocalDraftRecord<T = unknown> {

@@ -16,7 +16,7 @@ import { MockDataNotice } from "@/components/MockDataNotice";
 import { Navigate, Link, useSearchParams, useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { adminDashboardApi } from "@/lib/adminDashboardApi";
-import { StagingEventsManager, StagingVenuesManager, StagingPlacesManager, StagingNewsCategoriesManager, StagingNewsManager, StagingProvincesManager, StagingBeachesManager, StagingEateriesManager } from "@/components/admin/staging/StagingCrudManager";
+import { StagingEventsManager, StagingVenuesManager, StagingPlacesManager, StagingNewsCategoriesManager, StagingNewsManager, StagingProvincesManager, StagingBeachesManager, StagingEateriesManager, StagingVacanciesManager } from "@/components/admin/staging/StagingCrudManager";
 import { StagingContactMessagesManager, StagingEstablishmentRequestsManager, StagingLeadsManager } from "@/components/admin/staging/StagingFormsManagers";
 import { MediaLibrary } from "@/components/admin/staging/MediaLibrary";
 import { StagingUsersManager } from "@/components/admin/staging/StagingUsersManager";
@@ -54,6 +54,7 @@ const TAB_DESCRIPTIONS: Record<string, string> = {
   recintos: "Teatros, museos, estadios y espacios culturales",
   playas: "Fichas completas de playas: características, seguridad, mapa y galería",
   restaurantes: "Restaurantes, cafeterías, bares y discotecas: contacto, horario, menú y fotos",
+  vacantes: "Vacantes de empleo: título, empresa, contrato, modalidad, ubicación y cómo solicitar",
   medios: "Imágenes subidas y biblioteca multimedia reutilizable",
   sorteo: "Participantes registrados desde los formularios del sitio",
   "solicitudes-negocios": "Negocios propuestos para revisar y publicar en el directorio",
@@ -84,6 +85,7 @@ const ADMIN_TABS: AdminTab[] = [
   { value: "destinos", label: "Destinos", category: "catalog", capability: "staging.panel", allowRoles: ["admin", "editor"], icon: Signpost, iconClass: "text-teal-500", render: () => <StagingPlacesManager kind="destinations" /> },
   { value: "playas", label: "Playas", category: "catalog", capability: "staging.panel", allowRoles: ["admin", "editor"], icon: Waves, iconClass: "text-cyan-600", render: () => <StagingBeachesManager /> },
   { value: "restaurantes", label: "Restaurantes y bares", category: "catalog", capability: "staging.panel", allowRoles: ["admin", "editor"], icon: Utensils, iconClass: "text-orange-600", render: () => <StagingEateriesManager /> },
+  { value: "vacantes", label: "Vacantes", category: "catalog", capability: "staging.panel", allowRoles: ["admin", "editor"], icon: Mail, iconClass: "text-emerald-500", render: () => <StagingVacanciesManager /> },
   { value: "eventos", label: "Eventos", category: "editorial", capability: "staging.panel", allowRoles: ["admin", "editor"], icon: CalendarDays, iconClass: "text-rose-500", render: () => <StagingEventsManager /> },
   { value: "recintos", label: "Recintos", category: "editorial", capability: "staging.panel", allowRoles: ["admin", "editor"], icon: Landmark, iconClass: "text-indigo-500", render: () => <StagingVenuesManager /> },
   { value: "loterias", label: "Loterías", category: "data", capability: "staging.panel", allowRoles: ["admin", "editor"], icon: Ticket, iconClass: "text-amber-500", render: () => <StagingLotteriesManager /> },
