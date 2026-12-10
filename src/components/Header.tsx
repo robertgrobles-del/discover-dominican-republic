@@ -220,35 +220,42 @@ export function Header({ hasHero, variant, className, onOpenSearch }: HeaderProp
           className={
             pageHasHero
               ? isScrolled
-                ? "max-w-6xl mx-auto rounded-2xl bg-slate-950/85 dark:bg-card/90 backdrop-blur-xl border border-white/10 dark:border-border/60 shadow-xl shadow-black/20 text-white transition-all duration-300"
-                : "w-full bg-gradient-to-b from-black/85 via-black/40 to-transparent border-none shadow-none text-white transition-all duration-300"
+                ? "max-w-6xl mx-auto rounded-2xl bg-brand-deep-sea/90 backdrop-blur-xl border border-white/15 shadow-xl shadow-black/25 text-white transition-all duration-300"
+                : "w-full bg-gradient-to-b from-black/80 via-black/35 to-transparent border-none shadow-none text-white transition-all duration-300"
               : isWhiteVariant
-              ? "w-full bg-white/95 dark:bg-card/95 backdrop-blur-md border-b border-border/80 text-foreground shadow-xs transition-colors duration-300"
-              : "w-full bg-slate-950/95 backdrop-blur-md border-b border-border/80 text-white shadow-md transition-colors duration-300"
+              ? "w-full bg-card/95 backdrop-blur-md border-b border-border/80 text-foreground shadow-xs transition-colors duration-300"
+              : "w-full bg-brand-deep-sea/95 backdrop-blur-md border-b border-white/10 text-white shadow-md transition-colors duration-300"
           }
           role="banner"
         >
           <div className="container mx-auto px-4 lg:px-8">
-            <div className="flex items-center justify-between h-16">
+            <div className="flex items-center justify-between h-16 gap-3">
               {/* Logo */}
-              <Link to="/" className="flex items-center gap-2 group">
-                <div className="w-8 h-8 bg-primary rounded flex items-center justify-center shadow-md">
-                  <span className="font-display font-black text-slate-950 text-sm">{pc.tx("span.1", "RD")}</span>
+              <Link to="/" className="flex items-center gap-2.5 group shrink-0">
+                <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105">
+                  <span className="font-display font-black text-primary-foreground text-sm tracking-tight">{pc.tx("span.1", "RD")}</span>
                 </div>
                 <div className="hidden sm:block text-left">
                   <span className={`font-display font-bold text-sm sm:text-base group-hover:text-primary transition-colors ${
-                    isWhiteVariant ? "text-slate-900 dark:text-white" : "text-white drop-shadow-sm"
+                    isWhiteVariant ? "text-foreground" : "text-white drop-shadow-sm"
                   }`}>{pc.tx("span.2", "República Dominicana")}</span>
-                  <span className={`block text-2xs -mt-1 ${
-                    isWhiteVariant ? "text-slate-500 dark:text-slate-400" : "text-white/80 drop-shadow-xs"
+                  <span className={`block text-2xs -mt-0.5 ${
+                    isWhiteVariant ? "text-muted-foreground" : "text-white/80 drop-shadow-xs"
                   }`}>
                     {t("hero.subtitle")}
                   </span>
                 </div>
               </Link>
 
-              {/* Desktop Navigation */}
-              <nav className="hidden lg:flex items-center gap-1" aria-label={pc.t("nav.aria-label.1", "Navegación principal")}>
+              {/* Desktop Navigation (cápsula pill inspirada en Wayfare) */}
+              <nav
+                className={`hidden lg:flex items-center gap-0.5 rounded-full p-1 transition-colors ${
+                  isWhiteVariant
+                    ? "bg-muted/70 border border-border/70"
+                    : "bg-white/10 backdrop-blur-md border border-white/15"
+                }`}
+                aria-label={pc.t("nav.aria-label.1", "Navegación principal")}
+              >
                 {navLinks.map((link) => (
                   <div
                     key={link.href}
@@ -259,14 +266,14 @@ export function Header({ hasHero, variant, className, onOpenSearch }: HeaderProp
                     <Link
                       to={link.href}
                       onClick={() => setActiveMegaMenu(null)}
-                      className={`px-3.5 py-1.5 text-sm font-medium transition-all rounded-xl ${
+                      className={`px-3.5 py-1.5 text-sm font-medium transition-colors duration-150 rounded-full block ${
                         isWhiteVariant
                           ? location.pathname === link.href
-                            ? "text-primary font-bold bg-primary/10"
-                            : "text-slate-700 dark:text-slate-200 hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800"
+                            ? "bg-primary text-primary-foreground font-semibold shadow-xs"
+                            : "text-foreground/85 hover:text-primary hover:bg-background/80"
                           : location.pathname === link.href
-                            ? "text-primary font-bold bg-white/10"
-                            : "text-white/90 hover:text-white hover:bg-white/15 drop-shadow-xs"
+                            ? "bg-white text-brand-deep-sea font-semibold shadow-xs"
+                            : "text-white/90 hover:text-white hover:bg-white/15"
                       }`}
                     >
                       {link.name}
@@ -276,7 +283,7 @@ export function Header({ hasHero, variant, className, onOpenSearch }: HeaderProp
               </nav>
 
               {/* Actions */}
-              <div className={`flex items-center gap-1 sm:gap-2 ${isWhiteVariant ? "text-slate-800 dark:text-slate-100" : "text-white"}`}>
+              <div className={`flex items-center gap-1.5 sm:gap-2 ${isWhiteVariant ? "text-foreground" : "text-white"}`}>
                 <div className="hidden md:block">
                   <WeatherWidget />
                 </div>

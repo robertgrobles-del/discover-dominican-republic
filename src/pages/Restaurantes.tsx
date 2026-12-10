@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Search, Star, Heart, Eye, Megaphone, MapPin, Clock, Utensils, ChevronRight, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -51,7 +51,8 @@ export default function Restaurantes() {
   const pc = usePageContent("restaurantes");
   const cuisineCategories = pc.data("cuisineCategories", __pcData.cuisineCategories);
   const { t } = useTranslation();
-  const [searchQuery, setSearchQuery] = useState("");
+  const [params] = useSearchParams();
+  const [searchQuery, setSearchQuery] = useState(params.get("q") ?? "");
   const [sortBy, setSortBy] = useState("recomendados");
   const [selectedCuisine, setSelectedCuisine] = useState("all");
   const [dbRestaurants, setDbRestaurants] = useState<Restaurant[]>([]);

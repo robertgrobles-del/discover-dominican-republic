@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { MapPin, Users, Search, ChevronRight, Map } from "lucide-react";
@@ -25,7 +25,8 @@ import { usePageContent } from "@/lib/pageContent";
 export default function Provincias() {
   const pc = usePageContent("provincias");
   const { t } = useTranslation();
-  const [searchTerm, setSearchTerm] = useState("");
+  const [params] = useSearchParams();
+  const [searchTerm, setSearchTerm] = useState(params.get("q") ?? "");
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
 
   const regions = [

@@ -47,17 +47,17 @@ const fromLocalInput = (v: string) => (v ? new Date(v).toISOString() : null);
 export function Box({ title, children, id, collapsible, open }: { title: string; children: ReactNode; id?: string; collapsible?: boolean; open?: boolean }) {
   if (collapsible) {
     return (
-      <details id={id} open={open} className="group scroll-mt-20 rounded-md border border-border bg-card">
-        <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-2.5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary group-open:border-b group-open:border-border">
-          {title}<span aria-hidden="true" className="text-muted-foreground transition-transform group-open:rotate-90">›</span>
+      <details id={id} open={open} className="group scroll-mt-20 overflow-hidden rounded-xl border border-border/80 bg-card shadow-xs">
+        <summary className="flex cursor-pointer list-none items-center justify-between bg-muted/20 px-4 py-3 font-display text-sm font-semibold text-foreground transition-colors hover:bg-muted/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary group-open:border-b group-open:border-border/70">
+          {title}<span aria-hidden="true" className="text-muted-foreground transition-transform duration-150 group-open:rotate-90">›</span>
         </summary>
         <div className="space-y-3 p-4 text-sm">{children}</div>
       </details>
     );
   }
   return (
-    <section className="rounded-md border border-border bg-card">
-      <h3 className="border-b border-border px-4 py-2.5 text-sm font-semibold">{title}</h3>
+    <section className="overflow-hidden rounded-xl border border-border/80 bg-card shadow-xs">
+      <h3 className="border-b border-border/70 bg-muted/20 px-4 py-3 font-display text-sm font-semibold text-foreground">{title}</h3>
       <div className="space-y-3 p-4 text-sm">{children}</div>
     </section>
   );

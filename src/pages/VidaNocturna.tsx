@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { 
   Search, MapPin, Star, Music, Wine, Sparkles, PartyPopper, 
   Palmtree, ChevronDown, Calendar, Clock, ChevronRight
@@ -46,7 +46,8 @@ export default function VidaNocturna() {
   const nightAgenda = pc.data("nightAgenda", __pcData.nightAgenda);
   const { t } = useTranslation();
   const [activeCategory, setActiveCategory] = useState("all");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [params] = useSearchParams();
+  const [searchQuery, setSearchQuery] = useState(params.get("q") ?? "");
   const [selectedCity, setSelectedCity] = useState("santo-domingo");
 
   const categories = [

@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { HOME_SECTION_FRAME, SectionWithSideAds } from "@/components/SectionWithSideAds";
 import { motion } from "framer-motion";
-import { ChevronRight, ChevronLeft } from "lucide-react";
+import { ChevronRight, ChevronLeft, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SponsoredBadge } from "@/components/promo/SponsoredBadge";
 import { Link } from "react-router-dom";
@@ -55,6 +55,24 @@ const destinationTags: Record<string, string> = {
   "bayahibe": "Arrecifes & Aguas Cristalinas",
 };
 
+const destinationVibe: Record<string, "playa" | "cultura" | "naturaleza"> = {
+  "punta-cana": "playa",
+  "santo-domingo": "cultura",
+  "samana": "naturaleza",
+  "las-terrenas": "playa",
+  "puerto-plata": "cultura",
+  "la-romana": "playa",
+  "jarabacoa": "naturaleza",
+  "bayahibe": "playa",
+};
+
+const VIBE_FILTERS = [
+  { id: "all" as const, label: "Todos" },
+  { id: "playa" as const, label: "Playa y sol" },
+  { id: "naturaleza" as const, label: "Naturaleza y montaña" },
+  { id: "cultura" as const, label: "Historia y cultura" },
+];
+
 interface DisplayDestination {
   id: string;
   name: string;
@@ -67,8 +85,11 @@ export function DestinationsSection() {
   // Tarjeta nativa 350×460 dentro del carrusel: banner_type "native-card", placement "native", section "home-destinos".
   const { banner: ad, trackClick: trackAdClick } = useTrackedBanner({ section: "home-destinos", bannerType: "native-card", placement: "native" });
   const [localDestinations, setDestinations] = useState<DisplayDestination[]>(staticDestinations);
+  const [activeVibe, setActiveVibe] = useState<"all" | "playa" | "naturaleza" | "cultura">("all");
   // Las provincias del panel no salen aquí: esta sección es de destinos, no de provincias.
-  const destinations = localDestinations;
+  const destinations = activeVibe === "all"
+    ? localDestinations
+    : localDestinations.filter((d) => destinationVibe[d.id] === activeVibe);
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start", slidesToScroll: 1 });
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
@@ -165,6 +186,28 @@ export function DestinationsSection() {
           </motion.div>
         </div>
 
+        {/* Filtros rápidos por estilo de viaje */}
+        <div className="mb-8 flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar destinos por estilo">
+          {VIBE_FILTERS.map((f) => {
+            const active = activeVibe === f.id;
+            return (
+              <button
+                key={f.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setActiveVibe(f.id)}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  active
+                    ? "bg-primary text-primary-foreground shadow-xs"
+                    : "border border-border/80 bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                }`}
+              >
+                {f.label}
+              </button>
+            );
+          })}
+        </div>
+
         <SectionWithSideAds section="home-destinos">
           {/* Desktop Bento Grid */}
           <div className="hidden lg:grid grid-cols-12 gap-5 mb-8">
@@ -211,9 +254,14 @@ export function DestinationsSection() {
                     <p className="text-sm text-white/85 max-w-lg line-clamp-2 mb-4 leading-relaxed">
                       {destinations[0].description}
                     </p>
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-semibold group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-all">
-                      <span>{t("destinations.explore")}</span>
-                      <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                    <div className="flex items-center justify-between gap-4">
+                      <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-semibold group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-all">
+                        <span>{t("destinations.explore")}</span>
+                        <ChevronRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
+                      </div>
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-brand-deep-sea shadow-md transition-transform duration-200 group-hover:scale-110" aria-hidden="true">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
                     </div>
                   </div>
                 </Link>
@@ -227,7 +275,7 @@ export function DestinationsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 }}
-                className="col-span-5 h-[460px] group relative rounded-2xl overflow-hidden shadow-sm bg-slate-950"
+                className="col-span-5 h-[460px] group relative rounded-2xl overflow-hidden shadow-sm bg-brand-deep-sea"
               >
                 <Link to={ad.target_url || "/alojamientos"} onClick={trackAdClick} className="block h-full">
                   <img
@@ -292,7 +340,7 @@ export function DestinationsSection() {
 
                   <div className="absolute inset-x-0 bottom-0 p-8 z-10">
                     <span className="text-xs uppercase tracking-widest font-semibold text-primary/90 mb-1 block">
-                      Historia & Cultura
+                      {VIBE_FILTERS.find((f) => f.id === destinationVibe[destinations[1].id])?.label ?? "Destino RD"}
                     </span>
                     <h3 className="font-display text-2xl lg:text-3xl font-bold text-white mb-2 group-hover:text-primary transition-colors">
                       {destinations[1].name}
@@ -300,9 +348,14 @@ export function DestinationsSection() {
                     <p className="text-sm text-white/85 line-clamp-2 mb-4 leading-relaxed">
                       {destinations[1].description}
                     </p>
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-semibold group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-all">
-                      <span>{t("destinations.explore")}</span>
-                      <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                    <div className="flex items-center justify-between gap-4">
+                      <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-semibold group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-all">
+                        <span>{t("destinations.explore")}</span>
+                        <ChevronRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
+                      </div>
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-brand-deep-sea shadow-md transition-transform duration-200 group-hover:scale-110" aria-hidden="true">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
                     </div>
                   </div>
                 </Link>

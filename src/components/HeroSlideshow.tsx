@@ -1,13 +1,13 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
-  ChevronRight, Sun, Ruler, Landmark, Users, MapPin, Star, Calendar,
-  Hotel, UtensilsCrossed, Waves, Award, Building2, Utensils, Mountain, Compass, Crown
+  ChevronLeft, ChevronRight, Sun, Ruler, Landmark, Users, MapPin, Star, Calendar,
+  Hotel, UtensilsCrossed, Waves, Award, Building2, Utensils, Mountain, Compass, Crown, Search
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { SponsoredBadge } from "@/components/promo/SponsoredBadge";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTranslation } from "@/hooks/useI18n";
 import { ResponsiveImage } from "@/components/ResponsiveImage";
@@ -216,8 +216,26 @@ export function HeroSlideshow({ onOpenSearch }: { onOpenSearch?: () => void }) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [quickTab, setQuickTab] = useState<"provincias" | "playas" | "restaurantes" | "vida-nocturna">("provincias");
+  const [quickQuery, setQuickQuery] = useState("");
   const carouselRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
   const { t } = useTranslation();
+
+  // Solo listados publicados en staging que además leen «?q=».
+  const quickTabs = [
+    { id: "provincias" as const, label: "Provincias", icon: MapPin, placeholder: "La Altagracia, Samaná, La Vega..." },
+    { id: "playas" as const, label: "Playas", icon: Waves, placeholder: "Bahía de las Águilas, Rincón, Cosón..." },
+    { id: "restaurantes" as const, label: "Restaurantes", icon: Utensils, placeholder: "Nombre, tipo de cocina o destino..." },
+    { id: "vida-nocturna" as const, label: "Vida nocturna", icon: Compass, placeholder: "Nombre del lugar o zona..." },
+  ];
+  const activeQuickTab = quickTabs.find((tab) => tab.id === quickTab) ?? quickTabs[0];
+
+  const handleQuickExplore = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = quickQuery.trim();
+    navigate(q ? `/${quickTab}?q=${encodeURIComponent(q)}` : `/${quickTab}`);
+  };
 
   const nextSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev + 1) % slidesData.length);
@@ -357,12 +375,12 @@ export function HeroSlideshow({ onOpenSearch }: { onOpenSearch?: () => void }) {
                 className="mb-4"
               >
                 {/* Rotating slide title is h2; the stable page h1 lives outside the carousel */}
-                <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.08] drop-shadow-sm line-clamp-2">
+                <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.06] drop-shadow-sm line-clamp-2 text-balance">
                   {slide.title}
                 </h2>
                 
                 {/* Secondary Subtitle - Refined Accent Scale */}
-                <p className="font-display text-xl sm:text-2xl md:text-3xl font-semibold text-white/90 mt-2 leading-snug line-clamp-1">
+                <p className="font-display text-xl sm:text-2xl md:text-3xl font-semibold text-white/90 mt-2.5 leading-snug line-clamp-1">
                   {slide.subtitle}
                 </p>
               </motion.div>
@@ -423,9 +441,27 @@ export function HeroSlideshow({ onOpenSearch }: { onOpenSearch?: () => void }) {
               ))}
             </div>
 
-            {/* Slide Navigation Controls */}
+            {/* Slide Navigation Controls (flechas circulares + barra + contador 01/0N estilo Wayfare) */}
             <div className="flex items-center gap-4 mt-6 pr-4" role="group" aria-label={pc.t("div.aria-label.2", "Controles del carrusel")}>
-              
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => { setIsAutoPlaying(false); prevSlide(); }}
+                  aria-label="Slide anterior"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur-md transition-colors hover:bg-white/20"
+                >
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setIsAutoPlaying(false); nextSlide(); }}
+                  aria-label="Slide siguiente"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur-md transition-colors hover:bg-white/20"
+                >
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+
               <div className="flex items-center gap-2.5" role="tablist" aria-label={pc.t("div.aria-label.3", "Paginación de slides")}>
                 {slidesData.map((s, index) => {
                   const isActive = index === currentSlide;
@@ -441,10 +477,10 @@ export function HeroSlideshow({ onOpenSearch }: { onOpenSearch?: () => void }) {
                     >
                       <span className="sr-only">{s.card.title}</span>
                       <div
-                        className={`h-1.5 rounded-full transition-all duration-500 ease-out overflow-hidden ${
+                        className={`h-1.5 rounded-full transition-all duration-300 ease-out overflow-hidden ${
                           isActive
-                            ? "w-12 bg-primary/25 ring-1 ring-primary/40 shadow-xs shadow-primary/30"
-                            : "w-4 bg-foreground/25 hover:bg-foreground/50 hover:w-6"
+                            ? "w-12 bg-white/25 ring-1 ring-primary/50 shadow-xs shadow-primary/30"
+                            : "w-4 bg-white/35 hover:bg-white/65 hover:w-6"
                         }`}
                       >
                         {isActive && (
@@ -461,9 +497,77 @@ export function HeroSlideshow({ onOpenSearch }: { onOpenSearch?: () => void }) {
                   );
                 })}
               </div>
+
+              <span className="font-display text-sm font-bold tabular-nums text-white" aria-live="polite">
+                {String(currentSlide + 1).padStart(2, "0")}
+                <span className="text-xs font-normal text-white/60"> / {String(slidesData.length).padStart(2, "0")}</span>
+              </span>
             </div>
           </div>
         </div>
+
+        {/* Barra flotante de exploración rápida (inspirada en portales modernos de viajes) */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.45 }}
+          className="mt-8 lg:mt-10 max-w-4xl"
+        >
+          <div className="rounded-2xl border border-white/15 bg-card/95 p-3 sm:p-4 text-card-foreground shadow-2xl backdrop-blur-xl">
+            <div className="mb-3 flex flex-wrap items-center gap-1.5" role="group" aria-label="Categorías de exploración rápida">
+              {quickTabs.map((tab) => {
+                const Icon = tab.icon;
+                const active = quickTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setQuickTab(tab.id)}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      active
+                        ? "bg-primary text-primary-foreground shadow-xs"
+                        : "bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground"
+                    }`}
+                  >
+                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <form onSubmit={handleQuickExplore} className="flex flex-col gap-2 sm:flex-row sm:items-center">
+              <div className="relative flex-1">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+                <input
+                  type="search"
+                  value={quickQuery}
+                  onChange={(e) => setQuickQuery(e.target.value)}
+                  placeholder={activeQuickTab.placeholder}
+                  aria-label={`Buscar en ${activeQuickTab.label}`}
+                  className="h-11 w-full rounded-xl border border-border bg-background pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
+                />
+              </div>
+              <div className="flex items-center gap-2">
+                <Button type="submit" className="h-11 flex-1 sm:flex-none rounded-xl px-5 font-display font-semibold">
+                  Explorar
+                  <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" />
+                </Button>
+                {onOpenSearch && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={onOpenSearch}
+                    className="h-11 rounded-xl px-3.5 text-xs font-medium"
+                    title="Abrir buscador global"
+                  >
+                    Todo el portal
+                  </Button>
+                )}
+              </div>
+            </form>
+          </div>
+        </motion.div>
       </div>
 
       </section>

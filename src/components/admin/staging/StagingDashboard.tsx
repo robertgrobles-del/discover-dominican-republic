@@ -68,11 +68,11 @@ function Panel({ title, subtitle, icon: Icon, right, noPadding, children }: {
   children: React.ReactNode;
 }) {
   return (
-    <section className="overflow-hidden rounded-lg border border-border bg-card shadow-xs">
-      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border/80 px-4 py-3 sm:px-5">
+    <section className="overflow-hidden rounded-xl border border-border/80 bg-card shadow-xs">
+      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 bg-muted/20 px-4 py-3 sm:px-5">
         <div className="min-w-0">
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-            {Icon && <Icon className="h-4 w-4 text-muted-foreground" />}
+          <h2 className="flex items-center gap-2 font-display text-sm font-semibold text-foreground">
+            {Icon && <Icon className="h-4 w-4 text-primary/80" />}
             <span>{title}</span>
           </h2>
           {subtitle && <p className="mt-0.5 text-xs text-muted-foreground">{subtitle}</p>}
@@ -222,13 +222,13 @@ export function StagingDashboard({ sections }: { sections: SectionRef[] }) {
   return (
     <div className="space-y-6">
       {/* Cinta unificada de métricas principales */}
-      <section aria-label="Indicadores generales" className="grid divide-y divide-border overflow-hidden rounded-lg border border-border bg-card shadow-xs sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
-        <Link to="/admin/noticias" className="group block p-4 transition-colors hover:bg-muted/30 sm:p-5">
+      <section aria-label="Indicadores generales" className="grid divide-y divide-border/70 overflow-hidden rounded-xl border border-border/80 bg-card shadow-xs sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+        <Link to="/admin/noticias" className="group block p-4 transition-colors hover:bg-muted/35 sm:p-5">
           <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
-            <span>Publicaciones activas</span>
+            <span className="group-hover:text-foreground transition-colors">Publicaciones activas</span>
             <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
           </div>
-          <p className="mt-2 text-2xl font-bold tabular-nums tracking-tight text-foreground">{totalPublished}</p>
+          <p className="mt-2 font-display text-2xl font-bold tabular-nums tracking-tight text-foreground">{totalPublished}</p>
           <p className="mt-1 text-xs text-muted-foreground">
             de {totalCatalog} ficha{totalCatalog === 1 ? "" : "s"} en el catálogo
           </p>

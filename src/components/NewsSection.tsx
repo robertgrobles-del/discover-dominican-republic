@@ -76,23 +76,31 @@ export function NewsSection() {
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     containerClassName="absolute inset-0"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/30 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-6">
-                    <Badge className="mb-3 bg-primary/90">{featuredNews.category}</Badge>
-                    <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+                    <div className="mb-3 flex flex-wrap items-center gap-2.5">
+                      <Badge className="bg-primary text-primary-foreground font-semibold">{featuredNews.category}</Badge>
+                      {featuredNews.readTime && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-black/45 px-2.5 py-0.5 text-xs font-medium text-white/90 backdrop-blur-sm">
+                          <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                          {featuredNews.readTime}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="font-display text-2xl md:text-3xl font-bold text-white mb-2.5 group-hover:text-primary transition-colors text-balance">
                       {featuredNews.title}
                     </h3>
-                    <p className="text-muted-foreground line-clamp-2 mb-3">
+                    <p className="text-white/80 line-clamp-2 mb-4 max-w-2xl leading-relaxed">
                       {featuredNews.excerpt}
                     </p>
-                    <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                      <span className="flex items-center gap-1">
-                        <Calendar className="h-4 w-4" />
+                    <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-white/75">
+                      <span className="flex items-center gap-1.5">
+                        <Calendar className="h-4 w-4" aria-hidden="true" />
                         {featuredNews.date}
                       </span>
-                      <span className="flex items-center gap-1">
-                        <Clock className="h-4 w-4" />
-                        {featuredNews.readTime}
+                      <span className="inline-flex items-center gap-1 font-semibold text-white group-hover:text-primary transition-colors">
+                        Leer artículo
+                        <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                       </span>
                     </div>
                   </div>

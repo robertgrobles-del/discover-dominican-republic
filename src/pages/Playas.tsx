@@ -2,7 +2,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PageTransition } from "@/components/PageTransition";
 import { SEOHead } from "@/components/SEOHead";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { 
   MapPin, Star, Waves, Umbrella, Fish, Camera, Search, 
   ArrowUpDown, ShieldCheck, Sun, Compass, Wind, Sparkles,
@@ -40,7 +40,8 @@ import { usePageContent } from "@/lib/pageContent";
 
 export default function Playas() {
   const pc = usePageContent("playas");
-  const [search, setSearch] = useState("");
+  const [params] = useSearchParams();
+  const [search, setSearch] = useState(params.get("q") ?? "");
   const [filterType, setFilterType] = useState<string>("todos");
   const [filterRegion, setFilterRegion] = useState<string>("todas");
   const [sortBy, setSortBy] = useState("destacados");

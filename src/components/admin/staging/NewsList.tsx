@@ -34,7 +34,7 @@ const seoOf = (r: Row) => analyzeSeo({
   keywords: splitKeywords(s(r.focus_keywords)), title: s(r.title), seoTitle: s(r.seo_title), seoDescription: s(r.seo_description),
   slug: s(r.slug), excerpt: s(r.excerpt), body: s(r.body), imageAlt: s(r.image_alt), hasImage: Boolean(r.cover_url),
 }).score;
-const select = "h-9 rounded border border-input bg-background px-2 text-sm";
+const select = "h-9 rounded-md border border-input bg-background px-2.5 text-sm transition-colors focus:border-primary focus:outline-none";
 
 export function NewsList({ rows, onNew, onEdit, onDelete, busy }: {
   rows: Row[]; onNew: () => void; onEdit: (r: Row) => void; onDelete: (ids: string[]) => void; busy: boolean;
@@ -154,23 +154,23 @@ export function NewsList({ rows, onNew, onEdit, onDelete, busy }: {
         {pager}
       </div>
 
-      <div className="overflow-x-auto rounded border border-border bg-card">
+      <div className="overflow-x-auto rounded-xl border border-border/80 bg-card shadow-xs">
         <table className="admin-table w-full min-w-[900px] text-sm">
-          <thead className="border-b border-border text-left">
+          <thead className="border-b border-border/80 bg-muted/30 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             <tr>
-              <th className="w-10 p-3"><input type="checkbox" aria-label="Seleccionar todas" className="h-4 w-4" checked={allChecked}
+              <th className="w-10 p-3"><input type="checkbox" aria-label="Seleccionar todas" className="h-4 w-4 accent-primary" checked={allChecked}
                 onChange={() => setChecked(allChecked ? new Set() : new Set(shown.map((r) => r.id)))} /></th>
-              <th className="p-3 font-normal">{sortBtn("title", "Título")}</th>
-              <th className="p-3 font-normal">Autor</th>
-              <th className="p-3 font-normal">Categorías</th>
-              <th className="p-3 font-normal">Tipo</th>
-              <th className="p-3 font-normal">{sortBtn("date", "Fecha")}</th>
-              <th className="p-3 font-normal">SEO</th>
+              <th className="p-3 font-semibold">{sortBtn("title", "Título")}</th>
+              <th className="p-3 font-semibold">Autor</th>
+              <th className="p-3 font-semibold">Categorías</th>
+              <th className="p-3 font-semibold">Tipo</th>
+              <th className="p-3 font-semibold">{sortBtn("date", "Fecha")}</th>
+              <th className="p-3 font-semibold">SEO</th>
             </tr>
           </thead>
           <tbody>
             {shown.length === 0 ? (
-              <tr><td colSpan={7} className="p-6 text-muted-foreground">No se encontraron entradas.</td></tr>
+              <tr><td colSpan={7} className="p-8 text-center text-muted-foreground">No se encontraron entradas.</td></tr>
             ) : shown.map((r, i) => {
               const state = viewOf(r);
               const type = (r.post_type ?? "noticia") as PostType;
@@ -178,7 +178,7 @@ export function NewsList({ rows, onNew, onEdit, onDelete, busy }: {
                 return <tr key={r.id}><td colSpan={7} className="border-y border-primary/40 bg-card p-0"><QuickEdit row={r} categories={categories} onDone={() => setQuick(null)} /></td></tr>;
               }
               return (
-                <tr key={r.id} className={`group align-top ${i % 2 ? "" : "bg-muted/40"}`}>
+                <tr key={r.id} className={`group align-top transition-colors hover:bg-primary/[0.04] ${i % 2 ? "" : "bg-muted/30"}`}>
                   <td className="p-3"><input type="checkbox" aria-label={`Seleccionar ${String(r.title)}`} className="h-4 w-4" checked={checked.has(r.id)} onChange={() => toggle(r.id)} /></td>
                   <td className="max-w-md p-3">
                     <button type="button" className="text-left font-semibold text-primary hover:underline" onClick={() => onEdit(r)}>{String(r.title ?? "(sin título)")}</button>

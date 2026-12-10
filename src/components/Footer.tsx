@@ -155,32 +155,32 @@ export function Footer({ hidePreFooterBanner = false }: FooterProps = {}) {
 
           {/* Newsletter Column */}
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-primary rounded flex items-center justify-center">
-                <span className="font-display font-black text-slate-950 text-sm">{pc.tx("span.1", "RD")}</span>
+            <div className="flex items-center gap-2.5 mb-3">
+              <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center shadow-xs">
+                <span className="font-display font-black text-primary-foreground text-sm tracking-tight">{pc.tx("span.1", "RD")}</span>
               </div>
               <span className="font-display font-bold text-foreground">{pc.tx("span.2", "Descubre República Dominicana")}</span>
             </div>
-            <p className="text-sm text-muted-foreground mb-4">
+            <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
               {t("hero.subtitle")}
             </p>
 
-            <div className="flex items-center gap-3 mb-6">
-              <Button variant="outline" size="icon" aria-label={pc.t("Button.aria-label.1", "Canal de YouTube oficial")} className="text-muted-foreground hover:text-primary hover:border-primary">
+            <div className="flex items-center gap-2.5 mb-6">
+              <Button variant="outline" size="icon" aria-label={pc.t("Button.aria-label.1", "Canal de YouTube oficial")} className="h-10 w-10 text-muted-foreground hover:text-primary hover:border-primary/60 transition-colors">
                 <Youtube className="h-4 w-4" aria-hidden="true" />
               </Button>
-              <Button variant="outline" size="icon" aria-label={pc.t("Button.aria-label.2", "Perfil de Instagram oficial")} className="text-muted-foreground hover:text-primary hover:border-primary">
+              <Button variant="outline" size="icon" aria-label={pc.t("Button.aria-label.2", "Perfil de Instagram oficial")} className="h-10 w-10 text-muted-foreground hover:text-primary hover:border-primary/60 transition-colors">
                 <Instagram className="h-4 w-4" aria-hidden="true" />
               </Button>
-              <Button variant="outline" size="icon" aria-label={pc.t("Button.aria-label.3", "Página de Facebook oficial")} className="text-muted-foreground hover:text-primary hover:border-primary">
+              <Button variant="outline" size="icon" aria-label={pc.t("Button.aria-label.3", "Página de Facebook oficial")} className="h-10 w-10 text-muted-foreground hover:text-primary hover:border-primary/60 transition-colors">
                 <Facebook className="h-4 w-4" aria-hidden="true" />
               </Button>
-              <Button variant="outline" size="icon" aria-label={pc.t("Button.aria-label.4", "Cuenta de Twitter / X oficial")} className="text-muted-foreground hover:text-primary hover:border-primary">
+              <Button variant="outline" size="icon" aria-label={pc.t("Button.aria-label.4", "Cuenta de Twitter / X oficial")} className="h-10 w-10 text-muted-foreground hover:text-primary hover:border-primary/60 transition-colors">
                 <Twitter className="h-4 w-4" aria-hidden="true" />
               </Button>
             </div>
 
-            <p className="text-sm text-muted-foreground mb-3">
+            <p className="text-sm font-medium text-foreground/90 mb-2.5">
               {t("footer.newsletter")}
             </p>
             <form onSubmit={handleNewsletterSubmit} className="flex gap-2"><Honeypot />
@@ -190,10 +190,10 @@ export function Footer({ hidePreFooterBanner = false }: FooterProps = {}) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 aria-label={pc.t("Input.aria-label.1", "Correo electrónico para boletín")}
-                className="flex-1 bg-background"
+                className="flex-1 h-10 bg-background"
                 required
               />
-              <Button type="submit" size="sm" aria-label={pc.t("Button.aria-label.5", "Suscribirse al boletín informativo")}>
+              <Button type="submit" size="icon" className="h-10 w-10 shrink-0" disabled={subscribing} aria-label={pc.t("Button.aria-label.5", "Suscribirse al boletín informativo")}>
                 <Mail className="h-4 w-4" aria-hidden="true" />
               </Button>
             </form>

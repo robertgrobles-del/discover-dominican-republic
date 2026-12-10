@@ -24,7 +24,15 @@ import { StagingLotteriesManager } from "@/components/admin/staging/LotteriesAdm
 import { StagingDashboard } from "@/components/admin/staging/StagingDashboard";
 import { AUTOSAVE_EVENT, RESOURCE_TO_TAB, listLocalDrafts } from "@/components/admin/staging/useDraftAutosave";
 import { ConfirmHost } from "@/components/admin/staging/confirmAction";
-import { Shield, Loader2, Menu, X, ChevronRight, ExternalLink, LogOut, MapPin, Newspaper, Users, Tags, Gift, Building2, Moon, Sun, Image as ImageIcon, LayoutDashboard, Mail, CalendarDays, Landmark, Map as MapIcon, Signpost, Waves, Utensils, WifiOff, History, Ticket } from "lucide-react";
+import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { DialogTitle } from "@/components/ui/dialog";
+import { Shield, Loader2, Menu, X, ChevronRight, ExternalLink, LogOut, MapPin, Newspaper, Users, Tags, Gift, Building2, Moon, Sun, Image as ImageIcon, LayoutDashboard, Mail, CalendarDays, Landmark, Map as MapIcon, Signpost, Waves, Utensils, WifiOff, History, Ticket, Search, Plus } from "lucide-react";
+
+const QUICK_CREATES = [
+  { tab: "noticias", label: "Nueva noticia" },
+  { tab: "playas", label: "Nueva playa" },
+  { tab: "eventos", label: "Nuevo evento" },
+];
 
 type TabCategory = "home" | "editorial" | "catalog" | "data" | "crm" | "system";
 
@@ -127,6 +135,7 @@ export default function AdminPanel() {
   const theme = useAdminTheme();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [quickJumpOpen, setQuickJumpOpen] = useState(false);
   const [isOnline, setIsOnline] = useState(() => (typeof navigator !== "undefined" ? navigator.onLine !== false : true));
   const [localDraftCountByTab, setLocalDraftCountByTab] = useState<Record<string, number>>(() => {
     const counts: Record<string, number> = {};
@@ -152,11 +161,19 @@ export default function AdminPanel() {
     window.addEventListener("storage", refreshDrafts);
     window.addEventListener("online", onOnline);
     window.addEventListener("offline", onOffline);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setQuickJumpOpen((open) => !open);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       window.removeEventListener(AUTOSAVE_EVENT, refreshDrafts);
       window.removeEventListener("storage", refreshDrafts);
       window.removeEventListener("online", onOnline);
       window.removeEventListener("offline", onOffline);
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, []);
 
@@ -276,18 +293,21 @@ export default function AdminPanel() {
 
   const sidebar = (
     <>
-      <div className="flex h-14 shrink-0 items-center gap-2.5 border-b border-border px-4">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground"><Shield className="h-4 w-4" /></div>
+      <div className="flex h-14 shrink-0 items-center gap-2.5 border-b border-border/70 px-3.5">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
+          <Shield className="h-4 w-4" />
+        </div>
         <div className="min-w-0 leading-tight">
-          <p className="truncate text-sm font-semibold text-foreground">Descubre RD</p>
+          <p className="truncate font-display text-sm font-bold tracking-tight text-foreground">Descubre RD</p>
+          <p className="truncate text-3xs font-medium text-muted-foreground">Consola editorial</p>
         </div>
       </div>
 
-      <nav aria-label="Secciones de administración" className="flex-1 space-y-4 overflow-y-auto px-2 py-3">
+      <nav aria-label="Secciones de administración" className="flex-1 space-y-5 overflow-y-auto px-2.5 py-3.5">
         {groupedTabs.map((group) => (
           <div key={group.category} className="space-y-1">
-            <div className="flex items-center justify-between px-2 py-1">
-              <span className="text-3xs font-bold uppercase tracking-wider text-muted-foreground/80">{group.label}</span>
+            <div className="flex items-center justify-between px-2 py-0.5">
+              <span className="text-3xs font-bold uppercase tracking-wider text-muted-foreground/75">{group.label}</span>
             </div>
             <ul className="space-y-0.5">
               {group.tabs.map((tab) => {
@@ -301,14 +321,14 @@ export default function AdminPanel() {
                       type="button"
                       aria-current={isActive ? "page" : undefined}
                       onClick={() => { setActiveTabValue(tab.value); setMobileMenuOpen(false); }}
-                      className={`group relative flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-xs transition-all duration-150 ${
+                      className={`group relative flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs transition-colors duration-150 ${
                         isActive 
-                          ? "bg-primary/10 font-semibold text-primary border border-primary/20 shadow-xs" 
-                          : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+                          ? "bg-primary/12 font-semibold text-primary ring-1 ring-inset ring-primary/20" 
+                          : "font-medium text-muted-foreground hover:bg-muted/70 hover:text-foreground"
                       }`}
                     >
-                      {isActive && <span className="absolute inset-y-1 left-0 w-0.5 rounded-full bg-primary" aria-hidden="true" />}
-                      <Icon className={`h-3.5 w-3.5 shrink-0 ${isActive ? "text-primary" : "text-muted-foreground group-hover:text-foreground"}`} />
+                      {isActive && <span className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-primary" aria-hidden="true" />}
+                      <Icon className={`h-3.5 w-3.5 shrink-0 transition-colors ${isActive ? "text-primary" : "text-muted-foreground group-hover:text-foreground"}`} />
                       <span className="flex-1 truncate">{tab.label}</span>
                       {localDrafts > 0 && (
                         <span
@@ -396,6 +416,18 @@ export default function AdminPanel() {
                   <span className="hidden md:inline">borrador{totalLocalDrafts === 1 ? "" : "es"} local{totalLocalDrafts === 1 ? "" : "es"}</span>
                 </Button>
               )}
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setQuickJumpOpen(true)}
+                className="hidden h-8 items-center gap-2 rounded-lg border-border/70 bg-muted/30 px-2.5 text-xs text-muted-foreground hover:bg-muted/70 hover:text-foreground sm:inline-flex"
+                aria-label="Acceso rápido de administración (Ctrl+K)"
+              >
+                <Search className="h-3.5 w-3.5" />
+                <span>Ir a...</span>
+                <kbd className="rounded border border-border bg-background px-1.5 py-0.5 font-utility text-3xs text-muted-foreground">Ctrl K</kbd>
+              </Button>
               <Button variant="ghost" size="icon" className="h-8 w-8" onClick={theme.toggle}
                 aria-label={theme.dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"} title={theme.dark ? "Modo claro" : "Modo oscuro"}>
                 {theme.dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -411,10 +443,10 @@ export default function AdminPanel() {
             <div className="mx-auto w-full max-w-[1600px]">
               {activeTab ? (
                 <>
-                  <div className="mb-6 pb-4 border-b border-border/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <div className="mb-6 pb-4 border-b border-border/60 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
                     <div>
-                      <h1 className="text-2xl font-bold tracking-tight text-foreground text-balance">{activeTab.label}</h1>
-                      <p className="text-xs text-muted-foreground mt-0.5">{TAB_DESCRIPTIONS[activeTab.value] ?? CATEGORY_CONFIG[activeTab.category].description}</p>
+                      <h1 className="font-display text-2xl font-bold tracking-tight text-foreground text-balance">{activeTab.label}</h1>
+                      <p className="text-sm text-muted-foreground mt-1">{TAB_DESCRIPTIONS[activeTab.value] ?? CATEGORY_CONFIG[activeTab.category].description}</p>
                     </div>
                   </div>
                   <div>{activeTab.render({ tabs: visibleTabs })}</div>
@@ -426,6 +458,34 @@ export default function AdminPanel() {
           </main>
         </div>
       </div>
+
+      <CommandDialog open={quickJumpOpen} onOpenChange={setQuickJumpOpen}>
+        <DialogTitle className="sr-only">Acceso rápido de administración</DialogTitle>
+        <CommandInput placeholder="Buscar sección o acción rápida..." />
+        <CommandList>
+          <CommandEmpty>No se encontraron coincidencias.</CommandEmpty>
+          <CommandGroup heading="Crear contenido">
+            {QUICK_CREATES.filter((item) => visibleTabs.some((t) => t.value === item.tab)).map((item) => (
+              <CommandItem key={item.tab} value={item.label} onSelect={() => { navigate(`/admin/${item.tab}?nuevo=1`); setQuickJumpOpen(false); }}>
+                <Plus className="mr-2 h-4 w-4 text-primary" />{item.label}
+              </CommandItem>
+            ))}
+          </CommandGroup>
+          <CommandGroup heading="Secciones">
+            {visibleTabs.map((tab) => {
+              const Icon = tab.icon;
+              return (
+                <CommandItem key={tab.value} value={`${tab.label} ${CATEGORY_CONFIG[tab.category].label} ${TAB_DESCRIPTIONS[tab.value] ?? ""}`}
+                  onSelect={() => { setActiveTabValue(tab.value); setQuickJumpOpen(false); }}>
+                  <Icon className="mr-2 h-4 w-4 text-muted-foreground" />
+                  <span className="flex-1 truncate">{tab.label}</span>
+                  <span className="text-3xs text-muted-foreground">{CATEGORY_CONFIG[tab.category].label}</span>
+                </CommandItem>
+              );
+            })}
+          </CommandGroup>
+        </CommandList>
+      </CommandDialog>
     </>
   );
 }

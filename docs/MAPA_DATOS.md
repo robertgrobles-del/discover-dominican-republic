@@ -37,7 +37,7 @@ Es la base que más se lee y la que más necesita JOIN: «hoteles y playas de Sa
 
 Se cruza con el contenido por ID o slug, pero casi siempre se consulta por usuario.
 
-- **Cuentas:** `users`, `profiles`, `user_roles`, `auth_tokens`, `refresh_tokens`, `oauth_*`, `user_flags`, `user_suspensions`, `push_subscriptions`, `notifications`.
+- **Cuentas:** `users`, `profiles`, `user_roles`, `auth_tokens`, `refresh_tokens`, `oauth_*`, `user_flags`, `user_suspensions`, `push_subscriptions`, `notifications`, `user_notifications` (campana del visitante), `user_lottery_favorites` y `user_lottery_numbers` (loterías y números favoritos; guardan `lottery_slug` y `draw_slug`, hoy en la base principal de Turso).
 - **Actividad:** `favorites`, `reviews`, `review_votes`, `review_reports`, `province_visits`, `trips` y `trip_*`, `trip_diary_entries`, `traveler_spots`.
 - **Social:** `social_posts`, `social_comments`, `social_likes`, `post_comments`, `post_likes`, `article_reactions`, `ugc_media`, `ugc_reports`, `photo_challenges`, `photo_submissions`, `photo_votes`, `explorer_follows`, `explorer_guilds`, `guild_members`.
 - **Gamificación:** `gamification_*`, `user_gamification`, `user_missions`, `user_league_stats`, `user_xp_milestones`, `xp_milestones`, `achievements`, `user_achievements`, `passport_stamps`, `passport_qr_codes`, `place_qr_codes`, `mission_validation_codes`, `digital_collectibles`, `user_collectibles`, `points_transactions`, `loyalty_points_ledger`, `rewards`, `reward_inventory`, `reward_shipments`, `user_prize_redemptions`, `trivia_*`, `user_route_progress`, `user_checkpoint_completions`.
