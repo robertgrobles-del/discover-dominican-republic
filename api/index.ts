@@ -819,7 +819,7 @@ async function publicApi(db: Client, path: string, lang?: Lang): Promise<ApiResp
     return r?.rows[0] ? { status: 200, body: { data: r.rows[0] }, headers: PUBLIC_CACHE } : err(404, "No encontrado");
   }
   if (path === "/public/vacancies") {
-    const r = await db.execute(`SELECT ${VACANCY_PUBLIC} ${VACANCY_FROM} WHERE v.status = 'published' AND (v.application_deadline IS NULL OR v.application_deadline >= strftime('%Y-%m-%d','now')) ORDER BY v.is_featured DESC, v.created_at DESC`);
+    const r = await db.execute(`SELECT ${VACANCY_PUBLIC} ${VACANCY_FROM} WHERE v.status = 'published' AND (v.application_deadline IS NULL OR v.application_deadline >= strftime('%Y-%m-%d','now')) ORDER BY v.created_at DESC`);
     return { status: 200, body: { data: r.rows }, headers: PUBLIC_CACHE };
   }
   const vacancy = path.match(/^\/public\/vacancies\/([^/]+)$/);

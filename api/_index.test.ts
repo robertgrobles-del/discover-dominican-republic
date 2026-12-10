@@ -167,6 +167,8 @@ describe("vacantes", () => {
     expect((await call("POST", "/admin/vacancies", { ...base, slug: "vacante-publica", title: "Pública", status: "published" }, auth)).status).toBe(201);
     expect((await call("POST", "/admin/vacancies", { ...base, slug: "vacante-borrador", title: "Borrador" }, auth)).status).toBe(201);
     const page = async (path: string) => Buffer.from((await handle({ method: "GET", path: `/api/v1${path}`, headers: { host: "x.test" } } as ApiRequest, db, SECRET, false, async () => "<html><head></head><body><div id=\"root\"></div></body></html>")).raw ?? "").toString();
+    expect(data<{ slug: string }[]>(await call("GET", "/public/vacancies")).map((v) => v.slug)).toEqual(["vacante-publica"]);
+    expect((await call("GET", "/public/vacancies/vacante-publica")).status).toBe(200);
     for (const route of ["/sitemap.xml", "/llms.txt"]) {
       const out = await page(route);
       expect(out).toContain("/vacante/vacante-publica");
